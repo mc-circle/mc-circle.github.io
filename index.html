@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.31.1 */
+/* マイクラサークル チャット v1.32.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -57,7 +57,8 @@ textarea.in{resize:none;display:block;font-family:inherit;line-height:1.35;overf
 @keyframes pulse{to{transform:rotate(-16deg) scale(1.1)}}
 
 /* 入り口 */
-#login{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:48px 40px 48px}
+#login{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:48px 40px 48px;scrollbar-width:none}
+#login::-webkit-scrollbar{display:none} /* PC の スクロールバーが ゲートの 右の 枠に かぶらないように (スクロールは できる) */
 .card{width:min(520px,100%);background:var(--panel);border:2px solid #000;box-shadow:inset 0 0 0 2px #555;padding:18px}
 .card label{display:block;margin:14px 0 6px;color:#ddd}
 .card label:first-child{margin-top:0}
@@ -141,7 +142,7 @@ header .t small{color:var(--gold);font-size:14px;margin-left:6px}
 #bigImg .row{margin-top:10px}
 #bigDl{text-decoration:none}
 #imgPrev img{display:block;max-width:100%;max-height:50dvh;margin:0 auto}
-a.ctb{text-decoration:none;color:inherit;box-sizing:border-box}
+a.ctb{text-decoration:none;color:#e0e0e0;text-shadow:none;box-sizing:border-box}
 .m.cont{padding-top:0}.m.cont>img{visibility:hidden;height:0;border:0}.m.cont .who{display:none}
 .sys{color:var(--gold);text-align:center;font-size:15px;padding:4px;position:relative}
 .adm .m,.adm .sys{padding-right:84px}
@@ -873,7 +874,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
     </select>
     <div class="ntpick hide" id="ntPick"></div>
     <p class="note">チャットを ひらいている 間だけ、横から 出てくるよ。<button type="button" class="btn" id="baaTry">🔔 きいてみる</button></p>
-    <div class="hide" id="pushBox"><label>📲 とじていても 通知</label><button type="button" class="btn" id="pushBtn">📲 オンにする</button><p class="note" id="pushNote"></p></div>
+    <div class="hide" id="pushBox"><label>📲 とじていても 通知</label><p class="note"><span id="pushNote"></span><button type="button" class="btn" id="pushBtn">📲 オンにする</button></p></div>
     <label for="plAlSel">📅 サークルの 予定の 前に おしらせ</label>
     <select class="in" id="plAlSel">
       <option value="0">しない</option>
@@ -1383,7 +1384,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.31.1';
+const VERSION = '1.32.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -3374,13 +3375,6 @@ async function pushSync() {
   const s = await pushSubNow();
   if (s) api('pushSub', pass, W(), s.toJSON(), ntMode, ntWho).catch(() => {});
 }
-// 出るときは 通知も とめる
-async function pushLogout(p) {
-  if (!PUSH_OK) return;
-  const s = await pushSubNow();
-  if (s) { if (p) api('pushOff', p, s.endpoint).catch(() => {}); s.unsubscribe().catch(() => {}); }
-  if (window.caches) caches.delete('mc-push').catch(() => {});
-}
 
 /* ---------- 管理 (先生・大人用。大人が 使うので 漢字で 書く) ---------- */
 const ADM_IN = ['adminIn', 'newPass', 'newPass2', 'newAdm', 'newAdm2'];
@@ -3870,6 +3864,15 @@ const MAP_PX = pixIcon([
   '................'
 ], { K: '#2b1d0e', B: '#e8d9a8', G: '#5aa83c', W: '#4a7ad8', R: '#d83a2a' });
 $('worldImg').src = MAP_PX;
+// ワールド情報: 通行券を もらって ひらく (あいことばを 入れなくても 入れる)。もらえなかったら ふつうに ひらく
+$('worldBtn').onclick = async ev => {
+  if (!real || !pass) return;
+  ev.preventDefault();
+  const url = $('worldBtn').href, w = window.open('', '_blank');
+  let u = url;
+  try { const t = await api('worldTicket', pass, W()); if (t) u = url + (url.includes('?') ? '&' : '?') + 'wt=' + t; } catch (e) {}
+  if (w) w.location.href = u; else window.open(u, '_blank');
+};
 // ミニゲーム = ダイヤの 剣 (オリジナルの ドット絵)
 const SWORD_PX = pixIcon([
   '.............KKK',
@@ -4374,7 +4377,7 @@ $('plSave').onclick = async () => {
 };
 $('exitBtn').onclick = async () => { if (await ask('チャットから 出る？ また 入るときは あいことばが いるよ')) logout(''); };
 function logout(msg) {
-  clearTimeout(pollT); pushLogout(pass);
+  clearTimeout(pollT); // 出ても とじていても 通知は オンのまま (止めたい ときは せっていの「🔕 オフにする」)
   store.del('pass'); store.del('admin'); pass = ''; admin = ''; isAdmin = false; role = ''; admMark(); plans = []; renderPlans(); $('admModal').classList.add('hide'); ver = ''; msgs = []; firstLoad = true;
   room = ''; dm = { invites: [], rooms: [] }; pend = []; onKey = ''; dmFirst = true; renderPend();
   $('chat').classList.remove('dm'); $('backBtn').classList.add('hide'); $('endBtn').classList.add('hide'); $('inviteBox').classList.add('hide');
