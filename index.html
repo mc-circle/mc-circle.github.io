@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.32.1 */
+/* マイクラサークル チャット v1.33.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -877,6 +877,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
     <label>アバター</label>
     <div class="heads" id="heads2"></div>
     <label><input type="checkbox" id="sndChk"> 新しい メッセージで 音を 鳴らす</label>
+    <label><input type="checkbox" id="bgmChk"> 🎵 チャットで 音楽を 流す</label>
     <label for="fxSel">けしきの 画質（影MOD）</label>
     <select class="in" id="fxSel">
       <option value="auto">じどう（おすすめ）</option>
@@ -1404,7 +1405,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.32.1';
+const VERSION = '1.33.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -2409,7 +2410,63 @@ function enter(title, announce) {
   if (isAdmin === false && admin) api('adminCheck', pass, admin).then(ok => { isAdmin = ok; admMark(); render(); }).catch(() => {});
   if (matchMedia('(min-width:701px)').matches) $('msgIn').focus();
   pushSync();
+  BGM.start();
 }
+// ---------- 🎵 BGM: オリジナルの しずかな 昔っぽい 曲 (その場で 音を 作る。音の ファイルは つかわない) ----------
+// ピアノっぽい 音で、ゆっくり ぽつぽつ。長い おやすみを はさむ。コードは 4つを くりかえし、メロディは 毎回 少し かわる
+const BGM = (() => {
+  let ctx = null, out = null, timer = 0, playing = false, bar = 0, on = store.get('bgm', true);
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  // F → Am → B♭ → C (ヘ長調)。それぞれの 和音と、メロディに つかえる 音
+  const CH = [[53, 60, 65, 69], [57, 64, 69, 72], [58, 65, 70, 74], [48, 60, 64, 67]];
+  const MEL = [[72, 74, 77, 79, 81], [72, 76, 79, 81, 84], [74, 77, 79, 82, 86], [72, 76, 79, 84]];
+  function note(m, t, vol, len) {
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = hz(m); o2.frequency.value = hz(m) * 2.001;
+    f.type = 'lowpass'; f.frequency.value = 2200;
+    const g2 = ctx.createGain(); g2.gain.value = 0.25;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(f); f.connect(out);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.start(t); o2.start(t); o.stop(t + len + 0.05); o2.stop(t + len + 0.05);
+  }
+  function playBar() {
+    if (!playing) return;
+    const B = 4.8, t = ctx.currentTime + 0.1, c = CH[bar % 4], ms = MEL[bar % 4];
+    const rest = bar % 16 >= 12; // 4小節 おやすみ (しずかな 時間)
+    if (!rest) {
+      // 和音を ゆっくり ばらして ひく
+      c.forEach((m, i) => note(m, t + i * 0.22, 0.05, 4.2));
+      // メロディ: 1小節に 2〜4音、たまに 休む
+      if (Math.random() < 0.8) {
+        const n = 2 + Math.floor(Math.random() * 3); let s = 0.6 + Math.random() * 0.6;
+        for (let i = 0; i < n && s < B - 0.6; i++) {
+          note(ms[Math.floor(Math.random() * ms.length)], t + s, 0.06, 2.6);
+          s += [0.6, 0.9, 1.2][Math.floor(Math.random() * 3)];
+        }
+      }
+    } else if (bar % 16 === 13) note(CH[0][0] - 12, t, 0.04, 4.5); // ひくい 音を 1つだけ
+    bar++;
+    timer = setTimeout(playBar, B * 1000);
+  }
+  function start() {
+    if (!on || playing) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (!out) { out = ctx.createGain(); out.gain.value = 0.5; out.connect(ctx.destination); }
+      ctx.resume();
+    } catch (e) { return; }
+    playing = true; bar = 0; playBar();
+  }
+  function stop() {
+    playing = false; clearTimeout(timer);
+    if (out) { const o = out; o.gain.setTargetAtTime(0, ctx.currentTime, 0.4); out = null; setTimeout(() => o.disconnect(), 2000); }
+  }
+  // 画面を かくしたら 止める。もどったら また 流す。さいしょの タップで 音を 出せる ように する
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (!$('chat').classList.contains('hide')) start(); });
+  document.addEventListener('pointerdown', () => { if (ctx) ctx.resume(); });
+  return { start, stop, get on() { return on; }, set(v) { on = v; store.set('bgm', v); if (v && !$('chat').classList.contains('hide')) start(); else if (!v) stop(); } };
+})();
 
 /* ---------- メッセージ ---------- */
 let circle = 'マイクラサークル', ver = '', msgs = [], online = [], unread = 0, pollT = 0, fails = 0, firstLoad = true;
@@ -3298,7 +3355,7 @@ function ask(text) {
 /* ---------- せってい ---------- */
 let pickA2 = me.a;
 $('setBtn').onclick = () => {
-  $('name2').value = me.n; pickA2 = me.a; $('sndChk').checked = sound; $('setErr').textContent = '';
+  $('name2').value = me.n; pickA2 = me.a; $('sndChk').checked = sound; $('bgmChk').checked = BGM.on; $('setErr').textContent = '';
   $('name2').disabled = role === 'kaji'; $('name2N').textContent = role === 'kaji' ? 'かじや で 入ったので、名前は「開発さん」だよ' : 'どんな 文字でも OK（12文字まで）';
   $('plAlSel').value = String(plAl);
   $('fxSel').value = String(store.get('fxq', 'auto')); fxNote();
@@ -3322,6 +3379,7 @@ $('saveSet').onclick = async () => {
   const old = me.n;
   me = { n, a: pickA2 }; store.set('me', me);
   sound = $('sndChk').checked; store.set('sound', sound);
+  BGM.set($('bgmChk').checked);
   ntMode = $('ntSel').value; store.set('ntMode', ntMode);
   if (ntMode === 'pick') { ntWho = [...$('ntPick').querySelectorAll('input:checked')].map(c => c.value); store.set('ntWho', ntWho); }
   const fq = $('fxSel').value; if (fq !== String(store.get('fxq', 'auto'))) { store.set('fxq', fq); if (fq === 'auto') store.del('fxauto'); paintChatBg(true); }
@@ -4397,6 +4455,7 @@ $('plSave').onclick = async () => {
 };
 $('exitBtn').onclick = async () => { if (await ask('チャットから 出る？ また 入るときは あいことばが いるよ')) logout(''); };
 function logout(msg) {
+  BGM.stop();
   clearTimeout(pollT); // 出ても とじていても 通知は オンのまま (止めたい ときは せっていの「🔕 オフにする」)
   store.del('pass'); store.del('admin'); pass = ''; admin = ''; isAdmin = false; role = ''; admMark(); plans = []; renderPlans(); $('admModal').classList.add('hide'); ver = ''; msgs = []; firstLoad = true;
   room = ''; dm = { invites: [], rooms: [] }; pend = []; onKey = ''; dmFirst = true; renderPend();
