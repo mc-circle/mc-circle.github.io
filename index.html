@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.33.0 */
+/* マイクラサークル チャット v1.34.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -136,6 +136,10 @@ header .t small{color:var(--gold);font-size:14px;margin-left:6px}
 .m .stamp{font-size:46px;line-height:1.1;text-shadow:none}
 .pic{display:block;margin-top:4px;padding:0;background:#222;border:3px solid #000;box-shadow:inset 0 0 0 2px #555;cursor:zoom-in;min-width:120px;min-height:90px;max-width:min(320px,100%)}
 .pic img{display:block;max-width:100%;max-height:320px;width:auto;height:auto}
+.vid{display:block;margin-top:4px;background:#222;border:3px solid #000;box-shadow:inset 0 0 0 2px #555;max-width:min(320px,100%);min-width:160px}
+.vid video{display:block;max-width:100%;max-height:320px;width:100%;background:#000}
+.vid .btn{width:100%;margin:0;min-height:72px}
+#imgPrevBox video{display:block;max-width:100%;max-height:50vh;margin:0 auto;background:#000}
 .pic span{display:block;padding:30px 14px;color:#aaa;font-size:14px}
 #bigImg .card{width:auto;max-width:96vw;padding:10px;text-align:center}
 #bigImg img{display:block;max-width:100%;max-height:72dvh;margin:0 auto}
@@ -716,8 +720,8 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
     <div id="stamps" class="hide"></div>
     <form class="bar" id="sendForm" autocomplete="off">
       <button class="btn pixb" id="stampBtn" type="button" aria-label="スタンプ" title="スタンプ"><img class="pix" id="stampImg" alt=""></button>
-      <button class="btn pixb" id="picBtn" type="button" aria-label="画像を 送る" title="画像を 送る"><img class="pix" id="picImg" alt=""></button>
-      <input type="file" id="picIn" accept="image/*" class="hide">
+      <button class="btn pixb" id="picBtn" type="button" aria-label="画像や 動画を 送る" title="画像や 動画を 送る"><img class="pix" id="picImg" alt=""></button>
+      <input type="file" id="picIn" accept="image/*,video/mp4,video/webm,video/quicktime" class="hide">
       <button class="btn" id="moreBtn" type="button" aria-label="座標や 投票を 送る">➕</button>
       <textarea class="in" id="msgIn" maxlength="200" rows="1" placeholder="メッセージを書いてね。Shift＋Enterで改行できるよ" aria-describedby="count"></textarea>
       <button class="btn green" id="sendBtn" type="submit" aria-label="送る" title="送る"><img class="pix" id="sendImg" alt=""><span class="sendT">送る</span></button>
@@ -1405,7 +1409,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.33.0';
+const VERSION = '1.34.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1602,6 +1606,16 @@ function mock(fn, args) {
         return ok(doSend(me, id, 'img', 0, rm));
       }
       if (fn === 'getImage') return ok(localStorage.getItem('mcchat-mockimg-' + args[1]) || '');
+      // 動画 (ためし用: メモリに しまう。読みこみなおすと きえる)
+      if (fn === 'vidStart') {
+        const [, me, mime, size, rm] = args; if (rm && !member(rm, must(me))) throw new Error('NODM');
+        if (!/^video\/(mp4|webm|quicktime)$/.test(mime)) throw new Error('BADVID'); if (size > 7000000) throw new Error('BIGVID');
+        const id = 'v' + Math.random().toString(16).slice(2, 14).padEnd(12, '0'); (window.mockVid = window.mockVid || {})[id] = { mime, size, p: [] };
+        return ok({ id, part: 450000 });
+      }
+      if (fn === 'vidPart') { const v = (window.mockVid || {})[args[1]]; if (!v) throw new Error('NOVID'); v.p[args[2]] = args[3]; return ok(true); }
+      if (fn === 'vidDone') { const [, me, id, rm] = args, v = (window.mockVid || {})[id]; if (!v || v.p.join('').length !== v.size) throw new Error('BADVID'); return ok(doSend(me, id, 'vid', 0, rm)); }
+      if (fn === 'getVideo') { const v = (window.mockVid || {})[args[1]]; return ok(v && v.p[args[2]] != null ? { mime: v.mime, size: v.size, part: 450000, s: v.p[args[2]] } : null); }
       if (fn === 'adminCheck') return ok(args[1] === A);
       if (fn === 'adminMemo') { if (role !== 'kaji' && args[1] !== A) throw new Error('NOTADMIN'); return ok({ kaji: 'ためし用1', spec: 'ためし用2' }); }
       // サークルの予定 (ためし用)
@@ -2350,6 +2364,8 @@ function errText(e) {
   if (m.includes('BADLEN')) return '4〜30文字に してね';
   if (m.includes('SAMESECRET')) return 'あいことばと かんり番号は ちがうものに してね';
   if (m.includes('BIGIMG')) return '画像が 大きすぎるよ';
+  if (m.includes('BIGVID')) return '動画が 大きすぎるよ（5MB まで。みじかく してね）';
+  if (m.includes('BADVID') || m.includes('NOVID')) return '動画を 送れなかったよ。もう一度 ためしてね';
   if (m.includes('BADIMG')) return 'この 画像は 送れないよ';
   if (m.includes('NODM')) return 'この DM は もう ないよ';
   if (m.includes('FAR')) return '24時間より 先は えらべないよ';
@@ -2511,7 +2527,9 @@ function render() {
         body.append(q);
       }
       let tx;
-      if (m.k === 'img') {
+      if (m.k === 'vid') {
+        tx = mk('div', 'vid'); tx.dataset.v = m.x; showVid(tx, m.x);
+      } else if (m.k === 'img') {
         tx = document.createElement('button'); tx.type = 'button'; tx.className = 'pic'; tx.setAttribute('aria-label', '画像を 大きく 見る');
         showPic(tx, m.x);
       } else if (m.k === 'coord') {
@@ -2733,20 +2751,102 @@ function shrink(file) {
     im.src = url;
   });
 }
-let picData = '';
+/* ---------- 動画 (v1.34.0) ----------
+ * 送る: ファイルを 文字 (base64) に して、450000文字ずつ 小分けで 送る。
+ * 見る: 「▶ 動画を 見る」を おしたら 小分けを ぜんぶ もらって つなげる (大きいので 自動では 読みこまない)
+ */
+const VID_FILE_MAX = 5 * 1024 * 1024; // 5MB
+const vids = {}; // id → blob URL
+function b64Of(file) {
+  return new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => ng(new Error('BADVID')); r.readAsDataURL(file); });
+}
+const vidWait = {};
+function loadVid(id, prog) {
+  if (vids[id]) return Promise.resolve(vids[id]);
+  return vidWait[id] = vidWait[id] || loadVid0(id, prog).finally(() => delete vidWait[id]);
+}
+async function loadVid0(id, prog) {
+  let s = '', mime = '', size = 0, part = 1;
+  for (let i = 0; ; i++) {
+    const r = await api('getVideo', pass, id, i);
+    if (!r) { if (i === 0) return ''; break; }
+    mime = r.mime; size = r.size; part = r.part; s += r.s;
+    prog && prog(Math.min(100, Math.round(s.length / size * 100)));
+    if (s.length >= size) break;
+  }
+  if (!s || s.length !== size) return '';
+  const bin = atob(s), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return vids[id] = URL.createObjectURL(new Blob([arr], { type: mime === 'video/quicktime' ? 'video/mp4' : mime }));
+}
+// 画面を かきなおしても 同じ video を つかう (再生が とちゅうで 止まらない ように)
+const vidEls = {};
+function putVid(box, u, id) {
+  box.textContent = '';
+  if (!u) { box.append(mk('span', 'note', '動画が 見つからないよ')); return; }
+  let v = vidEls[id];
+  if (!v) {
+    v = vidEls[id] = document.createElement('video'); v.src = u; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('aria-label', '送られた 動画');
+  }
+  box.append(v);
+}
+function showVid(box, id) {
+  if (vids[id]) return putVid(box, vids[id], id);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = '🎬 動画を 見る';
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = '⏳ 読みこみ中…';
+    const u = await loadVid(id, p => b.textContent = `⏳ 読みこみ中… ${p}%`).catch(() => '');
+    // 読みこみ中に 画面が かきなおされたら、今 見えている ほうの 箱に 入れる
+    const cur = box.isConnected ? box : log.querySelector(`.vid[data-v="${id}"]`) || box;
+    putVid(cur, u, id);
+  };
+  box.append(b);
+}
+let picData = '', vidFile = null, vidUrl = '';
+function prevReset() { picData = ''; vidFile = null; if (vidUrl) URL.revokeObjectURL(vidUrl); vidUrl = ''; $('imgPrevH').textContent = 'この画像を 送る？'; }
 $('picBtn').onclick = () => { $('picIn').value = ''; $('picIn').click(); };
 $('picIn').onchange = async () => {
   const f = $('picIn').files[0];
   if (!f) return;
-  if (!/^image\//.test(f.type)) { toast('画像を えらんでね'); return; }
+  prevReset();
+  if (/^video\//.test(f.type)) {
+    if (!/^video\/(mp4|webm|quicktime)$/.test(f.type)) { toast('この 動画は 送れないよ（mp4 か mov にしてね）'); return; }
+    if (f.size > VID_FILE_MAX) { toast(`動画が 大きすぎるよ（${(f.size / 1048576).toFixed(1)}MB）。5MB までの みじかい 動画に してね`); return; }
+    vidFile = f; vidUrl = URL.createObjectURL(f);
+    const b = $('imgPrevBox'); b.textContent = ''; const v = document.createElement('video'); v.src = vidUrl; v.controls = true; v.playsInline = true; v.muted = true; b.append(v);
+    $('imgPrevH').textContent = 'この動画を 送る？';
+    $('imgPrev').classList.remove('hide'); $('imgSend').focus();
+    return;
+  }
+  if (!/^image\//.test(f.type)) { toast('画像か 動画を えらんでね'); return; }
   try {
     picData = await shrink(f);
     const b = $('imgPrevBox'); b.textContent = ''; const im = new Image(); im.src = picData; im.alt = ''; b.append(im);
     $('imgPrev').classList.remove('hide'); $('imgSend').focus();
   } catch (e) { toast(errText(e)); }
 };
-$('imgCancel').onclick = () => { picData = ''; $('imgPrev').classList.add('hide'); };
+$('imgCancel').onclick = () => { prevReset(); $('imgPrevBox').textContent = ''; $('imgPrev').classList.add('hide'); };
+async function sendVid() {
+  sending = true; $('imgSend').disabled = true; $('imgSend').textContent = '送っているよ… 0%';
+  try {
+    const s = await b64Of(vidFile), mime = vidFile.type;
+    const st = await api('vidStart', pass, W(), mime, s.length, room);
+    const n = Math.ceil(s.length / st.part);
+    for (let i = 0; i < n; i++) {
+      await api('vidPart', pass, st.id, i, s.slice(i * st.part, (i + 1) * st.part));
+      $('imgSend').textContent = `送っているよ… ${Math.round((i + 1) / n * 100)}%`;
+    }
+    const m = await api('vidDone', pass, W(), st.id, room);
+    vids[m.x] = vidUrl; vidUrl = ''; // 自分の 動画は すぐ 見られる
+    if (!msgs.some(x => x.id === m.id)) msgs = msgs.concat(m).slice(-120);
+    firstLoad = true; render(); setTimeout(startPoll, 300);
+    $('imgPrev').classList.add('hide'); prevReset();
+  } catch (e) { toast(errText(e)); }
+  finally { sending = false; $('imgSend').disabled = false; $('imgSend').textContent = '送る'; }
+}
 $('imgSend').onclick = async () => {
+  if (vidFile && !sending) return sendVid();
   if (!picData || sending) return;
   sending = true; $('imgSend').disabled = true; $('imgSend').textContent = '送っているよ…';
   try {
@@ -3113,6 +3213,7 @@ const parseJ = s => { try { const o = JSON.parse(s); return o && typeof o === 'o
 function snip(m) {
   if (m.k === 'stamp' && MCST[m.x]) return '「' + MCST[m.x].n + '」スタンプ';
   if (m.k === 'img') return '📷 画像';
+  if (m.k === 'vid') return '🎬 動画';
   if (m.k === 'coord') { const c = parseJ(m.x); return '📍 ' + (c && c.t || '座標'); }
   if (m.k === 'vote') { const v = parseJ(m.x); return '📊 ' + (v ? v.q : '投票'); }
   return String(m.x).replace(/\s*\n\s*/g, ' ');
