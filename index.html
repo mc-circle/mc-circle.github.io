@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.35.0 */
+/* マイクラサークル チャット v1.35.1 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -1437,7 +1437,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.35.0';
+const VERSION = '1.35.1';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1481,7 +1481,9 @@ function mock(fn, args) {
       const must = me => { const h = H(me); if (!h) throw new Error('NOKEY'); return h; };
       const B = r => r ? (d.dmm[r] = d.dmm[r] || { msgs: [], ver: 'v0' }) : d;
       const member = (r, h) => !!h && d.dm.some(x => x.r === r && x.s === 'ok' && (x.ah === h || x.bh === h));
-      const strip = (m, h) => { const o = { id: m.id, t: m.t, n: m.n, a: m.a, x: m.x, k: m.k }; if (m.r && Object.keys(m.r).length) o.r = m.r; if (m.re) o.re = m.re; if (m.e) o.e = 1; if (h && m.o === h) o.me = 1; if (m.o && (d.mc || {})[m.o]) o.g = d.mc[m.o].g; return o; };
+      const avOf = (h, a) => { const A2 = d.av || {}, G = d.mc || {}, e = h && A2[h]; if (!e) return a; if (!G[h]) return e.a; return Object.keys(A2).filter(k => G[k] && G[k].g === G[h].g && A2[k].n === e.n).map(k => A2[k]).sort((p, q) => q.t - p.t)[0].a; };
+      const noteAv = (me, boot) => { const h = H(me); if (!h || !me.a || !me.n) return; d.av = d.av || {}; const w = d.av[h]; if (w && w.a === me.a && w.n === me.n) return; d.av[h] = { a: me.a, n: me.n, t: boot ? (w ? w.t : 1) : now }; d.avv = now; };
+      const strip = (m, h) => { const o = { id: m.id, t: m.t, n: m.n, a: avOf(m.o, m.a), x: m.x, k: m.k }; if (m.r && Object.keys(m.r).length) o.r = m.r; if (m.re) o.re = m.re; if (m.e) o.e = 1; if (h && m.o === h) o.me = 1; if (m.o && (d.mc || {})[m.o]) o.g = d.mc[m.o].g; return o; };
       const mcI = w => { if (!w) return { g: '', left: 0 }; const age = now - w.t; return { g: w.g, left: age < 6e5 ? 0 : Math.max(0, 7 * DAY - age), fix: age < 6e5 }; };
       const find = (rm, h, id) => { if (rm && !member(rm, h)) throw new Error('NODM'); return B(rm).msgs.find(m => m.id === id && m.t <= now) || null; };
       const bump = rm => { B(rm).ver = 'e' + now + Math.random().toString(16).slice(2, 6); };
@@ -1560,7 +1562,8 @@ function mock(fn, args) {
         sv(d); return ok(true);
       }
       if (fn === 'hello') { if (role !== 'kaji' && String(args[1] || '').replace(/\s/g, '').includes('開発さん')) throw new Error('BADNAME'); return ok({ ok: true, title: 'マイクラサークル', prof: (d.prof || {})[String(args[1] || '').trim()] || '', role, name: role === 'kaji' ? '開発さん' : '' }); }
-      if (fn === 'saveMe') { const [, me] = args; if (me && me.n && me.a) { d.prof = d.prof || {}; d.prof[me.n] = me.a; sv(d); } return ok(true); }
+      if (fn === 'saveMe') { const [, me] = args; if (me && me.n && me.a) { d.prof = d.prof || {}; d.prof[me.n] = me.a; noteAv(me, false); sv(d); } return ok(true); }
+      if (fn === 'syncAv') { noteAv(args[1], true); sv(d); return ok(avOf(H(args[1]), args[1].a)); }
       if (fn === 'getMc') return ok(mcI((d.mc || {})[must(args[1])]));
       if (fn === 'setMc') {
         const h = must(args[1]), g = String(args[2] || '').trim().slice(0, 20); d.mc = d.mc || {}; const w = d.mc[h];
@@ -1594,7 +1597,7 @@ function mock(fn, args) {
         res.pend = h ? bx.msgs.filter(m => m.t > now && m.o === h).map(({ id, t, x, k }) => ({ id, t, x, k })) : [];
         const ty = (d.ty || {})[rm] || {}; res.ty = Object.keys(ty).filter(k => k !== (me && me.n) && now - ty[k] < 6000);
         sv(d);
-        const vv = bx.ver + '.' + due.length;
+        const vv = bx.ver + '.' + due.length + '.' + (d.avv || '');
         if (vv === v) res.same = true; else { res.ver = vv; res.msgs = due.map(m => strip(m, h)); }
         return ok(res);
       }
@@ -3558,7 +3561,7 @@ $('saveSet').onclick = async () => {
   $('setModal').classList.add('hide');
   render(); startPoll(); pushSync();
   if (renamed && !role) api('send', pass, W(), `${old} は ${n} に 名前を かえました`, 'join').catch(() => {});
-  api('saveMe', pass, W()).catch(() => {});
+  api('saveMe', pass, W()).then(() => startPoll()).catch(() => {});
   toast('ほぞんしました');
 };
 
@@ -5742,6 +5745,8 @@ if (pass && me.n) {
     role = (r && r.role) || '';
     if (r && r.name && me.n !== r.name) { me = { n: r.name, a: me.a }; store.set('me', me); $('nameIn').value = me.n; }
     enter(r.title, false);
+    // ほかの きかいで アイコンを かえて いたら、こっちも 新しく する
+    const a0 = me.a; api('syncAv', pass, W()).then(a => { if (a && a !== a0 && me.a === a0 && (AV[a] || isIcon(a))) { me = { n: me.n, a }; store.set('me', me); } }).catch(() => {});
   }).catch(e => { $('loginErr').textContent = errText(e); });
 }
 if (!real) window.__mc = { drawScene, SCENE_NAMES, paintChatBg, FX, OT, C4, get mg() { return mg; } }; // テスト用
