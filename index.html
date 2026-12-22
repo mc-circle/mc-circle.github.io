@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.35.1 */
+/* マイクラサークル チャット v1.36.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -197,7 +197,7 @@ aside h2.dmh{margin-top:16px;border-top:2px solid #333;padding-top:10px}
 .dmi .x{min-height:30px;padding:0 6px;font-size:13px}
 .dot{width:10px;height:10px;background:var(--red);border:2px solid #000;flex:none}
 #whoBtn.new::after,#backBtn.new::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;background:var(--red);border:2px solid #000}
-#backBtn,#endBtn{padding:6px 10px;font-size:15px;white-space:nowrap}
+#backBtn{padding:6px 10px;font-size:15px;white-space:nowrap}
 /* iPhone: 上の 白い もやの ぶん、草ブロックを 高く して タイトルを 下げる */
 /* iPhone: ページは もともと 時計の 下から 始まるので、上の すきまは つけない (v1.27.8) */
 /* パソコン: 上の 草ブロックの 段 (予定 と タイトル) を 下の 入力の 段と 同じ 高さに (ユーザーの 希望で 60px) */
@@ -414,7 +414,7 @@ footer{position:relative}
   #planTg span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #plan:not(.full) #planList{display:none}
   .pl.now .left{font-size:20px}
-  #backBtn,#endBtn{font-size:13px;padding:4px 6px}
+  #backBtn{font-size:13px;padding:4px 6px}
   header .t{font-size:17px}
   .m .stamp{font-size:40px}.m .stamp .pxst{width:44px;height:44px}
 }
@@ -430,7 +430,7 @@ footer{position:relative}
   #chat header #live{order:0}
   #chat header .t{order:1;flex:1 1 0;min-width:0}
   #chat header>.btn{order:2;flex:1 1 0;padding:0 4px;min-width:0;min-height:40px;justify-content:center}
-  #chat header>#backBtn,#chat header>#endBtn{order:1;flex:none;padding:0 10px}
+  #chat header>#backBtn{order:1;flex:none;padding:0 10px}
   #chat header::after{content:"";order:1;flex-basis:100%;height:0}
   /* 草の もようを 上だけに して、文字の うしろを 土に する (モヤを なくす) */
   #chat header{background-image:var(--grassTall)!important;background-size:auto 40px,auto 40px!important;background-repeat:repeat-x,repeat!important;background-color:#7a5537}
@@ -688,9 +688,8 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
 <section id="chat" class="hide">
   <header>
     <div id="live" title="つながり"></div>
-    <button class="btn hide" id="backBtn" type="button" aria-label="みんなの チャットに もどる">◀ みんな</button>
+    <button class="btn hide" id="backBtn" type="button" aria-label="みんなの チャットに もどる">◀ チャットに もどる</button>
     <div class="t"><span id="titleT">マイクラサークル</span><small id="onCount"></small></div>
-    <button class="btn hide" id="endBtn" type="button">DMを おわる</button>
     <button class="btn pixb" id="bookBtn" type="button" aria-label="使いかた" title="使いかた"><img class="pix" id="bookImg" alt=""></button>
     <button class="btn pixb" id="postBtn" type="button" aria-label="意見ポスト" title="意見ポスト"><img class="pix" id="postImg" alt=""></button>
     <button class="btn pixb" id="whoBtn" type="button" aria-label="いる人と DM" title="いる人と DM"><img class="pix" id="whoImg" alt=""></button>
@@ -1437,7 +1436,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.35.1';
+const VERSION = '1.36.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1483,6 +1482,7 @@ function mock(fn, args) {
       const member = (r, h) => !!h && d.dm.some(x => x.r === r && x.s === 'ok' && (x.ah === h || x.bh === h));
       const avOf = (h, a) => { const A2 = d.av || {}, G = d.mc || {}, e = h && A2[h]; if (!e) return a; if (!G[h]) return e.a; return Object.keys(A2).filter(k => G[k] && G[k].g === G[h].g && A2[k].n === e.n).map(k => A2[k]).sort((p, q) => q.t - p.t)[0].a; };
       const noteAv = (me, boot) => { const h = H(me); if (!h || !me.a || !me.n) return; d.av = d.av || {}; const w = d.av[h]; if (w && w.a === me.a && w.n === me.n) return; d.av[h] = { a: me.a, n: me.n, t: boot ? (w ? w.t : 1) : now }; d.avv = now; };
+      const nmOf = (h, n) => (h && (d.av || {})[h] || {}).n || n;
       const strip = (m, h) => { const o = { id: m.id, t: m.t, n: m.n, a: avOf(m.o, m.a), x: m.x, k: m.k }; if (m.r && Object.keys(m.r).length) o.r = m.r; if (m.re) o.re = m.re; if (m.e) o.e = 1; if (h && m.o === h) o.me = 1; if (m.o && (d.mc || {})[m.o]) o.g = d.mc[m.o].g; return o; };
       const mcI = w => { if (!w) return { g: '', left: 0 }; const age = now - w.t; return { g: w.g, left: age < 6e5 ? 0 : Math.max(0, 7 * DAY - age), fix: age < 6e5 }; };
       const find = (rm, h, id) => { if (rm && !member(rm, h)) throw new Error('NODM'); return B(rm).msgs.find(m => m.id === id && m.t <= now) || null; };
@@ -1587,7 +1587,7 @@ function mock(fn, args) {
           if (x.s === 'wait' && x.bn === me.n && x.ah !== h && now - x.t < DAY) dm.invites.push({ r: x.r, n: x.an, a: x.aa });
           if (x.ah === h || (x.bh === h && x.s === 'ok')) {
             const lt = Math.max(0, ...B(x.r).msgs.filter(m => m.t <= now).map(m => m.t));
-            dm.rooms.push({ r: x.r, n: x.ah === h ? x.bn : x.an, a: x.ah === h ? x.ba : x.aa, s: x.s === 'wait' && now - x.t >= DAY ? 'no' : x.s, lt });
+            dm.rooms.push({ r: x.r, n: x.ah === h ? nmOf(x.bh, x.bn) : nmOf(x.ah, x.an), a: x.ah === h ? avOf(x.bh, x.ba) : avOf(x.ah, x.aa), s: x.s === 'wait' && now - x.t >= DAY ? 'no' : x.s, lt });
           }
         }
         const res = { online: Object.keys(d.on).map(n => ({ n, a: d.on[n].a, g: ((d.mc || {})[d.on[n].h] || {}).g || '' })), dm, mv: d.ver };
@@ -1695,7 +1695,7 @@ function mock(fn, args) {
         const [, me, to, toA] = args, h = must(me);
         if (!to) throw new Error('EMPTY'); if (to === me.n) throw new Error('SELF');
         for (const x of d.dm) {
-          if (x.s === 'ok' && ((x.ah === h && x.bn === to) || (x.bh === h && x.an === to))) return ok({ r: x.r, s: 'ok' });
+          if (x.s === 'ok' && ((x.ah === h && nmOf(x.bh, x.bn) === to) || (x.bh === h && nmOf(x.ah, x.an) === to))) return ok({ r: x.r, s: 'ok' });
           if (x.s === 'wait' && x.ah === h && x.bn === to && now - x.t < DAY) return ok({ r: x.r, s: 'wait' });
           if (x.s === 'wait' && x.an === to && x.bn === me.n && x.ah !== h && now - x.t < DAY) { x.s = 'ok'; x.bh = h; x.ba = me.a; sv(d); return ok({ r: x.r, s: 'ok' }); }
         }
@@ -1711,7 +1711,7 @@ function mock(fn, args) {
       }
       if (fn === 'dmClose') {
         const [, me, r] = args, h = must(me), x = d.dm.find(y => y.r === r);
-        if (!x || (x.ah !== h && x.bh !== h)) return ok(false);
+        if (!x || x.s === 'ok' || (x.ah !== h && x.bh !== h)) return ok(false);
         d.dm = d.dm.filter(y => y !== x); sv(d); return ok(true);
       }
       ng(new Error('no fn'));
@@ -3011,7 +3011,7 @@ function openRoom(r) {
   room = r || ''; ver = ''; msgs = []; pend = []; firstLoad = true; clearReply(); showTyping([]); $('atBar').textContent = '';
   const x = dm.rooms.find(y => y.r === room);
   $('chat').classList.toggle('dm', !!room);
-  $('backBtn').classList.toggle('hide', !room); $('endBtn').classList.toggle('hide', !room);
+  $('backBtn').classList.toggle('hide', !room);
   if (!room) $('backBtn').classList.remove('new');
   $('titleT').textContent = room ? `✉ ${x ? x.n : ''} と 2人だけ` : circle;
   $('msgIn').placeholder = touchy ? 'メッセージ' : room ? `${x ? x.n : ''} に 書いてね。Shift＋Enterで改行できるよ` : 'メッセージを書いてね。Shift＋Enterで改行できるよ';
@@ -3019,7 +3019,6 @@ function openRoom(r) {
   render(); renderPend(); renderDM(); startPoll();
 }
 $('backBtn').onclick = () => openRoom('');
-$('endBtn').onclick = () => { const x = dm.rooms.find(y => y.r === room); if (x) closeDM(x, true); };
 
 function handleDM(d) {
   dm = d; let news = false, sheep = false;
@@ -3037,6 +3036,7 @@ function handleDM(d) {
 function renderDM() {
   const box = $('dmList'); box.textContent = '';
   if (!dm.rooms.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'まだ ないよ'; box.append(p); }
+  else { const p = document.createElement('p'); p.className = 'hint'; p.textContent = '自分と 相手にだけ 見えるよ'; box.append(p); }
   for (const x of dm.rooms) {
     const b = document.createElement(x.s === 'ok' ? 'button' : 'div');
     b.className = 'dmi' + (x.s !== 'ok' ? ' ' + x.s : '') + (x.r === room ? ' cur' : '');
@@ -3050,19 +3050,18 @@ function renderDM() {
       b.onclick = () => openRoom(x.r);
     } else {
       const c = document.createElement('button'); c.type = 'button'; c.className = 'btn x'; c.textContent = x.s === 'wait' ? 'やめる' : 'OK';
-      c.onclick = () => closeDM(x, false); b.append(c);
+      c.onclick = () => closeDM(x); b.append(c);
     }
     box.append(b);
   }
   $('whoBtn').classList.toggle('new', !!(dm.invites.length || dm.rooms.some(unreadDM)));
 }
 
-async function closeDM(x, confirmIt) {
-  if (confirmIt && !(await ask(`${x.n} との DM を おわりにする？ 2人とも 見えなくなるよ`))) return;
+async function closeDM(x) { // 返事まちの しょうたいを けす (はじまった DM は 消えない)
   try {
     await api('dmClose', pass, W(), x.r);
     dm.rooms = dm.rooms.filter(y => y.r !== x.r);
-    if (room === x.r) openRoom(''); else renderDM();
+    renderDM();
   } catch (e) { toast(errText(e)); }
 }
 
@@ -3072,7 +3071,7 @@ function showInvite() {
   if (invNow && invNow.r === v.r) return;
   invNow = v;
   const im = new Image(); im.src = head(v.a); im.alt = '';
-  const t = document.createElement('span'); t.textContent = `${v.n} から DM の しょうたいが きたよ！ 2人だけで 話す？`;
+  const t = document.createElement('span'); t.textContent = `${v.n} から DM の しょうたいが きたよ！ 2人だけの DM を 作る？`;
   $('invT').textContent = ''; $('invT').append(im, t);
   $('inviteBox').classList.remove('hide');
   if (sound) beep();
@@ -3082,7 +3081,7 @@ async function answerInv(yes) {
   invSkip.add(v.r); invNow = null; $('inviteBox').classList.add('hide');
   try {
     await api('dmAnswer', pass, W(), v.r, yes);
-    if (yes) { dm.rooms.push({ r: v.r, n: v.n, a: v.a, s: 'ok', lt: 0 }); prevS[v.r] = 'ok'; openRoom(v.r); toast(`${v.n} との DM を はじめたよ`); }
+    if (yes) { dm.rooms.push({ r: v.r, n: v.n, a: v.a, s: 'ok', lt: 0 }); prevS[v.r] = 'ok'; openRoom(v.r); toast(`${v.n} との DM が できたよ。いつでも ここで 話せるよ`); }
   } catch (e) { toast(errText(e)); }
   showInvite();
 }
@@ -3104,7 +3103,7 @@ function personMenu(o) {
   if (x && x.s === 'ok') { go.textContent = '✉ DM を ひらく'; go.onclick = () => { close(); openRoom(x.r); }; }
   else if (x && x.s === 'wait') { go.textContent = '⏳ 返事を まっているよ'; go.disabled = true; }
   else { go.textContent = '✉ DM に しょうたいする'; go.onclick = () => { close(); invite(o); }; }
-  const p = document.createElement('p'); p.className = 'note'; p.textContent = 'DM は 2人だけで 話せる へやだよ。相手が OK したら はじまるよ。';
+  const p = document.createElement('p'); p.className = 'note'; p.textContent = 'DM は 2人だけで 話せる 場所だよ。相手が OK したら できて、ずっと のこるよ。';
   const sgb = document.createElement('button'); sgb.type = 'button'; sgb.className = 'btn'; sgb.textContent = '🎮 ゲームに さそう';
   sgb.onclick = () => { close(); gameInvite(o); };
   row.append(go, sgb, no); c.append(h, p, row); w.append(c); document.body.append(w);
@@ -3988,7 +3987,7 @@ const GUIDE = [
   ['👆', 'メッセージの メニュー', ['メッセージを おすと メニューが 出るよ。', 'リアクション（👍 ❤️ 😂 など）を つけられるよ。', '「↩ 返信する」で、その メッセージへの 返事が 書けるよ。', '自分の メッセージは「✏ 直す」「消す」が できるよ。']],
   ['😀', 'スタンプ・画像・座標', ['😀 で スタンプを 送れるよ。', '📷 で 画像を 送れるよ。顔や 名前、家や 学校が わかる 写真は 送らないでね。', '＋ で マイクラの 座標や、みんなに 聞く 投票を 送れるよ。']],
   ['⏰', '時間を きめて 送る', ['「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', '24時間 先まで、1人 5こまで。', 'まだ 送られていない ものは とりけせるよ。']],
-  ['👥', 'いる人・DM', ['右（スマホは 👥）に、いま いる人が 出るよ。', '名前を 長おしすると、DM や ゲームに さそえるよ。', 'DM は 2人だけの へやだよ。']],
+  ['👥', 'いる人・DM', ['右（スマホは 👥）に、いま いる人が 出るよ。', '名前を 長おしすると、DM や ゲームに さそえるよ。', 'DM は 2人だけの 話す 場所だよ。ずっと のこるから、いつでも 書けるよ。', '「◀ チャットに もどる」を おしても、DM は 消えないよ。']],
   ['🎮', 'ミニゲーム', ['右の「🧰 コンテンツ」（スマホは 🧰）の 🎮 で ミニゲームが できるよ。', 'コンピューターと たいせん したり、いる人を さそって あそべるよ。', '勝つと チャットに 出るよ。']],
   ['⚙', 'せってい', ['⚙ で 名前・アバターを かえられるよ。', '「📁 画像」で、じぶんの 画像を アイコンに できるよ。', '音・けしきの 画質・通知（ピロン）も ここで かえられるよ。']],
   ['📅', 'サークルの 予定', ['左（スマホは 上）に、サークルの 予定が 出るよ。', '「きょう！」「あと ○日」で、あと 何日か わかるよ。', '予定は 先生が 作るよ。']],
@@ -4634,7 +4633,7 @@ function logout(msg) {
   clearTimeout(pollT); // 出ても とじていても 通知は オンのまま (止めたい ときは せっていの「🔕 オフにする」)
   store.del('pass'); store.del('admin'); pass = ''; admin = ''; isAdmin = false; role = ''; admMark(); plans = []; renderPlans(); $('admModal').classList.add('hide'); ver = ''; msgs = []; firstLoad = true;
   room = ''; dm = { invites: [], rooms: [] }; pend = []; onKey = ''; dmFirst = true; renderPend();
-  $('chat').classList.remove('dm'); $('backBtn').classList.add('hide'); $('endBtn').classList.add('hide'); $('inviteBox').classList.add('hide');
+  $('chat').classList.remove('dm'); $('backBtn').classList.add('hide'); $('inviteBox').classList.add('hide');
   $('setModal').classList.add('hide');
   if (sg && sg.mode === 'ai') sgSaveAI(); sg = null; mgSave(); mg = null; sgNet = { inv: [], games: [] }; $('sg').classList.add('hide'); $('mg').classList.add('hide'); $('sgInvBox').classList.add('hide');
   $('chat').classList.add('hide'); $('login').classList.remove('hide');
