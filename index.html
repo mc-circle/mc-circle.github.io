@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.38.1 */
+/* マイクラサークル チャット v1.39.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -177,6 +177,12 @@ aside h2{font-size:16px;margin:0 0 8px;color:var(--gold);font-weight:normal}
 footer{background:rgba(0,0,0,.8);border-top:3px solid #000;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
 .bar{display:flex;gap:8px}
 .bar .in{flex:1;background:rgba(0,0,0,.6)}
+/* スタンプの 絵も 入る 入力らん (stBox) */
+.stb{line-height:1.35;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;cursor:text;text-align:left}
+.stb.empty::before{content:attr(data-ph);float:left;width:100%;height:1.35em;margin-bottom:-1.35em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#888;pointer-events:none}
+.stb img{width:24px;height:24px;margin:-3px 0;vertical-align:middle;image-rendering:pixelated}
+.stIn{width:2em;height:2em;vertical-align:middle;image-rendering:pixelated}.req .stIn,.pend .stIn,#replyT .stIn{width:1.4em;height:1.4em}
+.m .stamp.mul{display:flex;flex-wrap:wrap;align-items:center}
 .bar .btn{flex:none;padding:6px 12px}
 header .btn.pixb{padding:0!important}header .pixb .pix{width:42px!important;height:42px!important}
 /* ドット絵の ボタンは 灰色の 地を なくして 絵だけ 見せる */
@@ -463,7 +469,7 @@ footer{position:relative}
   #stampBtn,#picBtn{border-width:0!important}#moreBtn{width:40px;min-width:40px;height:40px!important;min-height:40px!important;margin:-2px 0;font-size:24px}
   #sendForm>.btn{min-height:36px!important;height:36px}
   #msgIn{height:36px;min-height:36px;padding:6px 8px}#sendBtn{padding:0!important;width:40px;min-width:40px;height:40px!important;min-height:40px!important;margin:-2px 0;align-self:center;justify-content:center;flex:none}#sendBtn .sendT{display:none}#sendBtn .pix{width:30px;height:30px}
-  #msgIn::placeholder{font-size:14px} /* スマホは らんが せまいので 小さい 字で「メッセージ」だけ */
+  #msgIn.empty::before{font-size:14px;line-height:24px;height:24px;margin-bottom:-24px} /* スマホは らんが せまいので 小さい 字で「メッセージ」だけ */
 }
 h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
 /* 使いかた (本) */
@@ -744,7 +750,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
       <button class="btn pixb" id="picBtn" type="button" aria-label="画像や 動画を 送る" title="画像や 動画を 送る"><img class="pix" id="picImg" alt=""></button>
       <input type="file" id="picIn" accept="image/*,video/mp4,video/webm,video/quicktime" class="hide">
       <button class="btn" id="moreBtn" type="button" aria-label="座標や 投票を 送る">➕</button>
-      <textarea class="in" id="msgIn" maxlength="200" rows="1" placeholder="メッセージを書いてね。Shift＋Enterで改行できるよ" aria-describedby="count"></textarea>
+      <div class="in stb empty" id="msgIn" role="textbox" aria-multiline="true" aria-label="メッセージ" data-ph="メッセージを書いてね。Shift＋Enterで改行できるよ" aria-describedby="count"></div>
       <button class="btn green" id="sendBtn" type="submit" aria-label="送る" title="送る"><img class="pix" id="sendImg" alt=""><span class="sendT">送る</span></button>
     </form>
     <div id="count"></div>
@@ -1457,7 +1463,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.38.1';
+const VERSION = '1.39.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -2648,7 +2654,7 @@ function render() {
       who.append(b); if (m.g) who.append(mk('span', 'mct', '@' + m.g)); who.append(tm);
       body.append(who);
       if (m.re) {
-        const q = mk('button', 'req', `↩ ${m.re.n}：${m.re.x}`); q.type = 'button'; q.setAttribute('aria-label', `${m.re.n} への 返信。もとの メッセージを 見る`);
+        const q = stFill(mk('button', 'req', `↩ ${m.re.n}：`), m.re.x, 'stIn'); q.type = 'button'; q.setAttribute('aria-label', `${m.re.n} への 返信。もとの メッセージを 見る`);
         q.onclick = ev => { ev.stopPropagation(); jumpTo(m.re.id); };
         body.append(q);
       }
@@ -2666,7 +2672,10 @@ function render() {
         tx = document.createElement('div');
         tx.className = m.k === 'stamp' ? 'stamp' : 'tx';
         if (m.k === 'stamp' && MCST[m.x]) { const im = mk('img', 'pxst'); im.src = MCST[m.x].src; im.alt = MCST[m.x].n; im.title = MCST[m.x].n; tx.append(im); }
-        else if (m.k === 'stamp') tx.textContent = m.x; else fillText(tx, m.x);
+        else if (m.k === 'stamp') { // いくつも ならべた スタンプ。ドラゴン→ブレスの じゅんでも つながるように 入れかえる
+          const B = stTok(PAIR[0]), D = stTok(PAIR[1]); tx.classList.add('mul');
+          stFill(tx, m.x.split(B + D).map(s => s.split(D + B).join(B + D)).join(B + D), 'pxst');
+        } else fillText(tx, m.x);
         if (m.e) tx.append(mk('span', 'ed', '（直したよ）'));
       }
       body.append(tx);
@@ -2783,11 +2792,20 @@ async function sendText(text, kind, at) {
   } finally { sending = false; $('sendBtn').disabled = false; }
 }$('sendForm').onsubmit = async ev => {
   ev.preventDefault();
-  const t = $('msgIn').value.trim();
-  if (!t) return;
-  if (await sendText(tidyText(t), 'msg')) clearIn();
-  $('msgIn').focus();
+  const open = !$('stamps').classList.contains('hide');
+  if (!$('msgIn').value.trim()) return;
+  if (await sendIn()) { clearIn(); $('stamps').classList.add('hide'); }
+  if (!(touchy && open)) $('msgIn').focus();
 };
+// 入力らんの 中みを 送る。スタンプだけなら 大きい スタンプ、文字と まざっていたら ふつうの メッセージ
+const MSG_MAX = 200;
+async function sendIn(at) {
+  let t = tidyText($('msgIn').value.trim());
+  if (t.length > MSG_MAX) { toast(`長すぎるよ。あと ${t.length - MSG_MAX}文字 へらしてね`); return false; }
+  if (!stOnly(t)) return sendText(t, 'msg', at);
+  t = t.replace(/\s/g, ''); const p = stSplit(t);
+  return sendText(p.length === 1 && p[0].c || t, 'stamp', at);
+}
 // 改行: パソコンは Shift+Enter、スマホは 改行キー (送るのは 送るボタン)
 const touchy = matchMedia('(pointer:coarse)').matches;
 function growIn() { const i = $('msgIn'), b = innerWidth <= 700 ? 36 : 46; i.style.height = b + 'px'; i.style.height = (i.scrollHeight > b ? i.scrollHeight + 4 : b) + 'px'; }
@@ -2800,20 +2818,91 @@ $('msgIn').addEventListener('keydown', e => {
 });
 $('msgIn').addEventListener('input', () => {
   const v = $('msgIn').value, l = v.length, ln = v.split('\n').length;
-  $('count').textContent = ln > LINES ? `改行は ${LINES}行まで（あとは 1行に つながるよ）` : l > 150 ? `${l} / 200` : '';
+  $('count').textContent = ln > LINES ? `改行は ${LINES}行まで（あとは 1行に つながるよ）` : l > MSG_MAX ? `${l} / 200（長すぎるよ）` : l > 150 ? `${l} / 200` : '';
   growIn();
 });
 
 // よく 使う ふつうの スタンプ (v1.27.8)
 // マイクラ ふうの ドット絵 スタンプ: mc:〜 で 送る。絵は アイコンの ところで 作る (1.28.0)
 const MCST = {};
+/* ---------- 入力らんに スタンプを 入れる (v1.39.0) ----------
+ * 画面では 絵、送るときは「:羊:」の ような 文字。受けとった 画面で また 絵に もどす。
+ * スタンプの 名前を かえると 前の メッセージが 絵に ならないので、名前は かえない */
+const STN = {};                 // 「羊」→ 'mc:sheep' (名前の すきまは とる)
+let STRE = /(?!)/g, EMRE = /(?!)/g;
+const stTok = c => ':' + MCST[c].n.replace(/\s/g, '') + ':';
+function stSplit(x) { // 文字と スタンプに 分ける
+  x = String(x); if (MCST[x]) return [{ c: x }];
+  const o = []; let p = 0;
+  for (const h of x.matchAll(STRE)) { if (h.index > p) o.push(x.slice(p, h.index)); o.push({ c: STN[h[1]] }); p = h.index + h[0].length; }
+  if (p < x.length) o.push(x.slice(p));
+  return o;
+}
+function stImg(c, cls) { const im = mk('img', cls); im.src = MCST[c].src; im.alt = im.title = MCST[c].n; im.draggable = false; return im; }
+function stFill(el, x, cls) { for (const p of stSplit(x)) el.append(p.c ? stImg(p.c, cls) : p); return el; }
+const stOnly = x => !!x.trim() && !x.replace(STRE, '').replace(EMRE, '').trim(); // スタンプだけ?
+// ふつうの 四角を「スタンプも 入る 入力らん」に する。value などは textarea と 同じように つかえる
+function stBox(el) {
+  el.contentEditable = 'true'; try { el.contentEditable = 'plaintext-only'; } catch (e) {}
+  let saved = null;
+  const ser = n => { let s = '';
+    for (const c of n.childNodes) {
+      if (c.nodeType === 3) s += c.data;
+      else if (c.nodeType !== 1) continue;
+      else if (c.dataset.st) s += c.dataset.st;
+      else if (c.tagName === 'BR') s += '\n';
+      else { const i = ser(c); if (s && !s.endsWith('\n')) s += '\n'; s += i === '\n' ? '' : i; }
+    }
+    return s.replace(/\u00a0/g, ' '); };
+  const sync = () => el.classList.toggle('empty', !el.querySelector('img') && !ser(el).replace(/\n$/, ''));
+  const keep = () => { const s = getSelection(); if (s.rangeCount && el.contains(s.getRangeAt(0).commonAncestorContainer)) saved = s.getRangeAt(0).cloneRange(); };
+  const go = r => { saved = r; const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const end = () => { const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); return r; };
+  const inImg = c => { const im = stImg(c, ''); im.dataset.st = stTok(c); return im; };
+  document.addEventListener('selectionchange', keep);
+  el.addEventListener('input', sync);
+  el.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\r\n?/g, '\n')); });
+  el.addEventListener('drop', e => e.preventDefault());
+  Object.defineProperties(el, {
+    value: { get: () => ser(el), set: v => { el.textContent = ''; saved = null; for (const p of v ? stSplit(v) : []) el.append(p.c ? inImg(p.c) : p); sync(); } },
+    placeholder: { set: v => { el.dataset.ph = v; } },
+    selectionStart: { get: () => { if (!saved || !el.contains(saved.startContainer)) return null; const r = document.createRange(); r.selectNodeContents(el); r.setEnd(saved.startContainer, saved.startOffset); return ser(r.cloneContents()).length; } }
+  });
+  el.setSelectionRange = n => { // n 文字めの うしろに カーソルを おく
+    for (const c of el.childNodes) {
+      const l = c.nodeType === 3 ? c.data.length : c.dataset.st ? c.dataset.st.length : 1;
+      if (n <= l) { const r = document.createRange(); if (c.nodeType === 3) r.setStart(c, n); else if (n) r.setStartAfter(c); else r.setStartBefore(c); r.collapse(true); return go(r); }
+      n -= l;
+    }
+    go(end());
+  };
+  el.put = (x, foc) => { // カーソルの ところに スタンプを 入れる
+    const r = saved && el.contains(saved.startContainer) ? saved.cloneRange() : end();
+    const n = MCST[x] ? inImg(x) : document.createTextNode(x);
+    r.deleteContents(); r.insertNode(n); r.setStartAfter(n); r.collapse(true);
+    if (foc) { el.focus({ preventScroll: true }); go(r); } else saved = r;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    if (!r.cloneRange().endContainer.childNodes[r.endOffset]) el.scrollTop = el.scrollHeight;
+  };
+  return el;
+}
+stBox($('msgIn'));
+function putStamp(x) {
+  const i = $('msgIn');
+  if (i.value.length + (MCST[x] ? stTok(x) : x).length > MSG_MAX) { toast('もう いっぱいだよ。ここまでで 送ってね'); return; }
+  i.put(x, !touchy);
+}
+// スタンプを おしても、入力らんの カーソルが 消えないように する
+$('stamps').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+// スマホ: 文字を 書きはじめたら スタンプの 一覧は とじる (キーボードと 両方だと せまい)
+$('msgIn').addEventListener('focus', () => { if (touchy) $('stamps').classList.add('hide'); });
 const STAMPS = ['👍', '👌', '🙆', '🙅', '👏', '🙏', '👋', '💪', '😊', '😆', '😂', '🤣', '😮', '🤔', '😢', '😭', '😡', '😱', '😎', '🥺', '❤️', '✨', '🎉', '🔥', '💯', '⭐', '❓', '💤'];
 for (const s of STAMPS) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = s; b.setAttribute('aria-label', 'スタンプ ' + s);
-  b.onclick = async () => { $('stamps').classList.add('hide'); await sendText(s, 'stamp'); };
+  b.onclick = () => putStamp(s);
   $('stamps').append(b);
 }
-$('stampBtn').onclick = () => { $('moreBar').classList.add('hide'); $('stamps').classList.toggle('hide'); };
+$('stampBtn').onclick = () => { $('moreBar').classList.add('hide'); if (touchy) $('msgIn').blur(); $('stamps').classList.toggle('hide'); };
 
 /* ---------- 画像 ---------- */
 const imgs = {};      // id → data URL
@@ -3026,7 +3115,7 @@ $('laterAt').addEventListener('change', () => {
 function openLater() {
   const t = $('msgIn').value.trim();
   if (!t) { toast('先に メッセージを 書いてから 長おししてね'); $('msgIn').focus(); return; }
-  $('laterTx').textContent = t;
+  $('laterTx').textContent = ''; stFill($('laterTx'), t, 'stIn');
   laterMin = 0; laterAt = 0; $('laterAt').value = ''; markTimes(); laterInfo();
   $('laterModal').classList.remove('hide');
 }
@@ -3036,7 +3125,7 @@ $('laterOk').onclick = async () => {
   const at = laterWhen(), t = $('msgIn').value.trim();
   if (!at || !t) return;
   $('laterModal').classList.add('hide');
-  if (await sendText(tidyText(t), 'msg', at)) clearIn();
+  if (await sendIn(at)) { clearIn(); $('stamps').classList.add('hide'); }
 };
 
 let pend = [];
@@ -3044,7 +3133,7 @@ function renderPend() {
   const box = $('pendBar'); box.textContent = '';
   for (const p of pend) {
     const e = document.createElement('div'); e.className = 'pend';
-    const s = document.createElement('span'); s.textContent = `⏰ ${hm(p.t)}「${p.x}」`; s.title = p.x;
+    const s = document.createElement('span'); s.append(`⏰ ${hm(p.t)}「`); stFill(s, p.x, 'stIn').append('」'); s.title = snip(p);
     const c = document.createElement('button'); c.type = 'button'; c.className = 'btn'; c.textContent = 'とりけす';
     c.onclick = async () => {
       c.disabled = true;
@@ -3177,14 +3266,17 @@ async function invite(o) {
 const REACTS = ['👍', '❤️', '😂', '😮', '😢', '🎉'];
 const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const mentions = m => !!me.n && m.n !== me.n && m.k === 'msg' && new RegExp('@' + escRe(me.n) + '(?![^\\s@　])').test(m.x);
+const mentions = m => !!me.n && m.n !== me.n && m.k === 'msg' && new RegExp('@' + escRe(me.n) + '(?![^\\s@　])').test(m.x.replace(STRE, ' '));
 
 // @名前 を 黄色に する
 function fillText(el, x) {
-  for (const p of String(x).split(/(@[^\s@　]{1,12})/)) {
+  for (const s of stSplit(x)) {
+   if (s.c) { el.append(stImg(s.c, 'stIn')); continue; }
+   for (const p of s.split(/(@[^\s@　]{1,12})/)) {
     if (!p) continue;
     if (p[0] === '@' && p.length > 1) el.append(mk('span', 'at' + (p.slice(1) === me.n ? ' mine' : ''), p));
     else el.append(p);
+   }
   }
 }
 
@@ -3264,7 +3356,7 @@ function copyText(x) {
 
 function editMine(m) {
   const w = mk('div', 'modal'), c = mk('div', 'card');
-  const inp = mk('textarea', 'in'); inp.maxLength = 200; inp.rows = 4; inp.value = m.x; inp.setAttribute('aria-label', '直した メッセージ');
+  const inp = stBox(mk('div', 'in stb')); inp.style.minHeight = '110px'; inp.style.maxHeight = '40vh'; inp.value = m.x; inp.setAttribute('role', 'textbox'); inp.setAttribute('aria-multiline', 'true'); inp.setAttribute('aria-label', '直した メッセージ');
   const row = mk('div', 'row');
   const ok = mk('button', 'btn green', '直す'); ok.type = 'button';
   const no = mk('button', 'btn', 'やめる'); no.type = 'button';
@@ -3272,6 +3364,7 @@ function editMine(m) {
   const save = async () => {
     const v = tidyText(inp.value);
     if (!v) { toast('なにか 書いてね'); return; }
+    if (v.length > MSG_MAX) { toast(`長すぎるよ。あと ${v.length - MSG_MAX}文字 へらしてね`); return; }
     if (v === m.x) { close(); return; }
     ok.disabled = true;
     try { updMsg(await api('editMsg', pass, W(), m.id, v, room)); close(); toast('直したよ'); }
@@ -3281,7 +3374,7 @@ function editMine(m) {
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !e.shiftKey && !touchy) { e.preventDefault(); save(); } });
   row.append(ok, no);
   c.append(mk('h2', '', '✏ メッセージを 直す'), inp, mk('p', 'note', touchy ? '直すと「直したよ」と 出るよ。' : '直すと「直したよ」と 出るよ。Shift+Enter で 改行。'), row);
-  w.append(c); document.body.append(w); inp.focus(); inp.select();
+  w.append(c); document.body.append(w); inp.focus(); inp.setSelectionRange(1e6);
 }
 
 async function delMineMsg(m) {
@@ -3342,7 +3435,7 @@ function snip(m) {
   if (m.k === 'vid') return '🎬 動画';
   if (m.k === 'coord') { const c = parseJ(m.x); return '📍 ' + (c && c.t || '座標'); }
   if (m.k === 'vote') { const v = parseJ(m.x); return '📊 ' + (v ? v.q : '投票'); }
-  return String(m.x).replace(/\s*\n\s*/g, ' ');
+  return String(m.x).replace(STRE, '［$1］').replace(/\s*\n\s*/g, ' ');
 }
 // 改行の 整理: 空行は 1つまで、10行より 下は 1行に つなげる
 const LINES = 10;
@@ -4101,10 +4194,12 @@ $('doorImg').src = DOOR_PX; document.querySelectorAll('.calImg').forEach(i => i.
     const code = 'mc:' + id; MCST[code] = { n, src };
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.title = n; b.setAttribute('aria-label', 'スタンプ ' + n);
     const im = document.createElement('img'); im.className = 'pix'; im.alt = ''; im.src = src; b.append(im);
-    b.onclick = async () => { $('stamps').classList.add('hide'); await sendText(code, 'stamp'); };
+    STN[n.replace(/\s/g, '')] = code;
+    b.onclick = () => putStamp(code);
     $('stamps').append(b);
   }
   }
+  STRE = new RegExp(':(' + Object.keys(STN).map(escRe).join('|') + '):', 'g'); EMRE = new RegExp(STAMPS.map(escRe).join('|'), 'g');
 }$('whoImg').src = PEOPLE_PX; $('contImg').src = ENDER_PX; $('contImg2').src = ENDER_PX;
 $('setImg').src = TABLE_PX; $('admImg').src = CMD_PX; $('stampImg').src = FACE_PX; $('picImg').src = PAINT_PX;
 
@@ -4113,7 +4208,7 @@ const GUIDE = [
   ['👋', 'はじめに', ['ここは サークルの みんなの チャットだよ。', 'あいことばを 知っている人だけが 入れるよ。', 'やさしい ことばで 話そうね。', '本名・住所・学校・電話番号は 書かないでね。']],
   ['💬', 'メッセージを 送る', ['下の らんに 書いて「送る」。パソコンは Enter でも 送れるよ。', 'パソコンは Shift + Enter で 改行。スマホは キーボードの 改行で 改行、送るボタンで 送るよ。', '1つの メッセージは 200文字、10行まで。', '@名前 と 書くと、その人に 知らせられるよ。']],
   ['👆', 'メッセージの メニュー', ['メッセージを おすと メニューが 出るよ。', 'リアクション（👍 ❤️ 😂 など）を つけられるよ。', '「↩ 返信する」で、その メッセージへの 返事が 書けるよ。', '自分の メッセージは「✏ 直す」「消す」が できるよ。']],
-  ['😀', 'スタンプ・画像・座標', ['😀 で スタンプを 送れるよ。', '「ドラゴンブレス」の つぎに「エンダードラゴン」を 送ると、絵が つながるよ！', '📷 で 画像を 送れるよ。顔や 名前、家や 学校が わかる 写真は 送らないでね。', '＋ で マイクラの 座標や、みんなに 聞く 投票を 送れるよ。']],
+  ['😀', 'スタンプ・画像・座標', ['スタンプを えらぶと、書く らんに 入るよ。「送る」で 送れるよ。', 'スタンプは いくつも ならべられるよ。文字と まぜても いいよ。', '「ドラゴンブレス」の つぎに「エンダードラゴン」を ならべると、絵が つながるよ！', '📷 で 画像を 送れるよ。顔や 名前、家や 学校が わかる 写真は 送らないでね。', '＋ で マイクラの 座標や、みんなに 聞く 投票を 送れるよ。']],
   ['⏰', '時間を きめて 送る', ['「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', '24時間 先まで、1人 5こまで。', 'まだ 送られていない ものは とりけせるよ。']],
   ['👥', 'いる人・DM', ['右（スマホは 👥）に、いま いる人が 出るよ。', '名前を 長おしすると、DM や ゲームに さそえるよ。', 'DM は 2人だけの 話す 場所だよ。ずっと のこるから、いつでも 書けるよ。', '「◀ チャットに もどる」を おしても、DM は 消えないよ。']],
   ['🎮', 'ミニゲーム', ['右の「🧰 コンテンツ」（スマホは 🧰）の 🎮 で ミニゲームが できるよ。', 'コンピューターと たいせん したり、いる人を さそって あそべるよ。', '勝つと チャットに 出るよ。']],
