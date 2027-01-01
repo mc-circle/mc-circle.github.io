@@ -9,7 +9,8 @@ async function peek() {
     const r = await c.match('mc-push-pass');
     if (!r) return null;
     const { pass, api } = await r.json();
-    const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'pushPeek', args: [pass] }) });
+    const s = await self.registration.pushManager.getSubscription().catch(() => null), ep = s ? s.endpoint : ''; // この きかいの 受け取り先 (DM の 通知か わかるように)
+    const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'pushPeek', args: [pass, ep] }) });
     const j = await res.json();
     return j.ok || null;
   } catch (e) { return null; }
@@ -20,7 +21,7 @@ self.addEventListener('push', e => {
     const m = await peek();
     await self.registration.showNotification(m ? m.n : 'マイクラサークル チャット', {
       body: m ? m.x : '新しい メッセージが あるよ',
-      tag: 'chat', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png'
+      tag: m && m.dm ? 'dm' : 'chat', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png'
     });
   })());
 });

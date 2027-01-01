@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.46.3 */
+/* マイクラサークル チャット v1.48.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -957,6 +957,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
       <option value="off">出さない</option>
     </select>
     <div class="ntpick hide" id="ntPick"></div>
+    <label><input type="checkbox" id="ntDmChk"> ✉ DM の 通知を 出す</label>
     <p class="note">チャットを ひらいている 間だけ、横から 出てくるよ。<button type="button" class="btn" id="baaTry">🔔 きいてみる</button></p>
     <div class="hide" id="pushBox"><label>📲 とじていても 通知</label><p class="note"><span id="pushNote"></span><button type="button" class="btn" id="pushBtn">📲 オンにする</button></p></div>
     <label for="plAlSel">📅 サークルの 予定の 前に おしらせ</label>
@@ -1486,7 +1487,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.46.3';
+const VERSION = '1.48.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -3271,14 +3272,14 @@ function openRoom(r) {
 $('backBtn').onclick = () => openRoom('');
 
 function handleDM(d) {
-  dm = d; let news = false, sheep = false;
+  dm = d; let sheep = false;
   for (const x of d.rooms) {
     if (prevS[x.r] === 'wait' && x.s === 'ok') toast(`✉ ${x.n} が DM を うけてくれたよ！`);
     if (prevS[x.r] === 'wait' && x.s === 'no') toast(`${x.n} は いまは DM できないみたい`);
-    if (!dmFirst && x.s === 'ok' && x.r !== room && x.lt > (lastLt[x.r] || 0) && x.lt > (seen[x.r] || 0)) { if (ntMode !== 'off' && ntWant(x.n, x.g)) { sheep = true; notify(x.a, x.n, '✉ DM が きたよ', () => openRoom(x.r)); } else { news = true; toast(`✉ ${x.n} から メッセージが きたよ`); } }
+    if (!dmFirst && x.s === 'ok' && x.r !== room && x.lt > (lastLt[x.r] || 0) && x.lt > (seen[x.r] || 0)) { if (ntDm) { sheep = true; notify(x.a, x.n, '✉ DM が きたよ', () => openRoom(x.r)); } }
     prevS[x.r] = x.s; lastLt[x.r] = x.lt;
   }
-  if (sound) { if (sheep) baa(); else if (news) beep(); }
+  if (sound && sheep) baa();
   dmFirst = false;
   renderDM(); dmBar(); showInvite();
 }
@@ -3747,7 +3748,7 @@ function beep() {
 document.addEventListener('pointerdown', () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} }, { once: true });
 
 /* ---------- 通知（横から 出る + ピロン） ---------- */
-let ntMode = store.get('ntMode', 'all'), ntWho = store.get('ntWho', []);
+let ntMode = store.get('ntMode', 'all'), ntWho = store.get('ntWho', []), ntDm = store.get('ntDm', true) !== false; // ntDm: DM の 通知 (ntMode とは べつ)
 // えらんだ 人は「@プレイヤー名」(小文字) で おぼえる。ニックネームを かえても ずれない。プレイヤー名が ない 人だけ ニックネーム
 const ntKey = g => '@' + g.toLowerCase();
 const ntWant = (n, g) => ntMode === 'all' || (ntMode === 'pick' && (ntWho.includes(n) || (!!g && ntWho.includes(ntKey(g)))));
@@ -3864,7 +3865,7 @@ $('setBtn').onclick = () => {
   $('name2').disabled = role === 'kaji'; $('name2N').textContent = role === 'kaji' ? '開発さん用の あいことばで 入ったので、名前は「開発さん」だよ' : 'どんな 文字でも OK（12文字まで）';
   $('plAlSel').value = String(plAl);
   $('fxSel').value = String(store.get('fxq', 'auto')); fxNote(); mcShow(); if (role !== 'spec') api('getMc', pass, W()).then(r => { mc = r; mcShow(); }).catch(() => {});
-  $('ntSel').value = ntMode; ntPickFill(); pushUi();
+  $('ntSel').value = ntMode; $('ntDmChk').checked = ntDm; ntPickFill(); pushUi();
   loadRoster().then(() => { if (!$('ntPick').querySelector('input:focus') && !ntTouch) ntPickFill(); }); ntTouch = false;
   pickHeads($('heads2'), pickA2, id => pickA2 = id, $('setErr'));
   $('setModal').classList.remove('hide');
@@ -3886,7 +3887,7 @@ $('saveSet').onclick = async () => {
   me = { n, a: pickA2 }; store.set('me', me);
   sound = $('sndChk').checked; store.set('sound', sound);
   BGM.set($('bgmChk').checked);
-  ntMode = $('ntSel').value; store.set('ntMode', ntMode);
+  ntMode = $('ntSel').value; store.set('ntMode', ntMode); ntDm = $('ntDmChk').checked; store.set('ntDm', ntDm);
   if (ntMode === 'pick') {
     const cs = [...$('ntPick').querySelectorAll('input:checked')]; ntWho = cs.map(c => c.value); store.set('ntWho', ntWho);
     store.set('ntLab', Object.fromEntries(cs.map(c => [c.value, c.dataset.n])));
@@ -3928,7 +3929,7 @@ async function pushUi() {
   btn.classList.remove('hide');
   btn.textContent = sub ? '🔕 オフにする' : '📲 オンにする';
   note.textContent = Notification.permission === 'denied' ? '通知が ブロックされているよ。スマホの せっていで 通知を ゆるしてね'
-    : sub ? 'オンだよ。チャットを とじていても、上の「通知を 出す 人」の メッセージで 通知が 来るよ' : 'オフだよ';
+    : sub ? 'オンだよ。チャットを とじていても、上で えらんだ 通知が 来るよ' : 'オフだよ';
 }
 $('pushBtn').onclick = async () => {
   $('pushBtn').disabled = true;
@@ -3944,7 +3945,7 @@ $('pushBtn').onclick = async () => {
       const key = await api('pushKey', pass);
       const s = await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(key) });
       pushPass();
-      await api('pushSub', pass, W(), s.toJSON(), ntMode, ntWho);
+      await api('pushSub', pass, W(), s.toJSON(), ntMode, ntWho, 2, ntDm ? 1 : 0);
       toast('通知を オンにしたよ');
     }
   } catch (e) { toast(String(e && e.message).match(/^[A-Z]+$/) ? errText(e) : '通知を オンに できなかったよ'); }
@@ -3960,7 +3961,7 @@ async function pushSync() {
   if (!PUSH_OK || !pass) return;
   pushPass();
   const s = await pushSubNow();
-  if (s) api('pushSub', pass, W(), s.toJSON(), ntMode, ntWho).catch(() => {});
+  if (s) api('pushSub', pass, W(), s.toJSON(), ntMode, ntWho, 2, ntDm ? 1 : 0).catch(() => {});
 }
 
 /* ---------- 管理 (先生・大人用。大人が 使うので 漢字で 書く) ---------- */
@@ -4421,7 +4422,7 @@ const GUIDE = [
   ['✉', 'DM の やりかた', ['DM は 2人だけで 話せる 場所だよ。うしろの 絵が「ひみつきち」なら DM だよ。プレイヤー名が ある 人どうしで できるよ。', '① いる人の 下の「✉ DM を する」を おす。', '② 人を えらぶ。プレイヤー名を よく 見てね。いま いない人にも 送れるよ。', '③ いつもと 同じように 書いて「送る」。「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', 'はじめての 相手は、「うける」を おすと 読めるよ。それまでも つづけて 書けるよ。', 'DM が きて、いやなら「ことわる」で いいよ。', 'つぎからは「✉ DM」に ある 名前を おすと、すぐ ひらくよ。', '「◀ チャットに もどる」を おしても DM は 消えないよ。メッセージは 30日たつと 消えるよ。']],
   ['⚙', 'せってい', ['作業台の ボタンで ひらくよ。', 'ニックネーム・プレイヤー名・アバターを かえられるよ。', '「📁 画像」で、じぶんの 画像を アイコンに できるよ。', '新しい メッセージの 音と、🎵 チャットの 音楽を、ならすか えらべるよ。', 'うごきが おそい ときは、「けしきの 画質」を「かるい」に してみてね。', 'かえたら、さいごに「OK」を おしてね。']],
   ['📱', 'アプリ版', ['アプリ版（ばん）は、スマホや パソコンに 入れて つかえる チャットだよ。中身は いつもの チャットと 同じで、お金は かからないよ。', 'アプリ版なら、チャットを とじていても 通知が 来るように できるよ。', '入れ方は、おうちの人と いっしょに 見てね。まず、ここを ひらくよ → https://mc-circle.github.io/', 'iPhone・iPad：Safari で ひらいて、共有ボタン（□に↑）→「ホーム画面に追加」。', 'Android：Chrome で ひらいて、右上の「⋮」→「ホーム画面に追加」。', 'パソコン：Edge で ひらいて、右上の「…」→「アプリ」→ インストールを えらぶ。', '入れたら、新しく できた アイコンから ひらいてね。', 'はじめて ひらいた ときは、ニックネーム・あいことば・プレイヤー名を もう一度 入れてね。']],
-  ['🔔', '通知', ['新しい メッセージが 来たことを、音や 画面で 知らせて くれるよ。', 'チャットを とじていても 通知が ほしい ときは、先に「アプリ版」を 入れてね。', 'アプリ版の せっていで「📲 とじていても 通知」を オンに してね。「許可（きょか）」を 聞かれたら、許可を おしてね。', '「🔔 通知を 出す 人」で、みんな・えらんだ 人だけ・出さない を えらべるよ。', 'サークルの 予定の 前に、おしらせを 出すことも できるよ。', '「出る」で 出ても 通知は 来るよ。とめる ときは「🔕 オフにする」を おしてね。']],
+  ['🔔', '通知', ['新しい メッセージが 来たことを、音や 画面で 知らせて くれるよ。', 'チャットを とじていても 通知が ほしい ときは、先に「アプリ版」を 入れてね。', 'アプリ版の せっていで「📲 とじていても 通知」を オンに してね。「許可（きょか）」を 聞かれたら、許可を おしてね。', '「🔔 通知を 出す 人」で、みんな・えらんだ 人だけ・出さない を えらべるよ。', 'サークルの 予定の 前に、おしらせを 出すことも できるよ。', '「出る」で 出ても 通知は 来るよ。とめる ときは「🔕 オフにする」を おしてね。', 'DM が 来たときも 通知が 出るよ。だれからかは 出るけど、DM の 中身は 出ないよ。DM の 通知だけ とめる ときは、せっていの「✉ DM の 通知を 出す」の チェックを はずしてね。']],
   ['📅', 'サークルの 予定', ['左（スマホは 上）に、サークルの 予定が 出るよ。', '「きょう！」「あと ○日」で、あと 何日か わかるよ。', '予定は 先生が 作るよ。']],
   ['🧰', 'コンテンツ', ['右（スマホは エンダーチェストの ボタン）に あるよ。', 'レッドストーン研究所・ミニゲーム・アンケート・ワールド情報が ひらけるよ。', '「ワールド情報」は、サークルの ワールドの ことが わかる アプリだよ。この ボタンから ひらくと、あいことばを もう一度 入れなくて いいよ。']],
   ['🎮', 'ミニゲーム', ['「コンテンツ」の ミニゲームで あそべるよ。', 'ブロックオセロ・4つならべ・しょうぎ・クリーパーさがしが あるよ。', 'コンピューターと たいせん したり、いる人を さそって あそべるよ。クリーパーさがしは 1人で あそぶよ。', '「❓」で あそびかたが 読めるよ。', '勝つと チャットに 出るよ。']],
