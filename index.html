@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.49.2 */
+/* マイクラサークル チャット v1.50.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -439,6 +439,9 @@ footer{position:relative}
 #planForm{border:2px solid #ffff55;padding:10px;margin-top:8px;background:rgba(0,0,0,.4)}
 #planForm .chk{display:flex;align-items:center;gap:8px}
 #planForm textarea{min-height:80px}
+.plbar .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}
+#planListH{margin-top:16px}
+@media(max-width:480px){.plbar .btn{flex:1 1 auto;font-size:14px;white-space:nowrap}}
 .ntpick{max-height:260px;overflow:auto;border:2px solid #555;padding:0 8px 4px;margin:4px 0}
 .ntpick label,.ntpick .nth{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 8px;margin:0;min-height:38px;border-bottom:1px solid #333;line-height:1.25;overflow-wrap:anywhere}
 .ntpick label:last-child{border-bottom:0}.ntpick input{width:26px;height:26px;margin:0}.ntpick .no{color:#888}
@@ -815,8 +818,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
         </section>
         <section class="mcwp" role="tabpanel" id="pane-plan" aria-labelledby="tab-plan">
           <p class="note">「表示中」の予定は、チャット画面の左側（スマホでは上）に「あと○日」と一緒に表示されます。過ぎた日の予定は自動で表示されなくなります。</p>
-          <div id="admPlans"></div>
-          <div class="row"><button class="btn green" id="planNew" type="button">＋ 新しい予定を作成</button></div>
+          <div class="row plbar"><button class="btn" id="planPast" type="button">過去の予定</button><button class="btn green" id="planNew" type="button">＋ 新しい予定を作成</button></div>
           <div id="planForm" class="hide">
             <h3 class="admh" id="planFormH">新しい予定</h3>
             <label for="plD">日付</label>
@@ -832,6 +834,8 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
             <label class="chk"><input type="checkbox" id="plOn" checked> チャットに表示する</label>
             <div class="row"><button class="btn green" id="plSave" type="button">保存</button><button class="btn" id="plCancel" type="button">キャンセル</button></div>
           </div>
+          <h3 class="admh" id="planListH">予定一覧</h3>
+          <div id="admPlans"></div>
         </section>
         <section class="mcwp hide" role="tabpanel" id="pane-pass" aria-labelledby="tab-pass">
           <h3 class="admh">合言葉を変更</h3>
@@ -862,8 +866,8 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
           <ul class="memo">
             <li>「＋ 新しい予定を作成」で、日付・時間・場所・メッセージを入れて保存します。</li>
             <li>「チャットに表示する」にチェックが入っている予定だけが、チャット画面の左側（スマホでは上）に「あと○日」と出ます。</li>
-            <li>一覧の予定の「✏ 編集」で直す、「📋 コピー」で同じ内容の予定を作る、「非表示にする／表示する」で出す・かくす、「🗑 削除」で消すことができます。</li><li>過ぎた日の予定は、チャットには自動で表示されなくなります。</li>
-            <li>予定は30件まで作れます。</li>
+            <li>一覧の予定の「✏ 編集」で直す、「📋 コピー」で同じ内容の予定を作る、「非表示にする／表示する」で出す・かくす、「🗑 削除」で消すことができます。</li><li>過ぎた日の予定は、チャットには自動で表示されなくなります。「過去の予定」を押すと見られます。コピーして、次の予定を作ることもできます。</li>
+            <li>終わった予定は、30日たつと自動で消えます。予定は、過去のものも合わせて30件まで作れます。</li>
           </ul>
           <h3 class="admh">合言葉 ／ 管理番号</h3>
           <ul class="memo">
@@ -1509,7 +1513,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.49.2';
+const VERSION = '1.50.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -3994,7 +3998,7 @@ function admErrText(e) {
   const m = String(e && e.message || e);
   const T = { ADMLOCK: '管理番号を10回間違えたため、10分間ロックされています。', NOTADMIN: '管理番号が違います。管理モードに入り直してください。',
     BADLEN: '4〜30文字にしてください。', SAMESECRET: '合言葉と管理番号は、別のものにしてください。', BADDATE: '日付を入力してください。',
-    PLANMAX: '予定は30件までです。古い予定を削除してください。', BADPASS: '合言葉が違います。入り直してください。',
+    PLANMAX: '予定は30件までです。いらない予定を削除してください。', BADPASS: '合言葉が違います。入り直してください。',
     SELFOFF: '自分をOFFにすることはできません。', GONE: 'その人が見つかりません。開き直してください。', LEFT: 'この端末の人は在籍OFFになっています。',
     KAJINO: 'おためしモード（開発さん用）では、合言葉と管理番号は変えられません。', SPECIALPASS: 'その言葉は特別なあいことばなので使えません。別のものにしてください。' };
   for (const k in T) if (m.includes(k)) return T[k];
@@ -4958,7 +4962,7 @@ $('passGo').onclick = () => admChange('pass', 'newPass', 'newPass2');
 $('admNewGo').onclick = () => admChange('admin', 'newAdm', 'newAdm2');
 
 /* ---------- サークルの予定 ---------- */
-let plans = [], admPlanList = [], planEdit = '';
+let plans = [], admPlanList = [], planEdit = '', admPast = false; // admPast: 管理画面で「過去の予定」を 見ている
 const PWD = '日月火水木金土';
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function dayDiff(s) {
@@ -5050,15 +5054,21 @@ $('plAlTry').onclick = () => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && pass) renderPlans(); });
 
 async function admLoadPlans() {
+  admPast = false;
   $('admPlans').textContent = '読み込み中…';
   try { admPlanList = (await api('adminPlans', pass, admin)) || []; admRenderPlans(); }
   catch (e) { $('admPlans').textContent = ''; admErr(admErrText(e)); }
 }
 function admRenderPlans() {
   const box = $('admPlans'); box.textContent = '';
-  if (!admPlanList.length) { box.append(mk('p', 'note', 'まだ予定はありません。')); return; }
-  for (const p of admPlanList) {
-    const n = dayDiff(p.d), c = mk('div', 'apl' + (n < 0 ? ' past' : ''));
+  const past = admPlanList.filter(p => dayDiff(p.d) < 0).reverse(); // 新しい 順
+  const list = admPast ? past : admPlanList.filter(p => dayDiff(p.d) >= 0);
+  $('planListH').textContent = admPast ? '過去の予定' : '予定一覧';
+  $('planPast').textContent = admPast ? '◀ 予定一覧' : `過去の予定（${past.length}件）`;
+  if (!list.length) { box.append(mk('p', 'note', admPast ? '過去の予定はありません。' : '予定はありません。')); return; }
+  if (admPast) box.append(mk('p', 'note', '終わってから30日たつと、自動で消えます。'));
+  for (const p of list) {
+    const n = dayDiff(p.d), c = mk('div', 'apl');
     const t = mk('div', 'at', planDay(p.d) + (planTime(p) ? ' ' + planTime(p) : '') + (p.p ? ' ' + p.p : ''));
     t.append(mk('span', 'st' + (p.on && n >= 0 ? '' : ' off'), n < 0 ? '終了' : p.on ? '表示中' : '非表示'));
     c.append(t);
@@ -5074,7 +5084,7 @@ function admRenderPlans() {
       try { admPlanList = (await api('delPlan', pass, admin, p.id)) || []; admRenderPlans(); admToast('削除しました'); loadPlans(); if (planEdit === p.id) planClose(); }
       catch (e) { admErr(admErrText(e)); }
     };
-    row.append(ed, cp, sw, dl); c.append(row); box.append(c);
+    row.append(ed, cp); if (n >= 0) row.append(sw); row.append(dl); c.append(row); box.append(c); // 終わった 予定は チャットに 出ないので、表示の 切りかえは なし
   }
 }
 // copy = true なら 同じ 内容で 新しい 予定を 作る (日付は 1週間後。過ぎていれば 今日から 見て 次の 同じ曜日)
@@ -5101,6 +5111,7 @@ async function planSave(p, msg) {
   catch (e) { admErr(admErrText(e)); return false; }
 }
 $('planNew').onclick = () => planOpen(null);
+$('planPast').onclick = () => { admPast = !admPast; planClose(); admRenderPlans(); };
 $('plCancel').onclick = planClose;
 $('plSave').onclick = async () => {
   const d = $('plD').value;
@@ -5110,7 +5121,7 @@ $('plSave').onclick = async () => {
   $('plSave').disabled = true;
   const ok = await planSave({ id: planEdit, d, s, e, p: $('plP').value.trim(), m: tidyText($('plM').value), on: $('plOn').checked }, planEdit ? '予定を保存しました' : /コピー/.test($('planFormH').textContent) ? '予定をコピーしました' : '予定を作成しました');
   $('plSave').disabled = false;
-  if (ok) planClose();
+  if (ok) { planClose(); admPast = dayDiff(d) < 0; admRenderPlans(); } // ほぞんした 予定が 見える ほうを 出す
 };
 $('exitBtn').onclick = async () => { if (await ask('チャットから 出る？ また 入るときは あいことばが いるよ')) logout(''); };
 function logout(msg) {
