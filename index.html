@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.46.1 */
+/* マイクラサークル チャット v1.46.3 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -41,6 +41,8 @@ button,input{font:inherit;color:inherit}
 
 .in{width:100%;min-height:46px;padding:8px 12px;font-size:18px;background:#000;border:2px solid #a0a0a0;color:#fff;text-shadow:none}
 .in::placeholder{color:#888}
+/* iPhone・iPad: 時間と 日付の わくが 右に はみ出さないように (パソコンは そのまま) */
+@supports (-webkit-touch-callout:none){input.in[type=time],input.in[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;text-align:left}input.in::-webkit-date-and-time-value{text-align:left;min-height:1.4em}}
 textarea.in{resize:none;display:block;font-family:inherit;line-height:1.35;overflow-y:auto}
 #msgIn{height:46px;max-height:9.6em}
 
@@ -212,7 +214,7 @@ aside h2.dmh{margin-top:16px;border-top:2px solid #333;padding-top:10px}
 .dmi.cur{background:#5a2a7a;box-shadow:inset 0 0 0 2px #d38cff}
 .dmi.wait,.dmi.no{color:#bbb;font-size:13px}.dmi.no{cursor:default}
 #dmNew{width:100%;justify-content:center;margin:4px 0}
-#dmBar{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;color:#ffe2ae}#dmBar span{flex:1;min-width:0;line-height:1.35}#dmBar .btn{flex:none;min-height:34px;padding:0 10px;font-size:14px}
+#dmBar{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;color:#ffe2ae}#dmBar span{flex:1;min-width:0;line-height:1.35}
 .dmpick{max-height:min(56vh,440px);overflow:auto;border:2px solid #555;margin:6px 0 10px}
 .dmpick .nth,.dmpick button{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 8px;width:100%;padding:0 8px;box-sizing:border-box;text-align:left;line-height:1.25;overflow-wrap:anywhere;font:inherit;font-size:15px}
 .dmpick .nth{position:sticky;top:0;background:#1a1a1a;color:var(--gold);min-height:32px;border-bottom:2px solid #555;font-size:14px}
@@ -751,7 +753,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
   <footer>
     <div id="typing" class="hide"></div>
     <div id="replyBar" class="hide"><span id="replyT"></span><button class="btn" id="replyX" type="button" aria-label="返信を やめる">✖</button></div>
-    <div id="dmBar" class="hide"><span id="dmBarT"></span><button class="btn" id="dmLater" type="button">⏰ 時間を きめて 送る</button></div>
+    <div id="dmBar" class="hide"><span id="dmBarT"></span></div>
     <div id="atBar"></div>
     <div id="pendBar"></div>
     <div id="moreBar" class="hide">
@@ -1484,7 +1486,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.46.1';
+const VERSION = '1.46.3';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -2742,7 +2744,7 @@ function render() {
       const who = document.createElement('div'); who.className = 'who';
       const b = document.createElement('b'); b.textContent = m.n; if (m.n !== me.n) b.style.color = ncol(m.n);
       const tm = document.createElement('time'); tm.textContent = `${d.getHours()}:${pad(d.getMinutes())}`;
-      who.append(b); if (m.g) who.append(mk('span', 'mct', '@' + m.g)); who.append(tm);
+      who.append(b); if (m.g && !oldDev(m.n, m.g)) who.append(mk('span', 'mct', '@' + m.g)); who.append(tm);
       body.append(who);
       if (m.re) {
         const q = stFill(mk('button', 'req', `↩ ${m.re.n}：`), m.re.x, 'stIn'); q.type = 'button'; q.setAttribute('aria-label', `${m.re.n} への 返信。もとの メッセージを 見る`);
@@ -3189,7 +3191,8 @@ for (const [mn, label] of LATER) {
   $('times').append(b);
 }
 function markTimes() { $('times').querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.m) === laterMin)); }
-function laterWhen() { return laterMin ? Date.now() + laterMin * 60000 : laterAt; }
+// すぐ つぎの 分を えらんだ ときも、よやくに なるように 少しだけ 先に する (サーバーは 30秒より 先を よやくに する)
+function laterWhen() { return laterMin ? Date.now() + laterMin * 60000 : laterAt && Math.max(laterAt, Date.now() + 35000); }
 function laterInfo() {
   const at = laterWhen();
   $('laterInfo').textContent = at ? `${hm(at)} に 送るよ` : 'いつ 送るか えらんでね';
@@ -3199,7 +3202,7 @@ $('laterAt').addEventListener('change', () => {
   const v = $('laterAt').value; laterMin = 0; laterAt = 0;
   if (/^\d\d:\d\d$/.test(v)) {
     const [h, m] = v.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0);
-    if (d.getTime() < Date.now() + 30000) d.setDate(d.getDate() + 1);
+    if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1); // もう すぎた 時こくは あした
     laterAt = d.getTime();
   }
   markTimes(); laterInfo();
@@ -3250,8 +3253,8 @@ function dropEmpty(r) {
 }
 function dmBar() {
   const x = room && dm.rooms.find(y => y.r === room);
-  $('dmBar').classList.toggle('hide', !room);
-  $('dmBarT').textContent = x ? (x.g ? '@' + x.g + ' へ　' : '') + (x.s === 'wait' ? '⏳「うける」を おすと 読めるよ' : '') : '';
+  const s = x ? (x.g ? '@' + x.g + ' へ　' : '') + (x.s === 'wait' ? '⏳「うける」を おすと 読めるよ' : '') : '';
+  $('dmBarT').textContent = s; $('dmBar').classList.toggle('hide', !s);
 }
 function openRoom(r) {
   if (!room) folkMsgs = msgs; else if (room !== r) dropEmpty(room);
@@ -3411,7 +3414,6 @@ async function dmPick() {
   (box.querySelector('button') || no).focus({ preventScroll: true });
 }
 $('dmNew').onclick = dmPick;
-$('dmLater').onclick = openLater;
 
 /* ---------- メッセージの メニュー (リアクション・返信・直す・消す) ---------- */
 const REACTS = ['👍', '❤️', '😂', '😮', '😢', '🎉'];
@@ -3782,13 +3784,21 @@ function baa(ctx) {
 // リスト: プレイヤー名が 同じ なら 1人に まとめて、今の ニックネームを 出す
 // 在籍中の 人 (on) と、リストに 出さない 人 (off)。サーバーの 名ぼから もらう
 let roster = { on: [], off: [] };
-const loadRoster = () => api('getMembers', pass, W()).then(r => { if (r && r.on) roster = r; }).catch(() => {});
+const loadRoster = () => api('getMembers', pass, W()).then(r => {
+  if (!r || !r.on) return;
+  const was = JSON.stringify(roster.on); roster = r;
+  if (was !== JSON.stringify(r.on) && msgs.some(m => m.n === '開発さん' && m.g)) render(); // 名前の よこの プレイヤー名を 出しなおす
+}).catch(() => {});
+// 前の 版で、メンバーの きかいから 開発さんとして 書いた メッセージ。その プレイヤー名は 開発さんの ものでは ないので つかわない
+const oldDev = (n, g) => n === '開発さん' && !!g && !roster.on.some(x => x.n === n && x.g && ntKey(x.g) === ntKey(g));
 function ntPeople() {
   const P = new Map(), nick = new Map(), plain = new Set(), lab = store.get('ntLab', {});
   const add = (n, g) => {
     if (!n) return;
     if (!g) { plain.add(n); return; }
-    P.set(ntKey(g), { n, g }); nick.set(n, ntKey(g)); // あとから 来た ほうが 新しい ニックネーム
+    if (oldDev(n, g)) return;
+    const k = ntKey(g), R = roster.on.find(x => x.n && x.g && ntKey(x.g) === k);
+    P.set(k, { n: R ? R.n : n, g }); nick.set(n, k); // ニックネームは 名ぼが 正しい。名ぼに いない 人は、あとから 来た ほうが 新しい
   };
   roster.on.forEach(x => add(x.n, x.g));
   [...(room ? folkMsgs : []), ...msgs].forEach(m => { if (m.g || m.k !== 'join') add(m.n, m.g); });
@@ -4408,7 +4418,7 @@ const GUIDE = [
   ['⏰', '時間を きめて 送る', ['メッセージを 書いてから「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', '24時間 先まで、1人 5こまで。', 'スタンプも 送れるよ。', 'まだ 送られていない ものは「とりけす」で やめられるよ。']],
   ['🏷', 'マイクラの プレイヤー名', ['マイクラの 中で、頭の 上に 出る 名前の ことだよ。', 'チャットでは、ニックネームの となりに「@○○」と 出るよ。だれか すぐ わかるよ。', '決めると、DM が できるよ。', '自分の プレイヤー名を、まちがえないように 入れてね。ほかの 人の 名前は 入れないでね。', 'まちがえたら、せっていの「変える」で いつでも 直せるよ。', 'スマホと パソコンの 両方で 入る人は、それぞれで 同じ 名前を 入れてね。', '⚠ 本名は 書かないでね。']],
   ['👥', 'いる人', ['右（スマホは 人の 絵の ボタン）に、いま いる人が 出るよ。', '名前を 長おし（パソコンは 右クリックでも いいよ）すると、メニューが 出るよ。', '「✉ DM を する」で 2人だけで 話せるよ。「🎮 ゲームに さそう」で ゲームに さそえるよ。']],
-  ['✉', 'DM の やりかた', ['DM は 2人だけで 話せる 場所だよ。うしろの 絵が「ひみつきち」なら DM だよ。プレイヤー名が ある 人どうしで できるよ。', '① いる人の 下の「✉ DM を する」を おす。', '② 人を えらぶ。プレイヤー名を よく 見てね。いま いない人にも 送れるよ。', '③ いつもと 同じように 書いて「送る」。「⏰ 時間を きめて 送る」も できるよ。', 'はじめての 相手は、「うける」を おすと 読めるよ。それまでも つづけて 書けるよ。', 'DM が きて、いやなら「ことわる」で いいよ。', 'つぎからは「✉ DM」に ある 名前を おすと、すぐ ひらくよ。', '「◀ チャットに もどる」を おしても DM は 消えないよ。メッセージは 30日たつと 消えるよ。']],
+  ['✉', 'DM の やりかた', ['DM は 2人だけで 話せる 場所だよ。うしろの 絵が「ひみつきち」なら DM だよ。プレイヤー名が ある 人どうしで できるよ。', '① いる人の 下の「✉ DM を する」を おす。', '② 人を えらぶ。プレイヤー名を よく 見てね。いま いない人にも 送れるよ。', '③ いつもと 同じように 書いて「送る」。「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', 'はじめての 相手は、「うける」を おすと 読めるよ。それまでも つづけて 書けるよ。', 'DM が きて、いやなら「ことわる」で いいよ。', 'つぎからは「✉ DM」に ある 名前を おすと、すぐ ひらくよ。', '「◀ チャットに もどる」を おしても DM は 消えないよ。メッセージは 30日たつと 消えるよ。']],
   ['⚙', 'せってい', ['作業台の ボタンで ひらくよ。', 'ニックネーム・プレイヤー名・アバターを かえられるよ。', '「📁 画像」で、じぶんの 画像を アイコンに できるよ。', '新しい メッセージの 音と、🎵 チャットの 音楽を、ならすか えらべるよ。', 'うごきが おそい ときは、「けしきの 画質」を「かるい」に してみてね。', 'かえたら、さいごに「OK」を おしてね。']],
   ['📱', 'アプリ版', ['アプリ版（ばん）は、スマホや パソコンに 入れて つかえる チャットだよ。中身は いつもの チャットと 同じで、お金は かからないよ。', 'アプリ版なら、チャットを とじていても 通知が 来るように できるよ。', '入れ方は、おうちの人と いっしょに 見てね。まず、ここを ひらくよ → https://mc-circle.github.io/', 'iPhone・iPad：Safari で ひらいて、共有ボタン（□に↑）→「ホーム画面に追加」。', 'Android：Chrome で ひらいて、右上の「⋮」→「ホーム画面に追加」。', 'パソコン：Edge で ひらいて、右上の「…」→「アプリ」→ インストールを えらぶ。', '入れたら、新しく できた アイコンから ひらいてね。', 'はじめて ひらいた ときは、ニックネーム・あいことば・プレイヤー名を もう一度 入れてね。']],
   ['🔔', '通知', ['新しい メッセージが 来たことを、音や 画面で 知らせて くれるよ。', 'チャットを とじていても 通知が ほしい ときは、先に「アプリ版」を 入れてね。', 'アプリ版の せっていで「📲 とじていても 通知」を オンに してね。「許可（きょか）」を 聞かれたら、許可を おしてね。', '「🔔 通知を 出す 人」で、みんな・えらんだ 人だけ・出さない を えらべるよ。', 'サークルの 予定の 前に、おしらせを 出すことも できるよ。', '「出る」で 出ても 通知は 来るよ。とめる ときは「🔕 オフにする」を おしてね。']],
