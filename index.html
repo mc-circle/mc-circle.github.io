@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.39.0 */
+/* マイクラサークル チャット v1.45.3 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -210,7 +210,14 @@ aside h2.dmh{margin-top:16px;border-top:2px solid #333;padding-top:10px}
 .dmi img{width:24px;height:24px;image-rendering:pixelated}
 .dmi span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dmi.cur{background:#5a2a7a;box-shadow:inset 0 0 0 2px #d38cff}
-.dmi.wait,.dmi.no{cursor:default;color:#bbb;font-size:13px}
+.dmi.wait,.dmi.no{color:#bbb;font-size:13px}.dmi.no{cursor:default}
+#dmNew{width:100%;justify-content:center;margin:4px 0}
+#dmBar{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;color:#ffe2ae}#dmBar span{flex:1;min-width:0;line-height:1.35}#dmBar .btn{flex:none;min-height:34px;padding:0 10px;font-size:14px}
+.dmpick{max-height:min(56vh,440px);overflow:auto;border:2px solid #555;margin:6px 0 10px}
+.dmpick .nth,.dmpick button{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 8px;width:100%;padding:0 8px;box-sizing:border-box;text-align:left;line-height:1.25;overflow-wrap:anywhere;font:inherit;font-size:15px}
+.dmpick .nth{position:sticky;top:0;background:#1a1a1a;color:var(--gold);min-height:32px;border-bottom:2px solid #555;font-size:14px}
+.dmpick button{min-height:46px;background:#2a2a2a;color:inherit;border:0;border-bottom:1px solid #444;cursor:pointer}.dmpick button:hover,.dmpick button:focus-visible{background:#5a2a7a}
+.dmpick img{width:28px;height:28px;object-fit:cover;image-rendering:pixelated}.dmpick .no{color:#999}.dmpick small{display:block;color:#7dff7d;font-size:12px}
 .dmi .x{min-height:30px;padding:0 6px;font-size:13px}
 .dot{width:10px;height:10px;background:var(--red);border:2px solid #000;flex:none}
 #whoBtn.new::after,#backBtn.new::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;background:var(--red);border:2px solid #000}
@@ -225,9 +232,9 @@ aside h2.dmh{margin-top:16px;border-top:2px solid #333;padding-top:10px}
   #chat header .t,#titleT{font-size:20px!important}
   #plan h2{font-size:20px!important;padding:0 10px}
 }
-#chat.dm header{background:linear-gradient(#a24ae0 0 10px,#3b1f52 10px)}
+#chat.dm header{background:linear-gradient(#e0a94a 0 6px,#6b4a2c 6px 8px,transparent 8px),repeating-linear-gradient(#84603a 0 14px,#5a3d22 14px 16px)!important}
 #chat.dm #onCount{display:none}
-#chat.dm #log{box-shadow:inset 0 0 0 3px #b04ce0;background:rgba(25,0,45,.55)}
+#chat.dm #log{box-shadow:inset 0 0 0 3px #d89a3c;background:rgba(36,20,8,.2)}
 #sendBtn{-webkit-touch-callout:none;gap:6px}#exitBtn .pix{width:28px;height:28px;display:inline-block;vertical-align:middle}#planTg .calImg{width:24px;height:24px;margin-right:6px;flex:none}#sendBtn .pix{width:28px;height:28px}
 #pendBar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 #pendBar:empty{display:none}
@@ -402,6 +409,11 @@ footer{position:relative}
 .pl .plm{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin-top:6px;border-top:2px solid #555;padding-top:6px}
 #planTg{display:none}
 /* 管理画面の 予定 */
+.memsum{color:var(--aqua);margin:6px 0}
+.memr{display:flex;align-items:center;gap:10px;border:2px solid #555;padding:6px 8px;margin:5px 0;background:rgba(0,0,0,.35)}
+.memr img{width:32px;height:32px;object-fit:cover;image-rendering:pixelated;border:2px solid #000;flex:none}
+.memr .mn{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}.memr .mn small{display:block;color:#bbb;font-size:13px}.memr .no{color:#999}
+.memr .sw{flex:none;min-width:92px;justify-content:center}.memr .sw[aria-checked=false]{background:#555;color:#ddd}.memr.off img,.memr.off .mn{opacity:.5}
 .apl{border:2px solid #555;padding:8px;margin:6px 0;background:rgba(0,0,0,.35)}
 .apl .at{color:var(--aqua)}
 .apl .am{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#ddd;margin-top:2px}
@@ -682,6 +694,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
 .ghub .btn{flex-direction:column;gap:2px;padding:10px 6px;min-height:96px}
 .ghub .gi{font-size:30px;line-height:1.1}
 .ghub small{font-size:12px;color:#ccc}
+#gHome small{word-break:keep-all}
 .mgh{margin:0;padding-left:1.2em;line-height:1.6}
 .mgh li{margin:4px 0}
 </style>
@@ -706,7 +719,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
     <input class="in" id="passIn" maxlength="40" placeholder="あいことばは NIJINアプリをみてね" required>
     <div class="err" id="loginErr"></div>
     <button class="btn big green" id="joinBtn" type="submit">▶ ゲートに 入る</button>
-    <p class="note">本当の名前や 住所、学校の名前は 書かないでね。顔が うつった 写真は 送ったり アイコンに したり しないでね。<br>いやなことを 言われたら 大人に 教えてね。</p>
+    <p class="note">本名や 住所、学校の名前は 書かないでね。顔が うつった 写真は 送ったり アイコンに したり しないでね。<br>いやなことを 言われたら 大人に 教えてね。</p>
   </form>
 </section>
 
@@ -726,7 +739,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
   <div class="mid" id="mid">
     <div id="plan" aria-label="サークルの 予定"><h2><img class="pix calImg" alt=""> サークルの 予定</h2><button class="btn" id="planTg" type="button" aria-expanded="false"><img class="pix calImg" alt=""><span id="planTgT"></span><b>▼</b></button><div id="planList"></div><button class="btn" id="exitBtn" type="button" aria-label="チャットを 出る"><img class="pix" id="doorImg" alt=""><span class="exW"> チャットを</span> 出る</button></div>
     <div id="log" aria-live="polite"><div id="empty">まだ メッセージは ないよ。さいしょに 話しかけよう！</div></div>
-    <aside id="who"><h2>いま いる人</h2><div id="onList"></div><p class="hint">名前を 長おしすると DM や ゲームに さそえるよ</p><h2 class="dmh">✉ DM</h2><div id="dmList"></div><div class="scn" id="sceneName"></div></aside>
+    <aside id="who"><h2>いま いる人</h2><div id="onList"></div><p class="hint">名前を 長おしすると DM や ゲームに さそえるよ</p><h2 class="dmh">✉ DM</h2><button class="btn" id="dmNew" type="button">✉ DM を する</button><div id="dmList"></div><div class="scn" id="sceneName"></div></aside>
     <aside id="cont" aria-label="コンテンツ"><h2><img class="pix" id="contImg2" alt=""> コンテンツ</h2>
       <button class="btn ctb" id="labBtn" type="button"><img class="pix" id="labImg" alt=""><span>レッドストーン<br>研究所</span></button>
       <button class="btn ctb" id="sgBtn" type="button"><img class="pix" id="sgImg" alt=""><span>ミニゲーム</span></button>
@@ -738,6 +751,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
   <footer>
     <div id="typing" class="hide"></div>
     <div id="replyBar" class="hide"><span id="replyT"></span><button class="btn" id="replyX" type="button" aria-label="返信を やめる">✖</button></div>
+    <div id="dmBar" class="hide"><span id="dmBarT"></span><button class="btn" id="dmLater" type="button">⏰ 時間を きめて 送る</button></div>
     <div id="atBar"></div>
     <div id="pendBar"></div>
     <div id="moreBar" class="hide">
@@ -774,12 +788,18 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
       <p class="admtry hide" id="admTry">🧪 おためしモード（かじや）：さわれますが、変更は保存されません。合言葉と管理番号は変えられません。</p>
       <div class="mcwtabs" role="tablist" aria-label="管理の項目">
         <button class="mcwt" role="tab" type="button" id="tab-plan" aria-controls="pane-plan" data-t="plan"><i>📅 </i>予定</button>
+        <button class="mcwt" role="tab" type="button" id="tab-mem" aria-controls="pane-mem" data-t="mem"><i>👥 </i>メンバー</button>
         <button class="mcwt" role="tab" type="button" id="tab-pass" aria-controls="pane-pass" data-t="pass"><i>🔑 </i>合言葉</button>
         <button class="mcwt" role="tab" type="button" id="tab-adm" aria-controls="pane-adm" data-t="adm"><i>🔐 </i>管理番号</button>
         <button class="mcwt" role="tab" type="button" id="tab-memo" aria-controls="pane-memo" data-t="memo"><i>📝 </i>メモ</button>
         <button class="mcwt" role="tab" type="button" id="tab-help" aria-controls="pane-help" data-t="help"><i>📖 </i>使い方</button>
       </div>
       <div class="mcwin">
+        <section class="mcwp hide" role="tabpanel" id="pane-mem" aria-labelledby="tab-mem">
+          <p class="note">チャットに来たことがある人の一覧です。在籍をOFFにすると、その人はチャットに入れなくなり、DMや通知の一覧にも出なくなります。ONに戻すと、また入れます。</p>
+          <p class="memsum" id="memSum"></p>
+          <div id="admMems"></div>
+        </section>
         <section class="mcwp" role="tabpanel" id="pane-plan" aria-labelledby="tab-plan">
           <p class="note">「表示中」の予定は、チャット画面の左側（スマホでは上）に「あと○日」と一緒に表示されます。過ぎた日の予定は自動で表示されなくなります。</p>
           <div id="admPlans"></div>
@@ -838,6 +858,15 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
             <li>合言葉を変えると、全員が新しい合言葉で入り直しになります。新しい合言葉をみんなに伝えてください。</li>
             <li>管理番号は、大人だけで管理してください。合言葉と同じものにはできません。</li>
           </ul>
+          <h3 class="admh">メンバー（在籍のON／OFF）</h3>
+          <ul class="memo">
+            <li>チャットに入ると、自動でこの一覧と、DM・通知の一覧に追加されます（DMの一覧は、プレイヤー名がある人だけ）。</li>
+            <li>プレイヤー名ごとに1人1行で出ます。プレイヤー名がまだの人は、ニックネームで出ます。</li>
+            <li>OFFにすると、その人のスマホ・パソコンからはチャットに入れなくなり、通知も届きません。DMや通知の一覧からも消えます。開いている人は、数秒で入口の画面に戻ります。</li>
+            <li>OFFにしても、前に送ったメッセージやDMは消えません。ONに戻すと、また入れます。</li>
+            <li>合言葉を知っている人が、別の端末で別の名前を使うと入れてしまいます。完全に止めたいときは、合言葉も変えてください。</li>
+            <li>自分自身はOFFにできません。</li>
+          </ul>
           <h3 class="admh">メッセージ・意見の削除</h3>
           <ul class="memo">
             <li>管理モードのあいだは、チャットのすべてのメッセージに「🗑 消す」が出ます。よくないメッセージは消すことができます。</li>
@@ -853,6 +882,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
             <li>管理番号なしで管理画面を開けます。ただし<b>おためし</b>なので、予定の作成・削除、メッセージや意見の削除は保存されません。</li>
             <li>合言葉と管理番号は変更できません。</li>
             <li>チャットへのメッセージは、ふつうに送れて残ります。</li>
+            <li>プレイヤー名は保存されます。DMのテストができます（メンバーが使っている名前は使えません）。メンバーの一覧と人数には入りませんが、DM・通知の一覧には出ます。</li>
           </ul>
           <h3 class="admh">NIJIN用のあいことば（NIJINの関係者さん用）</h3>
           <ul class="memo">
@@ -868,25 +898,15 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
             <li>この2つのあいことばは、管理画面からは変えられません。変えるときは Code.gs を書きかえて、新しいバージョンでデプロイします。</li>
             <li>サークルの合言葉を、この2つと同じものにはできません。</li>
           </ul>
-          <h3 class="admh">アプリ版と、閉じていても届く通知（v1.31〜）</h3>
+          <h3 class="admh">アプリ版・通知・プレイヤー名の管理</h3>
           <ul class="memo">
-            <li>アプリ版のURLは <b class="memoPw">https://mc-circle.github.io/</b> です。今までのURLと同じチャットにつながり、メッセージも共通です。</li>
+            <li>みんな向けの説明は、チャットの「使いかた」（📖）の「アプリ版」「通知」「マイクラの プレイヤー名」にあります。</li>
             <li>アプリ版の画面は GitHub（アカウント名 mc-circle、ログインはママの Google アカウント）に置いています。無料プランで、公開のまま使います。</li>
-            <li>アプリ版では、せっていの「📲 とじていても 通知」をオンにすると、チャットを閉じていても通知が届きます。</li>
-            <li>iPhone・iPad は Safari の「ホーム画面に追加」から開いたときだけ通知が使えます。Android は Chrome、パソコンは Edge がおすすめです（Chrome はブラウザを閉じると通知が遅れます）。</li>
-            <li>自分の名前で送ったメッセージは、自分には通知されません。通知は15秒に1回までです。</li>
-            <li>「通知を 出す 人」（みんな／えらんだ人だけ／出さない）の設定は、閉じているときの通知にも使われます。「えらんだ人だけ」のリストには、プレイヤー名とニックネームが並びます。プレイヤー名を決めた人は1人1行にまとまり、ニックネームを変えても設定は変わりません。まだ決めていない人は「まだ」と出て、ニックネームで選びます。</li>
-            <li>チャットの「出る」で出ても、通知はオンのままです。止めるときは「🔕 オフにする」を押します。</li>
-            <li>通知の登録先はスプレッドシートの「つうち」シートにたまります（最大200件）。</li>
             <li>画面を直したときは、Apps Script と GitHub の両方に同じ index.html を入れます。</li>
-          </ul>
-          <h3 class="admh">マイクラのプレイヤー名（v1.35〜）</h3>
-          <ul class="memo">
-            <li>ニックネームのとなりに「@マイクラのプレイヤー名」が出ます。どちらも、せっていからいつでも変えられます（v1.37で「1週間変えられない」決まりをなくしました）。</li>
-            <li>プレイヤー名は端末ごとに覚えます。スマホとパソコンの両方を使う人は、それぞれで入れます。ブラウザのデータを消すと、もう一度決められます。</li>
-            <li>本人のプレイヤー名かどうかは、自動では確かめられません。</li>
-            <li>記録はスプレッドシートの「マイクラ名」シートにあります。名前を変えると、前の名前も「前の 名前」の列に残ります。</li>
-            <li>開発さん用・NIJIN用のあいことばで入ると、見てもらうために毎回この画面が出ます。入力してもしなくても進めます（おためしなので保存されません）。</li>
+            <li>通知の登録先は、スプレッドシートの「つうち」シートにたまります（最大200件）。通知は15秒に1回までです。</li>
+            <li>プレイヤー名の記録は「マイクラ名」シートにあります。名前を変えると、前の名前も「前の 名前」の列に残ります。</li>
+            <li>本人のプレイヤー名かどうかは、自動では確かめられません。「メンバー」タブで、ときどき確かめてください。</li>
+            <li>開発さん用・NIJIN用のあいことばで入ると、毎回プレイヤー名の画面が出ます。入力してもしなくても進めます。開発さんの名前は保存され、NIJIN用はおためしなので保存されません。</li>
           </ul>
           <h3 class="admh">ワールド情報アプリとの連携（v1.32〜）</h3>
           <ul class="memo">
@@ -964,14 +984,15 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
 <div class="modal hide" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideH">
   <div class="card book">
     <h2 id="guideH"><img class="pix" id="bookImg2" alt=""> 使いかた</h2>
-    <div class="gtoc" id="gToc" role="tablist" aria-label="もくじ"></div>
-    <div class="gpage" id="gPage" aria-live="polite"></div>
-    <div class="row gnav">
+    <div class="ghub" id="gHome"></div>
+    <div class="gtoc hide" id="gToc" role="tablist" aria-label="ページ"></div>
+    <div class="gpage hide" id="gPage" aria-live="polite"></div>
+    <div class="row gnav hide" id="gNav">
       <button class="btn" id="gPrev" type="button">◀ まえ</button>
       <span id="gNo"></span>
       <button class="btn" id="gNext" type="button">つぎ ▶</button>
     </div>
-    <div class="row"><button class="btn" id="guideClose" type="button">とじる</button></div>
+    <div class="row"><button class="btn hide" id="gBack" type="button">◀ もくじ</button><button class="btn" id="guideClose" type="button">とじる</button></div>
   </div>
 </div>
 
@@ -1061,7 +1082,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
     <p class="note">ゲームの 中で 頭の 上に 出る 名前だよ。<br>ニックネームの となりに 出るから、だれか すぐ わかるよ。</p>
     <label for="mcIn">マイクラの プレイヤー名</label>
     <input class="in" id="mcIn" maxlength="20" placeholder="れい: Steve123" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <p class="note">⚠ 本当の 名前は 書かないでね。</p>
+    <p class="note">⚠ 本名は 書かないでね。</p>
     <div class="err" id="mcErr" role="alert"></div>
     <div class="row">
       <button class="btn green" id="mcOk" type="submit">決める</button>
@@ -1463,7 +1484,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.39.0';
+const VERSION = '1.45.3';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1505,8 +1526,27 @@ function mock(fn, args) {
       const now = Date.now();
       const H = me => { const k = String(me && me.k || ''); return /^[A-Za-z0-9]{16,40}$/.test(k) ? 'h' + k.slice(0, 12) : null; };
       const must = me => { const h = H(me); if (!h) throw new Error('NOKEY'); return h; };
+      // メンバー (Code.gs の members_ などと 同じ)
+      d.off = d.off || {};
+      const isOff = h => !!h && !!(d.off['h:' + h] || ((d.mc || {})[h] && d.off['@' + d.mc[h].g.toLowerCase()]));
+      const mems = () => { const by = {}, av = d.av || {}, G = d.mc || {}; for (const h of new Set([...Object.keys(av), ...Object.keys(G)])) { const g = (G[h] || {}).g || '', e = av[h] || { a: '', n: '', t: 0 }; const dev = e.n === '開発さん'; if (!g && (dev || !e.n)) continue; const k = (dev ? 'dev' : '') + (g ? '@' + g.toLowerCase() : 'n:' + e.n), x = by[k] = by[k] || { k, dev, g, n: '', a: '', t: -1, hs: [] }; x.hs.push(h); if (e.n && e.t > x.t) Object.assign(x, { t: e.t, n: e.n, a: e.a }); } for (const k of Object.keys(by)) { const x = by[k], y = x.dev && by['@' + x.g.toLowerCase()]; if (y) { y.hs.push(...x.hs); delete by[k]; } } return Object.values(by).map(x => Object.assign(x, { on: x.hs.some(h => !isOff(h)) })); };
+      { const who = args.find(x => x && typeof x === 'object' && typeof x.k === 'string' && 'n' in x && 'a' in x && !('on' in x)); if (who && isOff(H(who))) throw new Error('LEFT'); }
+      if (fn === 'setMc' && d.off['@' + String(args[2] || '').trim().toLowerCase()]) throw new Error('LEFT');
+      if (fn === 'getMembers') { const all = mems(), nick = new Set(all.filter(x => x.on).map(x => x.n)); return ok({ on: all.filter(x => x.on).map(({ n, g, a }) => ({ n, g, a })), off: all.filter(x => !x.on && (x.g || !nick.has(x.n))).map(x => x.k) }); }
+      if (fn === 'adminMembers' || fn === 'adminSetMember') {
+        if (args[1] !== A) throw new Error('NOTADMIN');
+        const set = fn === 'adminSetMember', h = H(set ? args[4] : args[2]);
+        if (set) {
+          const x = mems().find(y => !y.dev && y.k === args[2]), on = args[3]; if (!x) throw new Error('GONE');
+          if (!on && x.hs.includes(h)) throw new Error('SELFOFF');
+          if (role !== 'kaji') { if (on) { delete d.off[x.k]; x.hs.forEach(q => delete d.off['h:' + q]); } else if (x.g) d.off[x.k] = 1; else x.hs.forEach(q => { d.off['h:' + q] = 1; }); sv(d); }
+        }
+        return ok(mems().filter(x => !x.dev).map(x => ({ k: x.k, g: x.g, n: x.n, a: x.a, c: x.hs.length, on: x.on, me: x.hs.includes(h) })));
+      }
       const B = r => r ? (d.dmm[r] = d.dmm[r] || { msgs: [], ver: 'v0' }) : d;
-      const member = (r, h) => !!h && d.dm.some(x => x.r === r && x.s === 'ok' && (x.ah === h || x.bh === h));
+      const rG = x => String(x.g || '').slice(2), rLive = x => x.s === 'wait' && now - x.t < (x.g ? 30 * DAY : DAY), gOf = h => ((d.mc || {})[h] || {}).g || '';
+      const sameG = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase(), rFor = (x, h) => x.ah !== h && sameG(rG(x), gOf(h));
+      const member = (r, h) => !!h && d.dm.some(x => x.r === r && ((x.s === 'ok' && (x.ah === h || x.bh === h)) || (x.ah === h && rLive(x))));
       const avOf = (h, a) => { const A2 = d.av || {}, G = d.mc || {}, e = h && A2[h]; if (!e) return a; if (!G[h]) return e.a; return Object.keys(A2).filter(k => G[k] && G[k].g === G[h].g && A2[k].n === e.n).map(k => A2[k]).sort((p, q) => q.t - p.t)[0].a; };
       const noteAv = (me, boot) => { const h = H(me); if (!h || !me.a || !me.n) return; d.av = d.av || {}; const w = d.av[h]; if (w && w.a === me.a && w.n === me.n) return; d.av[h] = { a: me.a, n: me.n, t: boot ? (w ? w.t : 1) : now }; d.avv = now; };
       const nmOf = (h, n) => (h && (d.av || {})[h] || {}).n || n;
@@ -1595,6 +1635,7 @@ function mock(fn, args) {
       if (fn === 'setMc') {
         const h = must(args[1]), g = String(args[2] || '').trim().slice(0, 20); d.mc = d.mc || {}; const w = d.mc[h];
         if (g.length < 2) throw new Error('BADMC'); if (g.replace(/\s/g, '').includes('開発さん')) throw new Error('BADNAME');
+        if (role === 'kaji' && mems().some(x => !x.dev && x.g.toLowerCase() === g.toLowerCase())) throw new Error('MCUSED');
         if (!w || w.g !== g) { d.mc[h] = { g, t: now }; d.ver = 'g' + now; sv(d); }
         return ok(mcI(d.mc[h]));
       }
@@ -1611,13 +1652,13 @@ function mock(fn, args) {
         for (const k in d.on) if (now - d.on[k].t > 45000) delete d.on[k];
         const dm = { invites: [], rooms: [] };
         if (h) for (const x of d.dm) {
-          if (x.s === 'wait' && x.bn === me.n && x.ah !== h && now - x.t < DAY) dm.invites.push({ r: x.r, n: x.an, a: x.aa });
+          if (rLive(x) && rFor(x, h, me.n) && !isOff(x.ah) && (!x.g || B(x.r).msgs.some(m => m.t <= now))) dm.invites.push({ r: x.r, n: nmOf(x.ah, x.an), a: avOf(x.ah, x.aa), g: gOf(x.ah), w: x.g ? 1 : 0 });
           if (x.ah === h || (x.bh === h && x.s === 'ok')) {
-            const lt = Math.max(0, ...B(x.r).msgs.filter(m => m.t <= now).map(m => m.t));
-            dm.rooms.push({ r: x.r, n: x.ah === h ? nmOf(x.bh, x.bn) : nmOf(x.ah, x.an), a: x.ah === h ? avOf(x.bh, x.ba) : avOf(x.ah, x.aa), g: (x.s === 'ok' && ((d.mc || {})[x.ah === h ? x.bh : x.ah] || {}).g) || '', s: x.s === 'wait' && now - x.t >= DAY ? 'no' : x.s, lt });
+            const lt = x.s === 'ok' ? Math.max(0, ...B(x.r).msgs.filter(m => m.t <= now && m.o !== h).map(m => m.t)) : 0;
+            dm.rooms.push({ r: x.r, n: x.ah === h ? nmOf(x.bh, x.bn) : nmOf(x.ah, x.an), a: x.ah === h ? avOf(x.bh, x.ba) : avOf(x.ah, x.aa), g: x.s === 'ok' ? gOf(x.ah === h ? x.bh : x.ah) : rG(x), s: x.s === 'wait' && !rLive(x) ? 'no' : x.s, lt });
           }
         }
-        const res = { online: Object.keys(d.on).map(n => ({ n, a: d.on[n].a, g: ((d.mc || {})[d.on[n].h] || {}).g || '' })), dm, mv: d.ver };
+        const res = { online: Object.keys(d.on).filter(n => !isOff(d.on[n].h)).map(n => ({ n, a: d.on[n].a, g: ((d.mc || {})[d.on[n].h] || {}).g || '' })), dm, mv: d.ver };
         res.sg = h ? { inv: d.sg.filter(x => x.s === 'wait' && x.bn === me.n && x.ah !== h && now - x.t < SGI).map(x => ({ g: x.g, n: x.an, a: x.aa, k: sgK(x.g) })), games: d.sg.filter(x => (x.ah === h || (x.bh === h && x.s !== 'wait')) && sgShown(x)).map(x => sgOut(x, h)) } : { inv: [], games: [] };
         if (rm && !member(rm, h)) { sv(d); res.closed = true; return ok(res); }
         const bx = B(rm), due = bx.msgs.filter(m => m.t <= now);
@@ -1719,26 +1760,28 @@ function mock(fn, args) {
         bx.msgs = bx.msgs.filter(m => m !== hit); bx.ver = 'c' + now; sv(d); return ok(true);
       }
       if (fn === 'dmInvite') {
-        const [, me, to, toA] = args, h = must(me);
-        if (!to) throw new Error('EMPTY'); if (to === me.n) throw new Error('SELF');
+        const [, me, to0, toA, g0, nw] = args, h = must(me), g = String(g0 || '').trim(), to = to0 || g;
+        if (!to) throw new Error('EMPTY'); if (!gOf(h)) throw new Error('NOMC'); if (!g) throw new Error('NOTOMC'); if (sameG(g, gOf(h))) throw new Error('SELF');
+        if (!mems().some(x => x.on && sameG(x.g, g))) throw new Error('NOTOMC');
+        const hit = oh => sameG(g, gOf(oh));
         for (const x of d.dm) {
-          if (x.s === 'ok' && ((x.ah === h && nmOf(x.bh, x.bn) === to) || (x.bh === h && nmOf(x.ah, x.an) === to))) return ok({ r: x.r, s: 'ok' });
-          if (x.s === 'wait' && x.ah === h && x.bn === to && now - x.t < DAY) return ok({ r: x.r, s: 'wait' });
-          if (x.s === 'wait' && x.an === to && x.bn === me.n && x.ah !== h && now - x.t < DAY) { x.s = 'ok'; x.bh = h; x.ba = me.a; sv(d); return ok({ r: x.r, s: 'ok' }); }
+          if (x.s === 'ok' && ((x.ah === h && hit(x.bh, x.bn)) || (x.bh === h && hit(x.ah, x.an)))) return ok({ r: x.r, s: 'ok' });
+          if (rLive(x) && x.ah === h && sameG(g, rG(x))) return ok({ r: x.r, s: 'wait' });
+          if (rLive(x) && rFor(x, h, me.n) && hit(x.ah, x.an)) { x.s = 'ok'; x.bh = h; x.ba = me.a; sv(d); return ok({ r: x.r, s: 'ok' }); }
         }
-        if (d.dm.filter(x => x.ah === h && x.s === 'wait' && now - x.t < DAY).length >= 3) throw new Error('MANYDM');
-        const y = { r: 'd' + Math.random().toString(16).slice(2, 14), an: me.n, aa: me.a, ah: h, bn: to, ba: toA || '', bh: '', s: 'wait', t: now };
+        if (d.dm.filter(x => x.ah === h && rLive(x)).length >= 10) throw new Error('MANYDM');
+        const y = { r: 'd' + Math.random().toString(16).slice(2, 14), an: me.n, aa: me.a, ah: h, bn: to, ba: toA || '', bh: '', s: 'wait', t: now, g: nw ? 'n:' + g : '' };
         d.dm.push(y); sv(d); return ok({ r: y.r, s: 'wait' });
       }
       if (fn === 'dmAnswer') {
         const [, me, r, yes] = args, h = must(me), x = d.dm.find(y => y.r === r);
-        if (!x || x.s !== 'wait' || x.bn !== me.n || x.ah === h) throw new Error('NODM');
+        if (!x || x.s !== 'wait' || !rFor(x, h, me.n)) throw new Error('NODM');
         if (yes) { x.s = 'ok'; x.bh = h; x.ba = me.a; } else x.s = 'no';
         sv(d); return ok({ r, s: x.s });
       }
       if (fn === 'dmClose') {
-        const [, me, r] = args, h = must(me), x = d.dm.find(y => y.r === r);
-        if (!x || x.s === 'ok' || (x.ah !== h && x.bh !== h)) return ok(false);
+        const [, me, r, emp] = args, h = must(me), x = d.dm.find(y => y.r === r);
+        if (!x || x.s === 'ok' || (x.ah !== h && x.bh !== h) || (emp && B(r).msgs.length)) return ok(false);
         d.dm = d.dm.filter(y => y !== x); sv(d); return ok(true);
       }
       ng(new Error('no fn'));
@@ -2054,6 +2097,48 @@ function drawScene(cv, name, seed, track) {
       x.putImageData(img, 0, 0);
       for (const [tc, tr] of torches) blk('torch', tc, tr - 1, 0);
     },
+    // DM 用: 2人の ひみつきち (木の へや)。絵は ぜんぶ ここで 1ドットずつ かく
+    'ひみつきち': () => {
+      const art = (w, h, fn) => { const k = document.createElement('canvas'); k.width = w * 16; k.height = h * 16; const o = k.getContext('2d'); fn((col, a, b, ww = 1, hh = 1) => { o.fillStyle = col; o.fillRect(a, b, ww, hh); }); return k; };
+      const put = (k, c, r) => x.drawImage(k, c * BS, r * BS, k.width * T2, k.height * T2);
+      const plank = (cols, v) => art(1, 1, q => { for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) { const b = j >> 2, seam = j % 4 === 3 || (b === v && i === (v * 5 + 3) % 16); q(seam ? cols[3] : cols[Math.floor(hs(i >> 1, j, 60 + v) * 3)], i, j); } });
+      const wall = [0, 1, 2, 3].map(v => plank(['#7d5833', '#76522f', '#84603a', '#5a3d22'], v)), flo = [0, 1, 2, 3].map(v => plank(['#b58a55', '#ab804c', '#bd935e', '#8a6438'], v));
+      const shelf = [0, 1, 2, 3].map(v => art(1, 1, q => {
+        q('#a87c4a', 0, 0, 16, 16); q('#8a6237', 0, 15, 16); q('#8a6237', 0, 7, 16);
+        for (const t of [1, 9]) { q('#3a2818', 1, t, 14, 6); for (let i = 1, n = 0; i < 15; n++) { const w = Math.min(15 - i, hs(n, t, v + 70) < .4 ? 1 : 2), h = 4 + Math.floor(hs(n, t, v + 71) * 3), p = [['#a83c34', '#c8574a'], ['#3b6a9c', '#5a8cc0'], ['#4a8540', '#68a85a'], ['#b9923a', '#dcb658'], ['#75469a', '#9562bc'], ['#b8a888', '#d8ccb0']][Math.floor(hs(n, t, v + 72) * 6)]; q(p[0], i, t + 6 - h, w, h); q(p[1], i, t + 6 - h, 1, h); if (h > 4) q('#efd88a', i, t + 8 - h, w, 1); i += w; } }
+      }));
+      const lamp = art(1, 1, q => { q('#565a68', 7, 0, 2, 3); q('#6c7080', 5, 3, 6, 2); q('#565a68', 4, 5, 8, 9); q('#ffb640', 5, 6, 6, 7); q('#ffe08a', 6, 7, 4, 5); q('#fff6d0', 7, 8, 2, 3); q('#6c7080', 4, 13, 8, 1); });
+      const chain = art(1, 1, q => { for (let j = 0; j < 16; j += 4) { q('#6c7080', 7, j, 2, 1); q('#565a68', 6, j + 1, 1, 2); q('#565a68', 9, j + 1, 1, 2); q('#6c7080', 7, j + 3, 2, 1); } });
+      const win = art(2, 2, q => { q('#5a3d22', 0, 0, 32, 32); q('#a87c4a', 1, 1, 30, 30); q('#1c2858', 3, 3, 26, 26); q('#26356e', 3, 18, 26, 11); for (let i = 0; i < 16; i++) q(i % 3 ? '#aebcf0' : '#fff', 4 + Math.floor(hs(i, 1, 80) * 24), 4 + Math.floor(hs(i, 2, 80) * 17)); q('#f4f0d4', 20, 6, 5, 5); q('#dcd8ba', 21, 8, 2, 2); for (let i = 0; i < 26; i++) { const h = 3 + Math.round(2 * Math.sin(i / 3)); q('#1f4434', 3 + i, 29 - h, 1, h); } q('#a87c4a', 15, 3, 2, 26); q('#a87c4a', 3, 15, 26, 2); q('#c49a62', 0, 30, 32, 2); });
+      const door = art(2, 2, q => { q('#4f351d', 0, 0, 32, 32); for (const o of [1, 17]) { q('#a67440', o, 1, 14, 31); q('#bd8a52', o, 1, 14, 1); q('#bd8a52', o, 1, 1, 31); for (const t of [3, 11]) { q('#4f351d', o + 2, t, 10, 6); q('#2c3c70', o + 3, t + 1, 4, 4); q('#2c3c70', o + 8, t + 1, 3, 4); } q('#8a5c30', o + 2, 19, 10, 5); q('#8a5c30', o + 2, 26, 10, 4); } q('#e8c35a', 13, 17, 2, 2); q('#e8c35a', 17, 17, 2, 2); });
+      const chest = art(1, 1, q => { q('#4f351d', 1, 2, 14, 14); q('#b07c38', 2, 3, 12, 4); q('#c8924a', 2, 3, 12, 1); q('#a06e30', 2, 8, 12, 7); q('#b07c38', 2, 8, 12, 1); q('#d8dce4', 7, 6, 2, 4); q('#9aa0ae', 7, 9, 2, 1); });
+      const table = art(1, 1, q => { q('#8a6237', 0, 0, 16, 16); q('#c49a62', 0, 0, 16, 3); q('#5a3d22', 0, 3, 16, 1); q('#a87c4a', 1, 5, 14, 10); q('#5a3d22', 7, 4, 1, 12); q('#9aa0ae', 3, 6, 1, 5); q('#9aa0ae', 2, 6, 3, 2); q('#6b4828', 3, 8, 1, 5); q('#9aa0ae', 10, 6, 3, 4); q('#6b4828', 11, 10, 1, 3); });
+      const pot = art(1, 1, q => { q('#a8533a', 5, 10, 6, 6); q('#c46a4c', 4, 9, 8, 2); q('#4a8540', 7, 4, 2, 5); q('#5fa04e', 4, 5, 3, 2); q('#5fa04e', 9, 3, 3, 2); q('#e0605a', 6, 1, 4, 4); q('#ffd86a', 7, 2, 2, 2); });
+      const pic = art(2, 2, q => { q('#5a3d22', 0, 3, 32, 26); q('#d8b060', 1, 4, 30, 24); q('#9cd0ee', 3, 6, 26, 20); q('#fff', 6, 9, 7, 2); q('#fff', 8, 8, 4, 1); q('#ffe27a', 23, 8, 4, 4); q('#6aa84e', 3, 19, 26, 7); for (const [a, h, c1, c2] of [[10, '#6b4528', '#3aa0b8', '#3c4a98'], [18, '#d89a48', '#5fa04e', '#6b4a34']]) { q('#e2b08c', a, 12, 4, 4); q(h, a, 12, 4, 1); q('#3a2818', a, 14); q('#3a2818', a + 3, 14); q(c1, a, 16, 4, 4); q(c2, a, 20, 4, 3); } });
+      x.fillStyle = '#2a1a10'; x.fillRect(0, 0, W, H);
+      const fl = R - 5, n = Math.max(1, Math.round(C / 13)), cen = [...Array(n)].map((_, i) => Math.round(C * (i + .5) / n)), lamps = [];
+      blk('oak_log', 0, 0, 0); // ここから 先は「ブロック」(影MOD の マスク用)
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) put((r < fl ? wall : flo)[Math.floor(hs(c, r, 90) * 4)], c, r);
+      for (let i = 0; i <= n; i++) { const c = i === n ? C - 1 : Math.max(0, Math.round(C * i / n)); if (i && i < n) for (let r = 0; r < fl; r++) blk('oak_log', c, r, .12); }
+      const hang = W < 701 ? 6 : 3, sh = Math.min(5, Math.max(3, fl - hang - 3));
+      cen.forEach((m, i) => {
+        const a = Math.round(C * i / n) + (i ? 1 : 0), z = Math.round(C * (i + 1) / n) - 1, w = z - a > 11 ? 3 : 2;
+        for (let r = 0; r < sh; r++) for (let k = 0; k < w; k++) { put(shelf[Math.floor(hs(a + k, r, 91) * 4)], a + k, fl - 1 - r); put(shelf[Math.floor(hs(z - k, r, 92) * 4)], z - k, fl - 1 - r); }
+        put(pot, a + w - 1, fl - 1 - sh);
+        put(i % 2 ? pic : win, m - 1, Math.max(hang + 1, fl - 6));
+        if (i % 2) { put(chest, m - 1, fl - 1); put(chest, m, fl - 1); } else { put(door, m - 1, fl - 2); put(chest, a + w, fl - 1); }
+        put(table, z - w, fl - 1);
+        x.fillStyle = '#8e3a32'; x.fillRect((m - 3) * BS, fl * BS + 10, 6 * BS, 34); x.fillStyle = '#b5564a'; x.fillRect((m - 3) * BS + 6, fl * BS + 16, 6 * BS - 12, 22); x.fillStyle = '#e0b060'; x.fillRect((m - 3) * BS + 12, fl * BS + 20, 6 * BS - 24, 2); x.fillRect((m - 3) * BS + 12, fl * BS + 32, 6 * BS - 24, 2);
+        for (const c of [m - 3, m + 2]) { for (let r = 0; r < hang; r++) put(chain, c, r); put(lamp, c, hang); lamps.push([c, hang]); g.mark(c, hang, 2); }
+      });
+      g.fin(); const img = x.getImageData(0, 0, W, H), d = img.data;
+      for (let yy = 0; yy < H; yy += 4) for (let xx = 0; xx < W; xx += 4) {
+        let L = .78; for (const [c, r] of lamps) L = Math.max(L, 1.2 - Math.hypot(xx - (c + .5) * BS, yy - (r + .5) * BS) / BS / 11);
+        for (let b = 0; b < 4 && yy + b < H; b++) for (let a = 0; a < 4 && xx + a < W; a++) { const p = ((yy + b) * W + xx + a) * 4; d[p] *= L; d[p + 1] *= L * .95; d[p + 2] *= L * .86; }
+      }
+      x.putImageData(img, 0, 0);
+      for (const [c, r] of lamps) put(lamp, c, r);
+    },
   };
   scenes[name]();
   return track ? { sun: sunAt, mask: g.mask(), W, H } : null;
@@ -2066,11 +2151,11 @@ let bgKey = '';
 async function paintChatBg(force) {
   await texReady;
   const cv = $('scene'), w = Math.ceil(innerWidth / BS) * BS, h = Math.ceil(innerHeight / BS) * BS;
-  const sc = todayScene(), key = sc.name + sc.seed + 'x' + w + 'x' + h;
+  const sc = room ? { name: 'ひみつきち', seed: 7 } : todayScene(), key = sc.name + sc.seed + 'x' + w + 'x' + h;
   if (!force && key === bgKey) return;
   bgKey = key; cv.width = w; cv.height = h;
   const info = drawScene(cv, sc.name, sc.seed, FX.wanted());
-  $('sceneName').textContent = '今日の 景色：' + sc.name;
+  $('sceneName').textContent = room ? 'DM：2人の ひみつきち' : '今日の 景色：' + sc.name;
   FX.scene(cv, info, sc.name);
 }
 
@@ -2090,6 +2175,7 @@ const FX_SCENE = {
   'ネザー': { sun: [.5, 1.15], col: [1, .62, .38], amb: [.55, .32, .26], sh: .5, ray: 0 },
   'ジ・エンド': { sun: [.5, -.2], col: [.9, .82, 1], amb: [.45, .4, .62], sh: .45, ray: .35 },
   'どうくつ': { sun: [.5, -.5], col: [1, 1, 1], amb: [1, 1, 1], sh: 0, ray: 0 },
+  'ひみつきち': { sun: [.5, -.5], col: [1, 1, 1], amb: [1, 1, 1], sh: 0, ray: 0 },
 };
 const FX_VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const FX_HEAD = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 v;';
@@ -2413,7 +2499,8 @@ if (!/^[A-Za-z0-9]{16,40}$/.test(key)) {
   key = Array.from(r, b => 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 56]).join('');
   try { kStore.setItem('mcchat-key', key); } catch (e) {}
 }
-const W = () => ({ n: me.n, a: me.a, k: key });
+// 開発さんは べつの かぎに する (同じ きかいで ふつうに 入る 人と、プレイヤー名や DM が まざらないように)
+const W = () => ({ n: me.n, a: me.a, k: role === 'kaji' ? ('K' + key).slice(0, 40) : key });
 
 function toast(t) {
   const e = $('toast'); e.textContent = t; e.classList.remove('hide');
@@ -2421,6 +2508,7 @@ function toast(t) {
 }
 function errText(e) {
   const m = String(e && e.message || e);
+  if (m.includes('LEFT')) return 'いまは チャットに 入れないよ。先生に 聞いてね';
   if (m.includes('BADPASS')) return 'あいことばが ちがうよ';
   if (m.includes('NETWORK')) return 'つながらないよ。電波を たしかめてね';
   if (m.includes('FAST')) return 'ちょっと まってから 送ってね';
@@ -2433,10 +2521,13 @@ function errText(e) {
   if (m.includes('BIGVID')) return '動画が 大きすぎるよ（5MB まで。みじかく してね）';
   if (m.includes('BADVID') || m.includes('NOVID')) return '動画を 送れなかったよ。もう一度 ためしてね';
   if (m.includes('BADIMG')) return 'この 画像は 送れないよ';
+  if (m.includes('MCUSED')) return 'その プレイヤー名は メンバーが つかっているよ。べつの 名前に してね';
+  if (m.includes('NOTOMC')) return 'プレイヤー名が まだの 人には DM できないよ';
+  if (m.includes('NOMC')) return 'DM は マイクラの プレイヤー名が ある人だけ できるよ。⚙ せっていで 決めてね';
   if (m.includes('NODM')) return 'この DM は もう ないよ';
   if (m.includes('FAR')) return '24時間より 先は えらべないよ';
   if (m.includes('MANYLATER')) return 'よやくは 5こ までだよ';
-  if (m.includes('MANYDM')) return 'しょうたいは 3人 までだよ。返事を まってね';
+  if (m.includes('MANYDM')) return '返事を まっている DM は 10人 までだよ';
   if (m.includes('SELF')) return '自分は さそえないよ';
   if (m.includes('BADNUM')) return '数字が おかしいよ';
   if (m.includes('NOTMINE')) return '自分の メッセージ だけ できるよ';
@@ -2466,7 +2557,7 @@ $('loginForm').onsubmit = async ev => {
   if (!p) { $('loginErr').textContent = 'あいことばを 入れてね'; return; }
   $('joinBtn').disabled = true; $('loginErr').textContent = 'つないでいるよ…';
   try {
-    const r = await api('hello', p, n);
+    const r = await api('hello', p, n, { n, a: pickA, k: key });
     role = (r && r.role) || ''; if (r && r.name) { n = r.name; $('nameIn').value = n; }
     const first = (!store.get('pass', '') || me.n !== n) && !role; // かじや・NIJINspectator は「入りました」を 出さない
     // えらびなおして いなければ、その 名前で さいごに つかった アバターに する
@@ -2492,7 +2583,7 @@ function enter(title, announce) {
   admMark(); loadPlans();
   if (isAdmin === false && admin) api('adminCheck', pass, admin).then(ok => { isAdmin = ok; admMark(); render(); }).catch(() => {});
   if (matchMedia('(min-width:701px)').matches) $('msgIn').focus();
-  pushSync();
+  pushSync(); loadRoster();
   BGM.start();
   mcCheck();
 }
@@ -2522,23 +2613,23 @@ function mcDraw() {
   $('mcForm').style.backgroundImage = `url(${c.toDataURL()})`;
 }
 function mcShow() {
-  $('mcRow').classList.toggle('hide', !!role || !mc);
+  $('mcRow').classList.toggle('hide', role === 'spec' || !mc);
   if (!mc) return;
   $('mcNow').textContent = mc.g ? '@' + mc.g : 'まだ 決めていないよ';
 
 }
 function mcOpen() {
   $('mcIn').value = mc && mc.g || ''; $('mcErr').textContent = ''; mcDraw(); mcTag();
-  const dev = !!role; // 開発さん・NIJINの 人は おためし: 入れても 入れなくても 進める (ほぞんしない)
+  const dev = !!role; // 開発さん・NIJINの 人は 入れても 入れなくても 進める (開発さんは ほぞんする。NIJINは おためし)
   $('mcNo').classList.toggle('hide', !dev && !(mc && mc.g)); // ふつうの 人は、はじめての とき かならず 決める
-  $('mcNo').textContent = dev ? '入れないで 進む' : 'やめる';
+  $('mcNo').textContent = dev && !(mc && mc.g) ? '入れないで 進む' : dev ? 'このまま 進む' : 'やめる';
   $('mcModal').classList.remove('hide'); $('mcIn').focus();
 }
 async function mcCheck() {
   mc = null; mcShow();
-  if (role) { mcOpen(); return; } // 開発さん・NIJINの 人は 毎回 出す (おためし)
+  if (role === 'spec') { mcOpen(); return; } // 開発さん・NIJINの 人は 毎回 出す
   const p = pass;
-  try { const r = await api('getMc', p, W()); if (p !== pass) return; mc = r; mcShow(); if (!mc.g) mcOpen(); } catch (e) {}
+  try { const r = await api('getMc', p, W()); if (p !== pass) return; mc = r; mcShow(); if (!mc.g || role) mcOpen(); } catch (e) {}
 }
 $('mcChg').onclick = mcOpen;
 $('mcIn').oninput = mcTag;
@@ -2548,7 +2639,7 @@ $('mcForm').onsubmit = async ev => {
   const g = mcClean($('mcIn').value);
   if (role && !g) { $('mcModal').classList.add('hide'); return; }
   if (g.length < 2) { $('mcErr').textContent = errText('BADMC'); return; }
-  if (role) { $('mcModal').classList.add('hide'); toast(`「@${g}」に 決まったよ！\n（おためし・保存なし）`); return; }
+  if (role === 'spec') { $('mcModal').classList.add('hide'); toast(`「@${g}」に 決まったよ！\n（おためし・保存なし）`); return; }
   $('mcOk').disabled = true; $('mcErr').textContent = '';
   try { mc = await api('setMc', pass, W(), g); mcShow(); $('mcModal').classList.add('hide'); toast(`「@${mc.g}」に 決まったよ！\nまちがえたら、せっていで 直せるよ。`); startPoll(); }
   catch (e) { $('mcErr').textContent = errText(e); }
@@ -2757,6 +2848,7 @@ async function pollOnce() {
     }
   } catch (e) {
     if (String(e && e.message).includes('BADPASS')) { logout('あいことばが かわったみたい。もう一度 入れてね'); return; }
+    if (String(e && e.message).includes('LEFT')) { logout(errText(e)); $('loginErr').scrollIntoView({ block: 'center' }); return; }
     fails++; live('bad');
   }
   const wait = document.hidden ? 15000 : Math.min(2500 * (1 + fails), 20000);
@@ -3114,7 +3206,7 @@ $('laterAt').addEventListener('change', () => {
 });
 function openLater() {
   const t = $('msgIn').value.trim();
-  if (!t) { toast('先に メッセージを 書いてから 長おししてね'); $('msgIn').focus(); return; }
+  if (!t) { toast('先に メッセージを 書いてね'); $('msgIn').focus(); return; }
   $('laterTx').textContent = ''; stFill($('laterTx'), t, 'stIn');
   laterMin = 0; laterAt = 0; $('laterAt').value = ''; markTimes(); laterInfo();
   $('laterModal').classList.remove('hide');
@@ -3147,18 +3239,31 @@ function renderPend() {
 /* ---------- DM (2人だけの チャット) ---------- */
 let room = '', dm = { invites: [], rooms: [] }, mainSeen = '', dmFirst = true, invNow = null, onKey = '';
 const seen = store.get('seen', {}), lastLt = {}, prevS = {}, invSkip = new Set();
+let folkMsgs = []; // DM を 見ている 間も、人の リストに みんなの チャットの 人を 出す
 const unreadDM = x => x.s === 'ok' && x.r !== room && x.lt > (seen[x.r] || 0);
 
+// 人を えらんだ だけで 何も 書かなかった DM は のこさない
+function dropEmpty(r) {
+  const x = dm.rooms.find(y => y.r === r);
+  if (!x || x.s !== 'wait' || msgs.length || pend.length) return;
+  api('dmClose', pass, W(), r, true).then(gone => { if (gone && room !== r) { dm.rooms = dm.rooms.filter(y => y.r !== r); renderDM(); } }).catch(() => {});
+}
+function dmBar() {
+  const x = room && dm.rooms.find(y => y.r === room);
+  $('dmBar').classList.toggle('hide', !room);
+  $('dmBarT').textContent = x ? (x.g ? '@' + x.g + ' へ　' : '') + (x.s === 'wait' ? '⏳「うける」を おすと 読めるよ' : '') : '';
+}
 function openRoom(r) {
+  if (!room) folkMsgs = msgs; else if (room !== r) dropEmpty(room);
   room = r || ''; ver = ''; msgs = []; pend = []; firstLoad = true; clearReply(); showTyping([]); $('atBar').textContent = '';
   const x = dm.rooms.find(y => y.r === room);
-  $('chat').classList.toggle('dm', !!room);
+  $('chat').classList.toggle('dm', !!room); paintChatBg(); // DM は ひみつきち、みんなの チャットは 今日の 景色
   $('backBtn').classList.toggle('hide', !room);
   if (!room) $('backBtn').classList.remove('new');
   $('titleT').textContent = room ? `✉ ${x ? x.n : ''} と 2人だけ` : circle;
   $('msgIn').placeholder = touchy ? 'メッセージ' : room ? `${x ? x.n : ''} に 書いてね。Shift＋Enterで改行できるよ` : 'メッセージを書いてね。Shift＋Enterで改行できるよ';
   $('who').classList.remove('open'); $('stamps').classList.add('hide');
-  render(); renderPend(); renderDM(); startPoll();
+  render(); renderPend(); renderDM(); dmBar(); startPoll();
 }
 $('backBtn').onclick = () => openRoom('');
 
@@ -3172,7 +3277,7 @@ function handleDM(d) {
   }
   if (sound) { if (sheep) baa(); else if (news) beep(); }
   dmFirst = false;
-  renderDM(); showInvite();
+  renderDM(); dmBar(); showInvite();
 }
 
 function renderDM() {
@@ -3186,13 +3291,17 @@ function renderDM() {
     const s = document.createElement('span');
     s.textContent = x.s === 'ok' ? x.n : x.s === 'wait' ? `${x.n} まってる…` : `${x.n} だめだった`;
     b.append(im, s);
+    if (x.s === 'wait') {
+      b.setAttribute('role', 'button'); b.tabIndex = 0; b.onclick = () => openRoom(x.r);
+      b.onkeydown = e => { if (e.target === b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openRoom(x.r); } };
+    }
     if (x.s === 'ok') {
       b.type = 'button'; b.setAttribute('aria-label', `${x.n} と 2人だけの チャット`);
       if (unreadDM(x)) { const dt = document.createElement('i'); dt.className = 'dot'; dt.title = '新しい メッセージ'; b.append(dt); }
       b.onclick = () => openRoom(x.r);
     } else {
       const c = document.createElement('button'); c.type = 'button'; c.className = 'btn x'; c.textContent = x.s === 'wait' ? 'やめる' : 'OK';
-      c.onclick = () => closeDM(x); b.append(c);
+      c.onclick = e => { e.stopPropagation(); closeDM(x); }; b.append(c);
     }
     box.append(b);
   }
@@ -3200,10 +3309,11 @@ function renderDM() {
 }
 
 async function closeDM(x) { // 返事まちの しょうたいを けす (はじまった DM は 消えない)
+  if (x.s === 'wait' && !await ask(`${x.n} への DM を やめる？ 書いた ものも 見られなくなるよ`)) return;
   try {
     await api('dmClose', pass, W(), x.r);
     dm.rooms = dm.rooms.filter(y => y.r !== x.r);
-    renderDM();
+    if (room === x.r) openRoom(''); else renderDM();
   } catch (e) { toast(errText(e)); }
 }
 
@@ -3213,7 +3323,7 @@ function showInvite() {
   if (invNow && invNow.r === v.r) return;
   invNow = v;
   const im = new Image(); im.src = head(v.a); im.alt = '';
-  const t = document.createElement('span'); t.textContent = `${v.n} から DM の しょうたいが きたよ！ 2人だけの DM を 作る？`;
+  const t = document.createElement('span'); t.textContent = `${v.n}${v.g ? `（@${v.g}）` : ""} から ` + (v.w ? "DM が きたよ！「うける」を おすと 読めるよ" : "DM の しょうたいが きたよ！ 2人だけの DM を 作る？");
   $('invT').textContent = ''; $('invT').append(im, t);
   $('inviteBox').classList.remove('hide');
   if (sound) beep();
@@ -3233,7 +3343,7 @@ $('invNo').onclick = () => answerInv(false);
 // 名前を 長おし → DM に さそう
 function personMenu(o) {
   if (o.n === me.n) return;
-  const x = dm.rooms.find(y => y.n === o.n && y.s !== 'no');
+  const x = dmWith(o);
   const w = document.createElement('div'); w.className = 'modal';
   const c = document.createElement('div'); c.className = 'card pm';
   const h = document.createElement('h2'); const im = new Image(); im.src = head(o.a); im.alt = '';
@@ -3243,24 +3353,65 @@ function personMenu(o) {
   const no = document.createElement('button'); no.type = 'button'; no.className = 'btn'; no.textContent = 'やめる';
   const close = () => w.remove();
   if (x && x.s === 'ok') { go.textContent = '✉ DM を ひらく'; go.onclick = () => { close(); openRoom(x.r); }; }
-  else if (x && x.s === 'wait') { go.textContent = '⏳ 返事を まっているよ'; go.disabled = true; }
-  else { go.textContent = '✉ DM に しょうたいする'; go.onclick = () => { close(); invite(o); }; }
-  const p = document.createElement('p'); p.className = 'note'; p.textContent = 'DM は 2人だけで 話せる 場所だよ。相手が OK したら できて、ずっと のこるよ。';
+  else if (!o.g) { go.textContent = '✉ DM は できないよ'; go.disabled = true; }
+  else { go.textContent = '✉ DM を する'; go.onclick = () => { close(); startDM(o); }; }
+  const p = document.createElement('p'); p.className = 'note'; p.textContent = o.g ? 'DM は 2人だけで 話せる 場所だよ。すぐ 書けるよ。相手が「うける」を おすと 読めるよ。' : 'マイクラの プレイヤー名が まだの 人には、DM は できないよ。';
   const sgb = document.createElement('button'); sgb.type = 'button'; sgb.className = 'btn'; sgb.textContent = '🎮 ゲームに さそう';
   sgb.onclick = () => { close(); gameInvite(o); };
   row.append(go, sgb, no); c.append(h, p, row); w.append(c); document.body.append(w);
   w.onclick = e => { if (e.target === w) close(); };
   no.onclick = close; (go.disabled ? no : go).focus();
 }
-async function invite(o) {
-  try {
-    const r = await api('dmInvite', pass, W(), o.n, o.a);
-    if (!dm.rooms.some(y => y.r === r.r)) dm.rooms.push({ r: r.r, n: o.n, a: o.a, s: r.s, lt: 0 });
-    prevS[r.r] = r.s;
-    if (r.s === 'ok') openRoom(r.r);
-    else { renderDM(); toast(`${o.n} に しょうたいを 送ったよ。返事を まってね`); }
-  } catch (e) { toast(errText(e)); }
+// その人との DM が もう あれば それ (プレイヤー名で さがす)
+const dmWith = o => dm.rooms.find(y => y.s !== 'no' && o.g && y.g && ntKey(o.g) === ntKey(y.g));
+// DM は プレイヤー名が ある 人どうし だけ。NIJIN用は 名前を ほぞんしないので できない
+function noDM() {
+  if (role === 'spec') { toast('この あいことばで 入ったときは、DM は できないよ'); return true; }
+  if (mc && !mc.g) { toast(errText('NOMC')); return true; }
+  return false;
 }
+let dmGo = false;
+async function startDM(o) {
+  if (noDM()) return;
+  if (!o.g) { toast(errText('NOTOMC')); return; }
+  const had = dmWith(o); if (had) { openRoom(had.r); return; }
+  if (dmGo) return; dmGo = true;
+  try {
+    const r = await api('dmInvite', pass, W(), o.n || '', o.a || '', o.g || '', 1);
+    if (!dm.rooms.some(y => y.r === r.r)) dm.rooms.push({ r: r.r, n: o.n || o.g, a: o.a || 'steve', g: o.g || '', s: r.s, lt: 0 });
+    prevS[r.r] = r.s; openRoom(r.r); $('msgIn').focus();
+  } catch (e) { toast(errText(e)); } finally { dmGo = false; }
+}
+// ✉ DM を する: 人を えらぶ (通知を 出す 人の リストと 同じ 人)
+async function dmPick() {
+  if (noDM()) return;
+  $('who').classList.remove('open');
+  if (dmPick.on) return; dmPick.on = true;
+  await Promise.race([loadRoster(), new Promise(r => setTimeout(r, 1500))]); dmPick.on = false;
+  if (!pass) return;
+  const w = mk('div', 'modal'), c = mk('div', 'card'), close = () => w.remove();
+  w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'DM を する 人を えらぶ');
+  const box = mk('div', 'dmpick'), all = ntPeople().named;
+  const same = p => o => !!o.g && ntKey(p.g) === ntKey(o.g);
+  const hd = mk('div', 'nth'); hd.append(mk('span'), mk('span', '', 'プレイヤー名'), mk('span', '', 'ニックネーム')); box.append(hd);
+  for (const p of all) {
+    const on = online.some(same(p)), src = online.find(same(p)) || roster.on.find(same(p)) || dm.rooms.find(same(p)) || [...folkMsgs, ...msgs].reverse().find(same(p));
+    const a = (src && src.a) || 'steve', b = mk('button'), im = new Image(); b.type = 'button'; im.src = head(a); im.alt = '';
+    const nm = mk('span', p.n ? '' : 'no', p.n || '―'); if (on) nm.append(mk('small', '', '● いま いるよ'));
+    b.append(im, mk('span', '', '@' + p.g), nm);
+    b.onclick = () => { close(); startDM({ n: p.n, g: p.g, a }); };
+    box.append(b);
+  }
+  if (!all.length) box.append(mk('p', 'hint', 'まだ だれも いないよ'));
+  const no = mk('button', 'btn', 'やめる'); no.type = 'button'; no.onclick = close;
+  const row = mk('div', 'row'); row.append(no);
+  c.append(mk('h2', '', '✉ だれに DM する？'), box, mk('p', 'note', 'いま いない人にも 書けるよ。プレイヤー名が まだの 人は、ここに 出ないよ。'), row); w.append(c); document.body.append(w);
+  w.onclick = e => { if (e.target === w) close(); };
+  w.onkeydown = e => { if (e.key === 'Escape') close(); };
+  (box.querySelector('button') || no).focus({ preventScroll: true });
+}
+$('dmNew').onclick = dmPick;
+$('dmLater').onclick = openLater;
 
 /* ---------- メッセージの メニュー (リアクション・返信・直す・消す) ---------- */
 const REACTS = ['👍', '❤️', '😂', '😮', '😢', '🎉'];
@@ -3629,6 +3780,9 @@ function baa(ctx) {
   } catch (e) {}
 }
 // リスト: プレイヤー名が 同じ なら 1人に まとめて、今の ニックネームを 出す
+// 在籍中の 人 (on) と、リストに 出さない 人 (off)。サーバーの 名ぼから もらう
+let roster = { on: [], off: [] };
+const loadRoster = () => api('getMembers', pass, W()).then(r => { if (r && r.on) roster = r; }).catch(() => {});
 function ntPeople() {
   const P = new Map(), nick = new Map(), plain = new Set(), lab = store.get('ntLab', {});
   const add = (n, g) => {
@@ -3636,7 +3790,8 @@ function ntPeople() {
     if (!g) { plain.add(n); return; }
     P.set(ntKey(g), { n, g }); nick.set(n, ntKey(g)); // あとから 来た ほうが 新しい ニックネーム
   };
-  msgs.forEach(m => { if (m.g || m.k !== 'join') add(m.n, m.g); });
+  roster.on.forEach(x => add(x.n, x.g));
+  [...(room ? folkMsgs : []), ...msgs].forEach(m => { if (m.g || m.k !== 'join') add(m.n, m.g); });
   ((dm && dm.rooms) || []).forEach(x => add(x.n, x.g));
   online.forEach(o => add(o.n, o.g));
   for (const w of ntWho) { // えらんである 人は、さいきん 来ていなくても のこす
@@ -3645,8 +3800,8 @@ function ntPeople() {
   const mine = mc && mc.g ? ntKey(mc.g) : '';
   const by = (a, b) => (a.n || a.g || '').localeCompare(b.n || b.g || '', 'ja');
   return {
-    named: [...P].filter(([k, p]) => k !== mine && !(p.n === me.n && !mine)).map(([k, p]) => ({ k, ...p, on: ntWho.includes(k) || [...nick].some(([n, x]) => x === k && ntWho.includes(n)) })).sort(by),
-    plain: [...plain].filter(n => n !== me.n && !nick.has(n)).map(n => ({ k: n, n, g: '', on: ntWho.includes(n) })).sort(by),
+    named: [...P].filter(([k, p]) => !roster.off.includes(k) && k !== mine && !(p.n === me.n && !mine)).map(([k, p]) => ({ k, ...p, on: ntWho.includes(k) || [...nick].some(([n, x]) => x === k && ntWho.includes(n)) })).sort(by),
+    plain: [...plain].filter(n => !roster.off.includes('n:' + n) && n !== me.n && !nick.has(n)).map(n => ({ k: n, n, g: '', on: ntWho.includes(n) })).sort(by),
   };
 }
 function ntPickFill() {
@@ -3663,6 +3818,8 @@ function ntPickFill() {
   const hd = mk('div', 'nth'); hd.append(mk('span'), mk('span', '', 'プレイヤー名'), mk('span', '', 'ニックネーム')); box.append(hd);
   named.forEach(row); plain.forEach(row); // プレイヤー名が まだの 人は 下
 }
+let ntTouch = false; // リストを さわった あとは 作りなおさない (えらんだ ものが 消えないように)
+$('ntPick').addEventListener('change', () => { ntTouch = true; });
 $('ntSel').onchange = () => $('ntPick').classList.toggle('hide', $('ntSel').value !== 'pick');
 $('baaTry').onclick = () => baa();
 
@@ -3696,8 +3853,9 @@ $('setBtn').onclick = () => {
   $('name2').value = me.n; pickA2 = me.a; $('sndChk').checked = sound; $('bgmChk').checked = BGM.on; $('setErr').textContent = '';
   $('name2').disabled = role === 'kaji'; $('name2N').textContent = role === 'kaji' ? 'かじや で 入ったので、名前は「開発さん」だよ' : 'どんな 文字でも OK（12文字まで）';
   $('plAlSel').value = String(plAl);
-  $('fxSel').value = String(store.get('fxq', 'auto')); fxNote(); mcShow(); if (!role) api('getMc', pass, W()).then(r => { mc = r; mcShow(); }).catch(() => {});
+  $('fxSel').value = String(store.get('fxq', 'auto')); fxNote(); mcShow(); if (role !== 'spec') api('getMc', pass, W()).then(r => { mc = r; mcShow(); }).catch(() => {});
   $('ntSel').value = ntMode; ntPickFill(); pushUi();
+  loadRoster().then(() => { if (!$('ntPick').querySelector('input:focus') && !ntTouch) ntPickFill(); }); ntTouch = false;
   pickHeads($('heads2'), pickA2, id => pickA2 = id, $('setErr'));
   $('setModal').classList.remove('hide');
 };
@@ -3804,6 +3962,7 @@ function admErrText(e) {
   const T = { ADMLOCK: '管理番号を10回間違えたため、10分間ロックされています。', NOTADMIN: '管理番号が違います。管理モードに入り直してください。',
     BADLEN: '4〜30文字にしてください。', SAMESECRET: '合言葉と管理番号は、別のものにしてください。', BADDATE: '日付を入力してください。',
     PLANMAX: '予定は30件までです。古い予定を削除してください。', BADPASS: '合言葉が違います。入り直してください。',
+    SELFOFF: '自分をOFFにすることはできません。', GONE: 'その人が見つかりません。開き直してください。', LEFT: 'この端末の人は在籍OFFになっています。',
     KAJINO: 'おためしモード（かじや）では、合言葉と管理番号は変えられません。', SPECIALPASS: 'その言葉は特別なあいことばなので使えません。別のものにしてください。' };
   for (const k in T) if (m.includes(k)) return T[k];
   return '通信できませんでした。少し待ってから、もう一度お試しください。';
@@ -3813,8 +3972,43 @@ function admTab(t) {
   admTabNow = t; admErr('');
   document.querySelectorAll('.mcwt').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   document.querySelectorAll('.mcwp').forEach(p => p.classList.toggle('hide', p.id !== 'pane-' + t));
-  $('admSeeL').classList.toggle('hide', !!isAdmin && (t === 'plan' || t === 'memo' || t === 'help'));
+  $('admSeeL').classList.toggle('hide', !!isAdmin && (t === 'plan' || t === 'mem' || t === 'memo' || t === 'help'));
   if (t === 'memo' && isAdmin) admLoadMemo();
+  if (t === 'mem' && isAdmin) admLoadMems();
+}
+// メンバー: 在籍の ON/OFF
+let admMemList = [];
+async function admLoadMems() {
+  $('admMems').textContent = '読み込み中…'; $('memSum').textContent = '';
+  try {
+    admMemList = (await api('adminMembers', pass, admin, W())) || [];
+    const nm = x => x.g || x.n; // 在籍中 → OFF、プレイヤー名あり → まだ の順
+    admMemList.sort((a, b) => b.on - a.on || !!b.g - !!a.g || nm(a).localeCompare(nm(b), 'ja'));
+    admRenderMems();
+  } catch (e) { $('admMems').textContent = ''; admErr(admErrText(e)); }
+}
+function admRenderMems() {
+  const box = $('admMems'), on = admMemList.filter(x => x.on).length; box.textContent = '';
+  $('memSum').textContent = `在籍 ${on}人 ／ OFF ${admMemList.length - on}人`;
+  if (!admMemList.length) { box.append(mk('p', 'note', 'まだだれもいません。')); return; }
+  for (const x of admMemList) {
+    const r = mk('div', 'memr' + (x.on ? '' : ' off')), im = new Image(); im.src = head(x.a || 'steve'); im.alt = '';
+    const t = mk('div', 'mn'); t.append(mk('span', x.g ? '' : 'no', x.g ? '@' + x.g : 'プレイヤー名はまだ'), mk('small', '', (x.n || '―') + (x.c > 1 ? `（${x.c}台）` : '') + (x.me ? '（あなた）' : '')));
+    const b = mk('button', 'btn sw' + (x.on ? ' green' : ''), x.on ? '在籍 ON' : 'OFF'); b.type = 'button';
+    b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', x.on); b.setAttribute('aria-label', `${x.n || x.g}の在籍`); b.disabled = x.me;
+    b.onclick = () => admSetMem(x, b);
+    r.append(im, t, b); box.append(r);
+  }
+}
+async function admSetMem(x, b) {
+  const who = x.n || x.g;
+  if (x.on && !(await ask(`${who}さんの在籍をOFFにしますか？ チャットに入れなくなります。あとでONに戻せます。`))) return;
+  b.disabled = true; admErr('');
+  try {
+    const now = (await api('adminSetMember', pass, admin, x.k, !x.on, W())) || [];
+    admMemList = admMemList.map(y => now.find(z => z.k === y.k) || y); // 押した人の場所が動かないように、並びはそのまま
+    admRenderMems(); admToast(`${who}さんを${x.on ? 'OFF' : 'ON'}にしました`); loadRoster();
+  } catch (e) { b.disabled = false; admErr(admErrText(e)); }
 }
 // メモの あいことば: 管理番号が 正しいときだけ サーバーから もらう
 async function admLoadMemo() {
@@ -4205,35 +4399,70 @@ $('setImg').src = TABLE_PX; $('admImg').src = CMD_PX; $('stampImg').src = FACE_P
 
 // 使いかた (本の ページ)
 const GUIDE = [
-  ['👋', 'はじめに', ['ここは サークルの みんなの チャットだよ。', 'あいことばを 知っている人だけが 入れるよ。', 'やさしい ことばで 話そうね。', '本名・住所・学校・電話番号は 書かないでね。']],
-  ['💬', 'メッセージを 送る', ['下の らんに 書いて「送る」。パソコンは Enter でも 送れるよ。', 'パソコンは Shift + Enter で 改行。スマホは キーボードの 改行で 改行、送るボタンで 送るよ。', '1つの メッセージは 200文字、10行まで。', '@名前 と 書くと、その人に 知らせられるよ。']],
-  ['👆', 'メッセージの メニュー', ['メッセージを おすと メニューが 出るよ。', 'リアクション（👍 ❤️ 😂 など）を つけられるよ。', '「↩ 返信する」で、その メッセージへの 返事が 書けるよ。', '自分の メッセージは「✏ 直す」「消す」が できるよ。']],
-  ['😀', 'スタンプ・画像・座標', ['スタンプを えらぶと、書く らんに 入るよ。「送る」で 送れるよ。', 'スタンプは いくつも ならべられるよ。文字と まぜても いいよ。', '「ドラゴンブレス」の つぎに「エンダードラゴン」を ならべると、絵が つながるよ！', '📷 で 画像を 送れるよ。顔や 名前、家や 学校が わかる 写真は 送らないでね。', '＋ で マイクラの 座標や、みんなに 聞く 投票を 送れるよ。']],
-  ['⏰', '時間を きめて 送る', ['「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', '24時間 先まで、1人 5こまで。', 'まだ 送られていない ものは とりけせるよ。']],
-  ['👥', 'いる人・DM', ['右（スマホは 👥）に、いま いる人が 出るよ。', '名前を 長おしすると、DM や ゲームに さそえるよ。', 'DM は 2人だけの 話す 場所だよ。ずっと のこるから、いつでも 書けるよ。', '「◀ チャットに もどる」を おしても、DM は 消えないよ。']],
-  ['🎮', 'ミニゲーム', ['右の「🧰 コンテンツ」（スマホは 🧰）の 🎮 で ミニゲームが できるよ。', 'コンピューターと たいせん したり、いる人を さそって あそべるよ。', '勝つと チャットに 出るよ。']],
-  ['⚙', 'せってい', ['⚙ で 名前・アバターを かえられるよ。', '「📁 画像」で、じぶんの 画像を アイコンに できるよ。', '音・けしきの 画質・通知（ピロン）も ここで かえられるよ。']],
+  ['👋', 'はじめに', ['ここは サークルの みんなの チャットだよ。', 'あいことばを 知っている人だけが 入れるよ。', 'やさしい ことばで 話そうね。', '本名・住所・学校・電話番号は 書かないでね。', 'こまった ことや いやな ことが あったら、先生や おうちの人に 話してね。']],
+  ['💬', 'メッセージを 送る', ['下の らんに 書いて「送る」。パソコンは Enter でも 送れるよ。', 'パソコンは Shift + Enter で 改行。スマホは キーボードの 改行で 改行、送るボタンで 送るよ。', '1つの メッセージは 200文字、10行まで。', '@ニックネーム と 書くと、その人に 知らせられるよ。@ を 書くと、いま いる人の 名前が 出るから、えらんでね。']],
+  ['👆', 'メッセージの メニュー', ['メッセージを 長おしすると メニューが 出るよ。パソコンは 右クリックか「⋯」でも 出るよ。', 'リアクション（👍 ❤️ 😂 など）を つけられるよ。', '「↩ 返信する」で、その メッセージへの 返事が 書けるよ。', '「📋 コピー」で、文字を コピーできるよ。', '自分の メッセージは「✏ 直す」「🗑 消す」が できるよ。']],
+  ['😀', 'スタンプ', ['クリーパーの ボタンで、スタンプの 一らんが 出るよ。', 'スタンプを おすと、書く らんに 入るよ。まだ 送られないから、「送る」を おしてね。', 'いくつも ならべて、1回で 送れるよ。', '文字と まぜても いいよ。文字の とちゅうにも 入れられるよ。', 'まちがえたら、文字と 同じように 消せるよ。', '★ レア スタンプも あるよ。さがしてみてね！', '「ドラゴンブレス」の つぎに「エンダードラゴン」を ならべると、絵が つながるよ！']],
+  ['🖼', '画像・動画', ['絵の ボタンで、画像や 動画を 送れるよ。', '動画は 5MB までの みじかい ものだけ。「🎬 動画を 見る」を おすと 見られるよ。', '顔や 名前、家や 学校が わかる ものは 送らないでね。', '人が かいた 絵や 人の 写真を、かってに 送らないでね。']],
+  ['📍', '座標・投票', ['「＋」の ボタンから 送るよ。', '「📍 座標を 送る」で、マイクラの 場所を 教えられるよ。ネザーだと どこに なるかも 出るよ。', '「📊 投票を 作る」で、みんなに 聞けるよ。', '作った 投票は「コンテンツ」の アンケートにも 出るよ。']],
+  ['⏰', '時間を きめて 送る', ['メッセージを 書いてから「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', '24時間 先まで、1人 5こまで。', 'スタンプも 送れるよ。', 'まだ 送られていない ものは「とりけす」で やめられるよ。']],
+  ['🏷', 'マイクラの プレイヤー名', ['マイクラの 中で、頭の 上に 出る 名前の ことだよ。', 'チャットでは、ニックネームの となりに「@○○」と 出るよ。だれか すぐ わかるよ。', '決めると、DM が できるよ。', '自分の プレイヤー名を、まちがえないように 入れてね。ほかの 人の 名前は 入れないでね。', 'まちがえたら、せっていの「変える」で いつでも 直せるよ。', 'スマホと パソコンの 両方で 入る人は、それぞれで 同じ 名前を 入れてね。', '⚠ 本名は 書かないでね。']],
+  ['👥', 'いる人', ['右（スマホは 人の 絵の ボタン）に、いま いる人が 出るよ。', '名前を 長おし（パソコンは 右クリックでも いいよ）すると、メニューが 出るよ。', '「✉ DM を する」で 2人だけで 話せるよ。「🎮 ゲームに さそう」で ゲームに さそえるよ。']],
+  ['✉', 'DM の やりかた', ['DM は 2人だけで 話せる 場所だよ。うしろの 絵が「ひみつきち」なら DM だよ。プレイヤー名が ある 人どうしで できるよ。', '① いる人の 下の「✉ DM を する」を おす。', '② 人を えらぶ。プレイヤー名を よく 見てね。いま いない人にも 送れるよ。', '③ いつもと 同じように 書いて「送る」。「⏰ 時間を きめて 送る」も できるよ。', 'はじめての 相手は、「うける」を おすと 読めるよ。それまでも つづけて 書けるよ。', 'DM が きて、いやなら「ことわる」で いいよ。', 'つぎからは「✉ DM」に ある 名前を おすと、すぐ ひらくよ。', '「◀ チャットに もどる」を おしても DM は 消えないよ。メッセージは 30日たつと 消えるよ。']],
+  ['⚙', 'せってい', ['作業台の ボタンで ひらくよ。', 'ニックネーム・プレイヤー名・アバターを かえられるよ。', '「📁 画像」で、じぶんの 画像を アイコンに できるよ。', '新しい メッセージの 音と、🎵 チャットの 音楽を、ならすか えらべるよ。', 'うごきが おそい ときは、「けしきの 画質」を「かるい」に してみてね。', 'かえたら、さいごに「OK」を おしてね。']],
+  ['📱', 'アプリ版', ['アプリ版（ばん）は、スマホや パソコンに 入れて つかえる チャットだよ。中身は いつもの チャットと 同じで、お金は かからないよ。', 'アプリ版なら、チャットを とじていても 通知が 来るように できるよ。', '入れ方は、おうちの人と いっしょに 見てね。まず、ここを ひらくよ → https://mc-circle.github.io/', 'iPhone・iPad：Safari で ひらいて、共有ボタン（□に↑）→「ホーム画面に追加」。', 'Android：Chrome で ひらいて、右上の「⋮」→「ホーム画面に追加」。', 'パソコン：Edge で ひらいて、右上の「…」→「アプリ」→ インストールを えらぶ。', '入れたら、新しく できた アイコンから ひらいてね。', 'はじめて ひらいた ときは、ニックネーム・あいことば・プレイヤー名を もう一度 入れてね。']],
+  ['🔔', '通知', ['新しい メッセージが 来たことを、音や 画面で 知らせて くれるよ。', 'チャットを とじていても 通知が ほしい ときは、先に「アプリ版」を 入れてね。', 'アプリ版の せっていで「📲 とじていても 通知」を オンに してね。「許可（きょか）」を 聞かれたら、許可を おしてね。', '「🔔 通知を 出す 人」で、みんな・えらんだ 人だけ・出さない を えらべるよ。', 'サークルの 予定の 前に、おしらせを 出すことも できるよ。', '「出る」で 出ても 通知は 来るよ。とめる ときは「🔕 オフにする」を おしてね。']],
   ['📅', 'サークルの 予定', ['左（スマホは 上）に、サークルの 予定が 出るよ。', '「きょう！」「あと ○日」で、あと 何日か わかるよ。', '予定は 先生が 作るよ。']],
-  ['🔴', 'レッドストーン研究所', ['右の「🧰 コンテンツ」（スマホは 🧰）から 開くよ。', '部品の 使い方・回路の 作り方・うらワザが 読めるよ。', '🧪 ためし場では、レバーを おして 回路を 動かせるよ。']],
-  ['📊', 'アンケート', ['「🧰 コンテンツ」の 📊 アンケートで、いま やっている アンケートが 見られるよ。', 'チャットに ながれて 見えなくなっても、ここで 投票できるよ。', 'いくつでも 作れるよ。作ってから 7日の 間 のこるよ。']],
-  ['📮', '意見ポスト', ['📮 の ポストから、このチャットへの 意見を 送れるよ。', '「こうしてほしい」「ここが こまった」など、なんでも 書いてね。', '入れた 意見は みんなが 読めるよ。名前は 出ないよ。']],
-  ['🚪', 'チャットを 出る', ['「🚪 出る」で チャットから 出られるよ。', 'また 入るときは、あいことばが いるよ。', 'メッセージは 30日たつと じどうで 消えるよ。']]
+  ['🧰', 'コンテンツ', ['右（スマホは エンダーチェストの ボタン）に あるよ。', 'レッドストーン研究所・ミニゲーム・アンケート・ワールド情報が ひらけるよ。', '「ワールド情報」は、サークルの ワールドの ことが わかる アプリだよ。この ボタンから ひらくと、あいことばを もう一度 入れなくて いいよ。']],
+  ['🎮', 'ミニゲーム', ['「コンテンツ」の ミニゲームで あそべるよ。', 'ブロックオセロ・4つならべ・しょうぎ・クリーパーさがしが あるよ。', 'コンピューターと たいせん したり、いる人を さそって あそべるよ。クリーパーさがしは 1人で あそぶよ。', '「❓」で あそびかたが 読めるよ。', '勝つと チャットに 出るよ。']],
+  ['🔴', 'レッドストーン研究所', ['「コンテンツ」から 開くよ。', '部品の 使い方・回路の 作り方・うらワザが 読めるよ。', '🧪 ためし場では、レバーを おして 回路を 動かせるよ。']],
+  ['📊', 'アンケート', ['「コンテンツ」の アンケートで、いま やっている アンケートが 見られるよ。', 'チャットに ながれて 見えなくなっても、ここで 投票できるよ。', 'いくつでも 作れるよ。作ってから 7日の 間 のこるよ。']],
+  ['📮', '意見ポスト', ['チェストの ボタンから、このチャットへの 意見を 送れるよ。', '「こうしてほしい」「ここが こまった」など、なんでも 書いてね。', '1回に 500文字まで。10分の 間に 3回まで 送れるよ。', '入れた 意見は みんなが 読めるよ。名前は 出ないよ。']],
+  ['🚪', 'チャットを 出る', ['「出る」で チャットから 出られるよ。', 'また 入るときは、あいことばが いるよ。', 'メッセージは 30日たつと じどうで 消えるよ。']],
+  ['🔄', 'おかしいな と 思ったら', ['スタンプが「:羊:」のような 文字で 見えたら、チャットを 1回 とじて、ひらき直してね。', '新しく なった ときも、ひらき直すと 新しい 画面に なるよ。', 'それでも 直らない ときは、先生に 話すか、意見ポストに 書いてね。']]
 ];
-let gNow = 0;
-function guideShow(i) {
-  gNow = Math.max(0, Math.min(GUIDE.length - 1, i));
-  const [ic, title, lines] = GUIDE[gNow], pg = $('gPage'); pg.textContent = '';
-  const h = mk('h3'); h.append(mk('span', 'gi', ic + ' '), title);
-  const ul = mk('ul'); lines.forEach(l => ul.append(mk('li', '', l)));
-  pg.append(h, ul);
-  $('gNo').textContent = `${gNow + 1} / ${GUIDE.length}`;
-  $('gPrev').disabled = gNow === 0; $('gNext').disabled = gNow === GUIDE.length - 1;
-  [...$('gToc').children].forEach((b, k) => b.setAttribute('aria-selected', k === gNow));
+// もくじ: 6つの 大きな ボタンに まとめる (中は GUIDE の ページの 名前)
+const GGRP = [
+  ['👋', 'はじめに', 'さいしょ・ こまったとき', ['はじめに', 'おかしいな と 思ったら', 'チャットを 出る']],
+  ['💬', '送る', '文字・スタンプ・画像', ['メッセージを 送る', 'メッセージの メニュー', 'スタンプ', '画像・動画', '座標・投票', '時間を きめて 送る']],
+  ['👥', '人・DM', 'いる人・プレイヤー名', ['いる人', 'DM の やりかた', 'マイクラの プレイヤー名']],
+  ['⚙', 'せってい', 'アプリ版・通知・音', ['せってい', 'アプリ版', '通知']],
+  ['🧰', 'コンテンツ', 'ゲーム・研究所など', ['コンテンツ', 'ミニゲーム', 'レッドストーン研究所', 'アンケート']],
+  ['📅', '予定・意見', 'サークルの予定・ 意見ポスト', ['サークルの 予定', '意見ポスト']]
+].map(([ic, name, sub, ts]) => ({ ic, name, sub, pages: ts.map(x => GUIDE.find(g => g[1] === x)) }));
+let gGrp = GGRP[0], gNow = 0;
+const guideTop = () => { $('gPage').closest('.card').scrollTop = 0; };
+function guideView(home) {
+  $('gHome').classList.toggle('hide', !home);
+  for (const id of ['gToc', 'gPage', 'gNav', 'gBack']) $(id).classList.toggle('hide', home);
+  guideTop();
 }
-GUIDE.forEach(([ic, title], k) => { const b = mk('button', '', ic + ' ' + title); b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = () => guideShow(k); $('gToc').append(b); });
-$('bookBtn').onclick = () => { guideShow(gNow); $('guideModal').classList.remove('hide'); $('guideClose').focus(); };
+function guideShow(i) {
+  const ps = gGrp.pages;
+  gNow = Math.max(0, Math.min(ps.length - 1, i));
+  const [ic, title, lines] = ps[gNow], pg = $('gPage'); pg.textContent = '';
+  const h = mk('h3'); h.append(mk('span', 'gi', ic + ' '), title);
+  const ul = mk('ul'); lines.forEach(l => {
+    const li = mk('li', ''), u = l.match(/https:\/\/[\w./-]+/); // アドレスは おすと ひらける ように
+    if (u) { const a = mk('a', '', u[0]); a.href = u[0]; a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'color:inherit;text-decoration:underline;display:inline-block'; li.append(l.slice(0, u.index), a, l.slice(u.index + u[0].length)); } else li.textContent = l;
+    ul.append(li);
+  });
+  pg.append(h, ul);
+  $('gNo').textContent = `${gNow + 1} / ${ps.length}`;
+  $('gPrev').disabled = gNow === 0; $('gNext').disabled = gNow === ps.length - 1;
+  [...$('gToc').children].forEach((b, k) => b.setAttribute('aria-selected', k === gNow));
+  guideTop();
+}
+function guideOpen(g) {
+  gGrp = g; $('gToc').textContent = '';
+  g.pages.forEach(([ic, title], k) => { const b = mk('button', '', ic + ' ' + title); b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = () => guideShow(k); $('gToc').append(b); });
+  guideView(false); guideShow(0);
+}
+GGRP.forEach(g => { const b = mk('button', 'btn'); b.type = 'button'; b.append(mk('span', 'gi', g.ic), mk('b', '', g.name), mk('small', '', g.sub)); b.onclick = () => guideOpen(g); $('gHome').append(b); });
+$('bookBtn').onclick = () => { $('guideModal').classList.remove('hide'); guideView(true); $('guideClose').focus({ preventScroll: true }); };
 $('gPrev').onclick = () => guideShow(gNow - 1);
 $('gNext').onclick = () => guideShow(gNow + 1);
+$('gBack').onclick = () => { guideView(true); $('gHome').children[GGRP.indexOf(gGrp)].focus({ preventScroll: true }); };
 $('guideClose').onclick = () => $('guideModal').classList.add('hide');
 
 // 意見ポスト
@@ -5963,13 +6192,13 @@ $('sgBtn').onclick = gameHub;
 
 /* ---------- スタート ---------- */
 if (pass && me.n) {
-  api('hello', pass, me.n).then(r => {
+  api('hello', pass, me.n, W()).then(r => {
     role = (r && r.role) || '';
     if (r && r.name && me.n !== r.name) { me = { n: r.name, a: me.a }; store.set('me', me); $('nameIn').value = me.n; }
     enter(r.title, false);
     // ほかの きかいで アイコンを かえて いたら、こっちも 新しく する
     const a0 = me.a; api('syncAv', pass, W()).then(a => { if (a && a !== a0 && me.a === a0 && (AV[a] || isIcon(a))) { me = { n: me.n, a }; store.set('me', me); } }).catch(() => {});
-  }).catch(e => { $('loginErr').textContent = errText(e); });
+  }).catch(e => { $('loginErr').textContent = errText(e); $('loginErr').scrollIntoView({ block: 'center' }); });
 }
 if (!real) window.__mc = { drawScene, SCENE_NAMES, paintChatBg, FX, OT, C4, get mg() { return mg; } }; // テスト用
 console.log('マイクラサークル チャット v' + VERSION + (real ? '' : ' (テスト用 にせサーバー: あいことば test / かんり番号 999)'));
