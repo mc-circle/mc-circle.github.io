@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.45.3 */
+/* マイクラサークル チャット v1.46.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -785,7 +785,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
       </div>
     </div>
     <div id="admMenu" class="mcwb hide">
-      <p class="admtry hide" id="admTry">🧪 おためしモード（かじや）：さわれますが、変更は保存されません。合言葉と管理番号は変えられません。</p>
+      <p class="admtry hide" id="admTry">🧪 おためしモード（開発さん用）：さわれますが、変更は保存されません。合言葉と管理番号は変えられません。</p>
       <div class="mcwtabs" role="tablist" aria-label="管理の項目">
         <button class="mcwt" role="tab" type="button" id="tab-plan" aria-controls="pane-plan" data-t="plan"><i>📅 </i>予定</button>
         <button class="mcwt" role="tab" type="button" id="tab-mem" aria-controls="pane-mem" data-t="mem"><i>👥 </i>メンバー</button>
@@ -876,7 +876,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
         </section>        <section class="mcwp hide" role="tabpanel" id="pane-memo" aria-labelledby="tab-memo">
           <h3 class="admh">開発さん用のあいことば</h3>
           <ul class="memo">
-            <li>あいことばは「<b class="memoPw" id="memoKaji">読み込み中…</b>」です。（Code.gs の <code>KAJI_PASS</code>）</li>
+            <li>あいことばは「<b class="memoPw" id="memoKaji">読み込み中…</b>」です。（スプレッドシートの「せってい」シートの B4）</li>
             <li>名前は自動で「開発さん」になります。ほかの人は「開発さん」という名前を使えません。</li>
             <li>入っても「○○ が さんかしました」はチャットに出ません。</li>
             <li>管理番号なしで管理画面を開けます。ただし<b>おためし</b>なので、予定の作成・削除、メッセージや意見の削除は保存されません。</li>
@@ -886,7 +886,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
           </ul>
           <h3 class="admh">NIJIN用のあいことば（NIJINの関係者さん用）</h3>
           <ul class="memo">
-            <li>あいことばは「<b class="memoPw" id="memoSpec">読み込み中…</b>」です。（Code.gs の <code>SPEC_PASS</code>）</li>
+            <li>あいことばは「<b class="memoPw" id="memoSpec">読み込み中…</b>」です。（スプレッドシートの「せってい」シートの B5）</li>
             <li>名前は自由に入れられます（「開発さん」は使えません）。</li>
             <li>入っても「○○ が さんかしました」はチャットに出ません。</li>
             <li>サークルの合言葉を変えても、このあいことばで入れます。</li>
@@ -895,7 +895,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
           </ul>
           <h3 class="admh">共通</h3>
           <ul class="memo">
-            <li>この2つのあいことばは、管理画面からは変えられません。変えるときは Code.gs を書きかえて、新しいバージョンでデプロイします。</li>
+            <li>この2つのあいことばは、管理画面からは変えられません。変えるときは、スプレッドシートの「せってい」シートの B4・B5 を書きかえます（2分くらいで変わります。公開のやり直しはいりません）。プログラムのファイルには書かないでください。GitHub で誰でも読めてしまいます。</li>
             <li>サークルの合言葉を、この2つと同じものにはできません。</li>
           </ul>
           <h3 class="admh">アプリ版・通知・プレイヤー名の管理</h3>
@@ -1484,7 +1484,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.45.3';
+const VERSION = '1.46.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1519,9 +1519,9 @@ function mock(fn, args) {
     try {
       const d = ld(); d.msgs = d.msgs || []; d.ver = d.ver || 'v0'; d.on = d.on || {}; d.dm = d.dm || []; d.dmm = d.dmm || {};
       const [pass] = args;
-      const role = pass === 'かじや' ? 'kaji' : pass === 'NIJINspectator' ? 'spec' : '';
-      const P = d.P || 'test', A = role === 'kaji' ? args[1] : d.A || '999'; // かじや は 管理 おためし
-      const svA = x => { if (role !== 'kaji') sv(x); }; // かじや の 管理は ほぞんしない
+      const role = pass === 'test-kaihatsu' ? 'kaji' : pass === 'test-nijin' ? 'spec' : ''; // 練習用。本物は スプレッドシートにだけ ある
+      const P = d.P || 'test', A = role === 'kaji' ? args[1] : d.A || '999'; // 開発さん用 は 管理 おためし
+      const svA = x => { if (role !== 'kaji') sv(x); }; // 開発さん用 の 管理は ほぞんしない
       if (!role && pass !== P) throw new Error('BADPASS');
       const now = Date.now();
       const H = me => { const k = String(me && me.k || ''); return /^[A-Za-z0-9]{16,40}$/.test(k) ? 'h' + k.slice(0, 12) : null; };
@@ -2488,7 +2488,7 @@ let me = store.get('me', { n: '', a: 'boy' });
 let pass = store.get('pass', '');
 let admin = store.get('admin', '');
 let isAdmin = false;
-let role = ''; // 'kaji' = かじや (開発さん・おためし管理)、'spec' = NIJINspectator、'' = ふつう
+let role = ''; // 'kaji' = 開発さん用 (開発さん・おためし管理)、'spec' = NIJIN用、'' = ふつう
 let sound = store.get('sound', true);
 // この パソコン・スマホ だけの かぎ (DM と よやくで「本人」か たしかめる)
 const kStore = real ? localStorage : sessionStorage; // テストでは タブごとに べつの人に なれる
@@ -2559,7 +2559,7 @@ $('loginForm').onsubmit = async ev => {
   try {
     const r = await api('hello', p, n, { n, a: pickA, k: key });
     role = (r && r.role) || ''; if (r && r.name) { n = r.name; $('nameIn').value = n; }
-    const first = (!store.get('pass', '') || me.n !== n) && !role; // かじや・NIJINspectator は「入りました」を 出さない
+    const first = (!store.get('pass', '') || me.n !== n) && !role; // 開発さん用・NIJIN用 は「入りました」を 出さない
     // えらびなおして いなければ、その 名前で さいごに つかった アバターに する
     const a = !pickTouched && r && r.prof && (AV[r.prof] || isIcon(r.prof)) ? r.prof : pickA;
     me = { n, a }; pass = p;
@@ -3851,7 +3851,7 @@ function ask(text) {
 let pickA2 = me.a;
 $('setBtn').onclick = () => {
   $('name2').value = me.n; pickA2 = me.a; $('sndChk').checked = sound; $('bgmChk').checked = BGM.on; $('setErr').textContent = '';
-  $('name2').disabled = role === 'kaji'; $('name2N').textContent = role === 'kaji' ? 'かじや で 入ったので、名前は「開発さん」だよ' : 'どんな 文字でも OK（12文字まで）';
+  $('name2').disabled = role === 'kaji'; $('name2N').textContent = role === 'kaji' ? '開発さん用の あいことばで 入ったので、名前は「開発さん」だよ' : 'どんな 文字でも OK（12文字まで）';
   $('plAlSel').value = String(plAl);
   $('fxSel').value = String(store.get('fxq', 'auto')); fxNote(); mcShow(); if (role !== 'spec') api('getMc', pass, W()).then(r => { mc = r; mcShow(); }).catch(() => {});
   $('ntSel').value = ntMode; ntPickFill(); pushUi();
@@ -3963,7 +3963,7 @@ function admErrText(e) {
     BADLEN: '4〜30文字にしてください。', SAMESECRET: '合言葉と管理番号は、別のものにしてください。', BADDATE: '日付を入力してください。',
     PLANMAX: '予定は30件までです。古い予定を削除してください。', BADPASS: '合言葉が違います。入り直してください。',
     SELFOFF: '自分をOFFにすることはできません。', GONE: 'その人が見つかりません。開き直してください。', LEFT: 'この端末の人は在籍OFFになっています。',
-    KAJINO: 'おためしモード（かじや）では、合言葉と管理番号は変えられません。', SPECIALPASS: 'その言葉は特別なあいことばなので使えません。別のものにしてください。' };
+    KAJINO: 'おためしモード（開発さん用）では、合言葉と管理番号は変えられません。', SPECIALPASS: 'その言葉は特別なあいことばなので使えません。別のものにしてください。' };
   for (const k in T) if (m.includes(k)) return T[k];
   return '通信できませんでした。少し待ってから、もう一度お試しください。';
 }
@@ -4028,7 +4028,7 @@ function admShow() {
   $('admLogin').classList.toggle('hide', !!isAdmin); $('admMenu').classList.toggle('hide', !isAdmin);
   $('planForm').classList.add('hide');
   $('admOff').classList.toggle('hide', !isAdmin);
-  // かじや: 合言葉・管理番号は ぜったいに 変えられない
+  // 開発さん用: 合言葉・管理番号は ぜったいに 変えられない
   const kaji = role === 'kaji';
   $('admTry').classList.toggle('hide', !kaji);
   ['newPass', 'newPass2', 'newAdm', 'newAdm2', 'passGo', 'admNewGo'].forEach(i => { $(i).disabled = kaji; });
@@ -4036,7 +4036,7 @@ function admShow() {
   if (isAdmin) admLoadPlans();
 }
 $('admBtn').onclick = () => {
-  // かじや は 管理番号なしで おためし管理モードに 入れる (サーバーは 何も 保存しない)
+  // 開発さん用 は 管理番号なしで おためし管理モードに 入れる (サーバーは 何も 保存しない)
   if (role === 'kaji' && !isAdmin) { admin = 'kaji-try'; isAdmin = true; admMark(); render(); }
   $('admSee').checked = false; $('admSee').onchange(); admShow(); $('admModal').classList.remove('hide');
 };
@@ -4912,7 +4912,7 @@ $('adminIn').onkeydown = e => { if (e.key === 'Enter') $('admGo').click(); };
 async function admChange(what, a, b) {
   const v1 = $(a).value.trim(), v2 = $(b).value.trim();
   const label = what === 'pass' ? '合言葉' : '管理番号';
-  if (role === 'kaji') { admErr('おためしモード（かじや）では、合言葉と管理番号は変えられません。'); return; }
+  if (role === 'kaji') { admErr('おためしモード（開発さん用）では、合言葉と管理番号は変えられません。'); return; }
   if (v1.length < 4 || v1.length > 30) { admErr(`新しい${label}は4〜30文字にしてください。`); return; }
   if (v1 !== v2) { admErr('2つの入力が違います。同じものを2回入力してください。'); return; }
   if (!(await ask(`${label}を変更しますか？` + (what === 'pass' ? '全員が入り直しになります。' : '')))) return;
