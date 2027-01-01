@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.37.1 */
+/* マイクラサークル チャット v1.38.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -187,8 +187,9 @@ header .btn.pixb{padding:0!important}header .pixb .pix{width:42px!important;heig
   /* ＋ と 送る は 少し 大きく 50 (まん中を そろえる) (v1.27.8) */#moreBtn{width:50px;min-width:50px;height:50px;min-height:50px;margin:-2px 0;font-size:24px}#sendBtn{height:50px;margin:-2px 0;font-size:18px}
   /* 「チャットを 出る」も クリーパーと 同じ 高さ 46、字は メッセージらんと 同じ 18 (v1.27.8) */#exitBtn{height:50px!important;box-sizing:border-box;font-size:18px;margin-bottom:calc(var(--eb,12px) - 2px)!important}} /* 出るは 50 (＋・送ると 同じ、v1.27.8) */
 #stampBtn,#picBtn,#moreBtn{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;text-shadow:none;font-size:22px;padding:6px 10px}
-#stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-bottom:8px}
+#stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-bottom:8px;max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
 #stamps button{font-size:28px;min-height:52px;padding:0;text-shadow:none}#stamps button .pix{width:34px;height:34px}#stamps .stSep{grid-column:1/-1;font-size:13px;color:#ccc;margin:2px 0 -2px}.m .stamp .pxst{width:56px;height:56px;image-rendering:pixelated;display:block}
+.m{--st:56px}.m.jn2{margin-top:calc(-7px - var(--st));pointer-events:none}.m.jn2 .stamp,.m.jn2 .rx,.m.jn2 .mb{pointer-events:auto}.m.jn2 .mb{top:32px}.m.jnR .stamp{margin-left:var(--st)}.m.jnL .stamp,.m.jnR .stamp{width:var(--st)}
 #count{font-size:13px;color:#aaa;text-align:right;min-height:1em;text-shadow:none}
 #newBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;z-index:5}
 
@@ -435,7 +436,7 @@ footer{position:relative}
   .pl.now .left{font-size:20px}
   #backBtn{font-size:13px;padding:4px 6px}
   header .t{font-size:17px}
-  .m .stamp{font-size:40px}.m .stamp .pxst{width:44px;height:44px}
+  .m .stamp{font-size:40px}.m .stamp .pxst{width:44px;height:44px}.m{--st:44px}
 }
 @media (min-width:701px){#contBtn{display:none}
   .mid.noWho{grid-template-columns:minmax(0,1fr) 180px}.mid.noWho #who{display:none}
@@ -1456,7 +1457,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.37.1';
+const VERSION = '1.38.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -2617,7 +2618,10 @@ function render() {
   if (!msgs.length) {
     const e = document.createElement('div'); e.id = 'empty'; e.textContent = room ? 'ここは 2人だけの へやだよ。話しかけてみよう！' : 'まだ メッセージは ないよ。さいしょに 話しかけよう！'; log.append(e);
   }
-  let lastDay = '', prev = null;
+  let lastDay = '', prev = null, prevEl = null;
+  // ドラゴンブレスと エンダードラゴンを 同じ人が つづけて 送ったら、よこに つなげる (どっちが 先でも、ブレスが 左)
+  const PAIR = ['mc:r_breath', 'mc:r_dragon'];
+  const pairSt = (a, b) => a.k === 'stamp' && b.k === 'stamp' && a.x !== b.x && PAIR.includes(a.x) && PAIR.includes(b.x) && !(a.r && Object.keys(a.r).length);
   for (const m of msgs) {
     const d = new Date(m.t);
     const day = `${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）`;
@@ -2633,6 +2637,9 @@ function render() {
       const cont = prev && prev.n === m.n && (prev.g || '') === (m.g || '') && m.t - prev.t < 120000 && !m.re;
       el.className = 'm' + (m.n === me.n ? ' me' : '') + (cont ? ' cont' : '') + (mentions(m) ? ' ment' : '');
       el.dataset.id = m.id;
+      if (cont && !(isAdmin && !room) && !prevEl.classList.contains('jn2') && pairSt(prev, m)) {
+        const L = m.x === PAIR[0]; el.classList.add('jn2', L ? 'jnL' : 'jnR'); prevEl.classList.add(L ? 'jnR' : 'jnL');
+      }
       const im = new Image(); im.src = head(m.a); im.alt = '';
       const body = document.createElement('div');
       const who = document.createElement('div'); who.className = 'who';
@@ -2669,7 +2676,7 @@ function render() {
       mb.onclick = ev => { ev.stopPropagation(); msgMenu(m); };
       el.append(mb);
       longPress(el, () => msgMenu(m));
-      prev = m;
+      prev = m; prevEl = el;
     }
     if (isAdmin && !room) {
       const x = document.createElement('button'); x.type = 'button'; x.className = 'btn del'; x.textContent = '🗑 消す';
@@ -4026,23 +4033,77 @@ $('doorImg').src = DOOR_PX; document.querySelectorAll('.calImg').forEach(i => i.
   const P = (rows, pal) => pixIcon(rows, pal);
   const list = [
     ['heart', 'ハート', P(['................','..KKKK....KKKK..','.KRRRRK..KRRRRK.','KRWWRRRKKRRRRRRK','KRWRRRRRRRRRRRRK','KRRRRRRRRRRRRRRK','KRRRRRRRRRRRRRRK','.KRRRRRRRRRRRRK.','..KRRRRRRRRRRK..','...KRRRRRRRRK...','....KRRRRRRK....','.....KRRRRK.....','......KRRK......','.......KK.......','................','................'], { K: '#3a0a0a', R: '#e02828', W: '#ffb0b0' })],
+    ['hc_heart', 'ハードコアの ハート', P(['................','..KKKK....KKKK..','.KRRRRK..KRRRRK.','KRWWRRRKKRRRRRRK','KRWRRRRRRRRRRRRK','KREERRRRRRRREERK','KRXEEERRRREEEXRK','KRRXXEERREEXXRRK','KDRRXXRRRRXXRRDK','.KDRRRRRRRRRRDK.','..KDRRRRRRRRDK..','...KDRRRRRRDK...','....KDRRRRDK....','.....KDRRDK.....','......KDDK......','.......KK.......'], { K: '#3a0a12', R: '#e0202c', D: '#9a101c', W: '#ffd0d0', E: '#3a0a12', X: '#ffffff' })],
     ['diamond', 'ダイヤ', P(['................','....KKKKKKKK....','...KLLWLLLLLK...','..KLWWLLLLLLLK..','.KLLLLLLLLLLLLK.','KDDDDDDDDDDDDDDK','.KLLLLLLLLLLLLK.','..KLLLLLLLLLLK..','...KLLLLLLLLK...','....KLLLLLLK....','.....KLLLLK.....','......KLLK......','.......KK.......','................','................','................'], { K: '#0b3b3b', L: '#4ee8e0', D: '#2bb0a8', W: '#e8ffff' })],
     ['emerald', 'エメラルド', P(['................','.....KKKKKK.....','....KLWLLLLK....','...KLWLLLLLLK...','..KLWLLDDLLLLK..','..KLLLDLLDLLLK..','..KLLLDLLDLLLK..','..KLLLDLLDLLLK..','..KLLLDLLDLLLK..','..KLLLLDDLLLLK..','...KLLLLLLLLK...','....KLLLLLLK....','.....KKKKKK.....','................','................','................'], { K: '#0a3a1a', L: '#2ed36a', D: '#1a9a48', W: '#c8ffd8' })],
-    ['sword', 'けん', P(['.............KKK','............KLWK','...........KLWK.','..........KLWK..','.........KLWK...','........KLWK....','.......KLWK.....','..KK..KLWK......','..KGKKLWK.......','...KGLWK........','....KGK.........','...KBKGK........','..KBK.KGK.......','.KBK...KK.......','KKK.............','................'], { K: '#0b2b2b', L: '#4ee8e0', W: '#e8ffff', G: '#2bb0a8', B: '#7a5a30' })],
-    ['pickaxe', 'ツルハシ', P(['................','................','...KKKKKK.......','..KLLLLLLK......','...KKKKLLLK.....','.......KBLLK....','......KBKKLLK...','.....KBK..KLLK..','....KBK....KLK..','...KBK.....KLK..','..KBK.......KK..','.KBK............','KBK.............','KK..............','................','................'], { K: '#1a1a1a', L: '#4ee8e0', B: '#7a5a30' })],
-    ['apple', 'りんご', P(['.......KK.......','........KBGG....','...KKKKKBKGGK...','..KRRRRRKRRRRK..','.KRWWRRRRRRRRRK.','.KRWRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','..KRRRRRRRRRRK..','..KRRRRRRRRRRK..','...KRRRKKRRRK...','....KKK..KKK....','................','................'], { K: '#3a0a0a', B: '#6a4a22', G: '#5aa83a', R: '#d82a2a', W: '#ffb0a0' })],
+    ['sword', 'けん', P(['............KKKK','...........KWLLK','..........KWLLDK','.........KWLLDK.','........KWLLDK..','.......KWLLDK...','......KWLLDK....','.KK..KWLLDK.....','.KGKKWLLDK......','.KGGKLLDK.......','..KGGKDK........','..KBGGKK........','.KBBKGGGK.......','KBBK.KKKK.......','KBK.............','KKK.............'], { K: '#0b2b2b', L: '#4ee8e0', D: '#2bb0a8', W: '#e8ffff', G: '#1f8f88', B: '#8a6236' })],
+    ['pickaxe', 'ツルハシ', P(['................','...KKKKKKK......','..KWWLLLLLKK....','...KKKKLLLLLKK..','.......KKLLLLLK.','.......KBBKLLLK.','......KBBKKLLLK.','.....KBBK..KLLLK','....KBBK...KLLLK','...KBBK.....KLLK','..KBBK......KLLK','.KBBK.......KLDK','KBBK........KLDK','KBK..........KDK','KK............KK','................'], { K: '#14282a', L: '#4ee8e0', D: '#2bb0a8', W: '#e8ffff', B: '#8a6236' })],
     ['tnt', 'TNT', P(['KKKKKKKKKKKKKKKK','KRRrRRrRRrRRrRRK','KRRrRRrRRrRRrRRK','KRRrRRrRRrRRrRRK','KWWWWWWWWWWWWWWK','KWKKKWKWWKWKKKWK','KWWKWWKKWKWWKWWK','KWWKWWKWKKWWKWWK','KWWKWWKWWKWWKWWK','KWWWWWWWWWWWWWWK','KRRrRRrRRrRRrRRK','KRRrRRrRRrRRrRRK','KRRrRRrRRrRRrRRK','KRRrRRrRRrRRrRRK','KRRrRRrRRrRRrRRK','KKKKKKKKKKKKKKKK'], { K: '#222222', R: '#d83a2a', r: '#a82a1a', W: '#f0f0f0' })],
     ['torch', 'たいまつ', P(['................','.......KK.......','......KYYK......','......KYOK......','......KOOK......','......KBBK......','......KBBK......','......KBBK......','......KBBK......','......KBBK......','......KBBK......','......KBBK......','......KBBK......','......KKKK......','................','................'], { K: '#2a1a10', Y: '#fff080', O: '#f0a020', B: '#8a6a3a' })],
-    ['pig', 'ブタ', P(['KKKKKKKKKKKKKKKK','KPPPPPPPPPPPPPPK','KPPPPPPPPPPPPPPK','KPPPPPPPPPPPPPPK','KPPPPPPPPPPPPPPK','KPWKPPPPPPPPKWPK','KPPPPPPPPPPPPPPK','KPPPPNNNNNNPPPPK','KPPPPNDNNDNPPPPK','KPPPPNNNNNNPPPPK','KPPPPPPPPPPPPPPK','KPPPPPPPPPPPPPPK','KPPPPPPPPPPPPPPK','KPPPPPPPPPPPPPPK','KPPPPPPPPPPPPPPK','KKKKKKKKKKKKKKKK'], { K: '#5a2a30', P: '#f0a0a8', N: '#e07888', D: '#8a3040', W: '#ffffff' })],
-    ['creeper', 'クリーパー', FACE_PX]
   ];
-  $('stamps').append(mk('div', 'stSep', 'マイクラ スタンプ'));
-  for (const [id, n, src] of list) {
+  // 左半分 (よこ8×たて16)。まわりは すけて いい
+  const F = (rows, pal) => pixIcon(rows.split(' ').map(r => r + [...r].reverse().join('')), pal);
+  const KINOKO = '........ ....KKKK ..KKRRRR .KRRRRWW .KRWWRWW KRRWWRRR KRRRRRRR KRWRRRRR KRRRRRRR .KKKKKKK ....KSSS ....KSSS ....KSSs ...KSSSS ...KKKKK ........';
+  const SHEEP = '...KKKKK ..KWWWWW .KWWwWWW .KWWWWwW KKWWSSSS KSKWSSSS KSSKSSSS .KKSEESS ..KSEESS ..KSSSSS ..KSSSNN ..KWSSNN .KWWWSSS .KWwWWWW ..KWWWWW ...KKKKK';
+  const PANDA = '.KKK.... KKKKK... KKKKGGGG KKKWWWWW .KGWWWWW .GWWWWWW GWWWWWWW GWWKKWWW GWKKKWWW GWKEKWWW GWKKWWWW GWWWWWKK .GWWWWWK .GWWWWKW ..GWWWWW ...GGGGG';
+  const AXO = '....K... K..KGK.K GK.KGKKG KGKKLLLL .KGLLLLL KKKLLLLL GGGLLLLL KKKLEELL .KGLEELL KGGLLLLL GKKLLLLL K.KLLMMM ..KLLLLL ...KLLLL ....KKKK ........';
+  const MOOSH = '.....KKK ...KKCCW ..KCWCCC ..KCCCCC ..KKKKSS .....KSS KK.KKKKK KHKBBBBB KKBBBBBB KpBXEBBB .KBXEBBW ..KBBBBB ..KNNNNN .KNNDNNN ..KNNNMM ...KKKKK'; // 頭の 上に 大きな キノコ
+  const FOX = 'KK...... KgKK.... KpggK... KppgbKKK Kpgbbbbb Kgbbbbbb Kbbbbbbb KbEEbbbb KbbEEbbb KWWbbbbb KWWWWbbb .KWWWWbb ..KWWWWb ...KWWNN ....KWWN .....KKK';
+  const COW = 'KBBKBBWW KpBKBBBW .KKBXEBB ..KBXEBB ..KBBBBB ..KNNNNN .KNNNNNN .KNNDNNN .KNNNNNN ..KNNNMM ...KKKKK';
+  const groups = [['マイクラ スタンプ', list], ['食べもの', [
+    ['apple', 'りんご', P(['.......KK.......','........KBGG....','...KKKKKBKGGK...','..KRRRRRKRRRRK..','.KRWWRRRRRRRRRK.','.KRWRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','..KRRRRRRRRRRK..','..KRRRRRRRRRRK..','...KRRRKKRRRK...','....KKK..KKK....','................','................'], { K: '#3a0a0a', B: '#6a4a22', G: '#5aa83a', R: '#d82a2a', W: '#ffb0a0' })],
+    ['bread', 'パン', F('........ ........ ........ ...KKKKK .KKLLLLL KLLLBLLB KLLBLLBL KBLBBLBB KBBBBBBB KBBBBBBB KDBBBBBB KDDDDDDD .KKKKKKK ........ ........ ........', { K: '#4a2c10', L: '#f0c070', B: '#cf9040', D: '#a06a28' })],
+    ['mush_r', '赤い キノコ', F(KINOKO, { K: '#4a1410', R: '#e03428', W: '#fff4ec', S: '#f2e6d0', s: '#d8c8ac' })],
+    ['mush_b', '茶色の キノコ', F(KINOKO, { K: '#3a2618', R: '#a87a56', W: '#c89c76', S: '#f2e6d0', s: '#d8c8ac' })],
+    ['carrot', 'ニンジン', F('....KK.K ...KGGKG ....KGGG .....KGG ...KKKKK ..KOOOOO ..KOoOOO ..KOOOOO ...KOOOo ...KOOOO ....KOOO ....KOoO .....KOO .....KOO ......KO .......K', { K: '#5a2c0a', G: '#5ab83a', O: '#f58a24', o: '#c86414' })],
+    ['meat', 'ステーキ', P(['................','......KKKKKK....','....KKRRRRRRK...','...KRRRrrRRRRK..','..KRRrrRRRrRRK..','.KRRrRRRRrRRRRK.','.KRRRRWWRRRRrRK.','KRRrRWWWWRRrRRK.','KRrRRRWWRRrRRRK.','KRRRRRRRRRRRRK..','KRRrRRrrRRRRK...','.KRRrrRRRRKK....','..KRRRRRKK......','...KKKKK........','................','................'], { K: '#3a1a0c', R: '#b0623a', r: '#843f22', W: '#f2dcc0' })],
+    ['cookie', 'クッキー', F('........ .....KKK ...KKCCC ..KCCCCC .KCCDDCC .KCCDDCC KCCCCCCC KCCCCCDD KCDDCCDD KCDDCCCC .KCCCCCC .KCCCDDC ..KCCDDC ...KKCCC .....KKK ........', { K: '#5a3412', C: '#dc9a4c', D: '#6a3c1c' })],
+    ['cake', 'ケーキ', F('........ ........ ........ KKKKKKKK KWWRRWWW KWWRRWWR KWWWWWWW KWBWWBBW KBBWBBBB KBBBBBBB KBBBBBBB KbbbbbBb KKKKKKKK ........ ........ ........', { K: '#4a2414', W: '#fff8f2', R: '#e03428', B: '#c87a3c', b: '#a05a28' })],
+  ]], ['どうぶつ・村人', [
+    ['sheep', '羊', F(SHEEP, { K: '#5c5c60', W: '#f6f6f6', w: '#d4d4d8', S: '#dcae92', E: '#2a2020', N: '#b87a68' })],
+    ['cow', '牛', F('.KK..... KHHK.... KHHKKKKK .KHBBBWW KKKBBBWW ' + COW, { K: '#2a1a10', B: '#6e4c34', W: '#f0eae2', H: '#d8d0c0', p: '#c08a7a', X: '#ffffff', E: '#1c1410', N: '#e0bfae', D: '#7a5548', M: '#a87a6a' })],
+    ['mooshroom', 'ムーシュルーム', F(MOOSH, { K: '#48120e', B: '#b02e26', W: '#f8f0ea', C: '#f0442f', S: '#f4ead8', H: '#d8d0c0', p: '#d88a80', X: '#ffffff', E: '#2a1010', N: '#ecd0c4', D: '#7a4a44', M: '#a86a62' })],
+    ['pig', 'ブタ', F('........ .KK..... KPPKKKKK KdPPPPPP KdPPPPPP .KPPPPPP .KPPPPPP .KPXEPPP .KPXEPPP .KPPPNNN .KPPNNNN .KPPNDNN .KPPNNNN ..KPPNNN ...KPPPP ....KKKK', { K: '#7a3844', P: '#f4aab2', d: '#dc8290', N: '#e67e8e', D: '#8a3040', X: '#ffffff', E: '#2a1a20' })],
+    ['chicken', 'ニワトリ', F('...KKKKK ...KWWWW ...KEEWW ...KEEWW ...KWYYY ...KWYYY ...KWOOO .KKKWWRR KWWKWWRR KWwKWWWW KWwKWWWW KWwKWWWW .KKWWWWW ...KKKKK ....KYK. ...KYYK.', { K: '#5c5c60', W: '#f8f8f4', w: '#d4d4d4', E: '#242424', Y: '#f4b832', O: '#c8861c', R: '#dc3a2a' })],
+    ['wolf', 'オオカミ', F('.KK..... .KgK.... .KpgK... .KpgGKKK .KgGGGGG .KGGGGgG KGGGGGgg KGGGGGGg KGEKGGGG KGGKGGMM KMGGGMMM .KMGGMNN .KMMGMNN ..KMMMMM ..KKMMMD ...RRRRR', { K: '#45403e', G: '#cbc6c4', g: '#948c88', p: '#e0aaa4', E: '#ffd860', M: '#f4eee6', N: '#2c2624', D: '#8a7a6c', R: '#d8342c' })],
+    ['cat', 'ネコ', F('KK...... KOKK.... KpOOKKKK KpOOOoOo KOOOOoOo KOOOOOOO KoOOOOOO KOGEOOOO KOGEOOOO KooOOWWP KOOOWWWW KooOWWWD .KOOWWDW .KOOOWWW ..KKOOOO ....KKKK', { K: '#5a3412', O: '#eba349', o: '#c4762a', p: '#f4b0b0', G: '#78e060', E: '#1c2a14', W: '#fbeed6', P: '#e8788a', D: '#8a5a3a' })],
+    ['fox', 'キツネ', F(FOX, { K: '#4a2810', W: '#fbf6ee', b: '#ea8632', g: '#4a3226', p: '#f0c0a0', E: '#26180e', N: '#26180e' })],
+    ['panda', 'パンダ', F(PANDA, { K: '#3a3a40', G: '#8a8a90', W: '#f8f8f4', E: '#ffffff' })],
+    ['bee', 'ハチ', F('...K.... ....K... .KK.KKKK KwwKYYYY KwwwKYYY KwwwKYYY .KwKEEYY ..KKEEYY ...KYYYY ...KBBBB ...KBBBB ...KYYYY ...KBBBB ....KYYY .....KKK ......KK', { K: '#4a3210', Y: '#f8ca34', B: '#5a3c20', E: '#2a2018', w: '#d8f2fc' })],
+    ['frog', 'カエル', F('........ .KKKK... KXEEXK.. KXEEXKKK KGGGGGGG KGGGGGGG KGgGGGGG KGGGGgGG KDGGGGGG KGDDDDDD KYYYYYYY .KYYYYYY KKKYYYYY KGGKYYYY KGGGKKKK KKKKK...', { K: '#234a1e', G: '#74bc4c', g: '#569638', X: '#f8e678', E: '#1c2416', D: '#34602a', Y: '#ece8b0' })],
+    ['axolotl', 'ウーパールーパー', F(AXO, { K: '#a04870', G: '#e8609a', L: '#fbc6d8', E: '#33222c', M: '#c9607f' })],
+    ['villager', '村人', F('...KKKKK ...KSSSS ...KSHHH ...KSSSS ...KSSSS ...KBBBB ...KXESS ...KXESN ...KSSSN ...KSSSN ...KSSSN ...KsSSn ...KKsss .KKRRKKK KRRRRRRR KRRrrrrr', { K: '#3a2418', S: '#d8a684', H: '#e6ba9a', s: '#bd8868', B: '#4a3022', X: '#ffffff', E: '#2f9a4a', N: '#b06e52', n: '#94563e', R: '#7a5238', r: '#5c3c28' })],
+  ]], ['モンスター', [
+    ['creeper', 'クリーパー', F('..KKKKKK ..KGgGGG ..KGGGgG ..KGEEGG ..KGEEGG ..KgGGEE ..KGGEEE ..KGGEEE ..KGgEGG ..KKKKKK ....KGgG ....KGGG ....KgGG ..KKKKKK ..KGGgKG ..KEGEKE', { K: '#1e4a16', G: '#62c440', g: '#46a02e', E: '#142014' })],
+    ['zombie', 'ゾンビ', F('..KKKKKK ..Khhhhh ..KhhhHh ..KhGGGG ..KGGGGG ..KGGGGG ..KGEEGG ..KGEEGG ..KGGGgg ..KGGGGG ..KGGDDD ..KGgGGG KKKKKKKK KTTtTTTT KTTtTTTT KGGtTTTT', { K: '#1c3020', h: '#3a6a36', H: '#467a40', G: '#72b064', g: '#4f8a46', E: '#18241a', D: '#37602f', T: '#2aa3a8', t: '#1d7a80' })],
+    ['skeleton', 'スケルトン', F('...KKKKK ..KCCCCC ..KCCcCC ..KCCCCC ..KCCCCC ..KEEECC ..KEEECC ..KCCCCE ..KCCCCC ..KCEEEE ..KCCCCC ...KKKCC .KCCCCCC .KCKKKCC .KCKCCCC .KCKKKCC', { K: '#55555a', C: '#dcdcdc', c: '#b8b8b8', E: '#2c2c30' })],
+    ['enderman', 'エンダーマン', F('..KKKKKK ..KDDDDD ..KDdDDD ..KDDDdD ..KDDDDD ..KDDDDD ..KPQQPD ..KDDDDD ..KDDdDD ..KKKKKK .KKKDDDD KDDKDDdD KDKKDDDD KDK.KDDD KDK.KDKK KDK.KDK.', { K: '#7a5a9c', D: '#1f1b26', d: '#342d40', P: '#c050f8', Q: '#fbd4ff' })],
+    ['spider', 'クモ', F('........ ..KK.... .KDDK.KK KDKKDKDD KD.KKDDd K.KDDDDD .KDKDRRD KDK.DRRD KD.KDDDR K.KDDDDD .KDKDDDD KDK.KDWK KD..KKWK K..KDKKK ..KD.... ..K.....', { K: '#2a1f1a', D: '#75604e', d: '#8f7862', R: '#ff3026', W: '#f0e8dc' })],
+    ['slime', 'スライム', F('........ ........ ........ ..KKKKKK .KGGGGGG KGWWGGGG KGWggggg KGgggggg KGgEEggg KGgEEggg KGgggggg KGgggggE KGgggggg KGGGGGGG .KKKKKKK ........', { K: '#2f6a24', G: '#96e47a', g: '#62b84a', W: '#e4ffd8', E: '#1e4018' })],
+    ['ghast', 'ガスト', F('.KKKKKKK KWWWWWWW KWWwWWWW KWWWWWWW KWEEEWWW KWWEEWWW KWWtWWWW KWWtWWEE KWWWWWEE KWwWWWWW KWWWWWWW .KWKKWKW .KWKKWKW .KKK.KWK .....KKK ........', { K: '#6a6a72', W: '#f8f8f8', w: '#dedee2', E: '#48484e', t: '#8fb0d8' })],
+  ]], ['★ レア スタンプ', [
+    ['r_apple', '金の りんご', P(['.......KK.......','........KBGG....','...KKKKKBKGGK...','..KRRRRRKRRRRK..','.KRWWRRRRRRRRRK.','.KRWRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','.KRRRRRRRRRRRRK.','..KRRRRRRRRRRK..','..KRRRRRRRRRRK..','...KRRRKKRRRK...','....KKK..KKK....','................','................'], { K: '#5a3c08', B: '#6a4a22', G: '#5aa83a', R: '#f8c828', W: '#fff8c8' })],
+    ['r_sheep', 'ピンクの羊', F(SHEEP, { K: '#8a3a5c', W: '#f9b0ce', w: '#e68ab0', S: '#dcae92', E: '#2a2020', N: '#b87a68' })],
+    ['r_panda', '茶色の パンダ', F(PANDA, { K: '#8a5632', G: '#b08a66', W: '#f6ead6', E: '#ffffff' })],
+    ['r_axolotl', '青い ウーパールーパー', F(AXO, { K: '#2c3c90', G: '#f4a438', L: '#6a8cf4', E: '#161a38', M: '#2f48a8' })],
+    ['r_fox', '白い キツネ', F(FOX, { K: '#4a6078', W: '#ffffff', b: '#cfdfee', g: '#8fa6ba', p: '#f2a6b4', E: '#26323e', N: '#26323e' })],
+    ['r_mooshroom', '茶色の ムーシュルーム', F(MOOSH, { K: '#3a2618', B: '#9a7050', W: '#f8f0e0', C: '#d8a068', S: '#f4ead8', H: '#d8d0c0', p: '#c08a7a', X: '#ffffff', E: '#241810', N: '#ecd0bc', D: '#7a5548', M: '#a87a6a' })],
+    ['r_creeper', '帯電クリーパー', F('L.KKKKKK .LKGgGGG ..KGGGgG ..KGEEGG .LKGEEGG L.KgGGEE ..KGGEEE LLKGGEEE ..KGgEGG ..KKKKKK .L..KGgG LL..KGGG L...KgGG ..KKKKKK L.KGGgKG .LKEGEKE', { K: '#62dcff', L: '#d4f8ff', G: '#62c440', g: '#8fe6c0', E: '#10261c' })],
+    ['r_allay', 'アレイ', F('........ ....KKKK ...KAAAA ...KAaaa ...KAAAA ...KAEEA ...KAEWA .KKKAAAA KwwKKAAD KwwwKKKK KwwwwKAA .KwwKAAa ..KKKAAa ....KAAA .....KAA ......KK', { K: '#1f6a94', A: '#56c6f2', a: '#a6ebff', E: '#173f5c', W: '#ffffff', D: '#1f6a94', w: '#dcf8ff' })],
+    ['r_breath', 'ドラゴンブレス', P(['................','................','................','..PP...P........','.PMMP.....P.....','PMMMMPP.P.......','PMPPMMMPP...P...','MPPQPPMMMPP.....','PPQQQPPPMMMPP...','PQQWQQQPPPMMMPP.','QQWWWQQQQPPPPPMM','PQWWWWWQQQQQQQPP','QQWWWQQQQPPPPPMM','PPQQQQPPPPMMMPP.','MPPPPPMMMPP...P.','.PMMMPP..P......'], { P: '#c04ae0', M: '#7a2cb0', Q: '#f094fa', W: '#ffe4ff' })], // エンダードラゴンと つづけて 送ると 1まいの 絵に つながる (render の pairSt)
+    ['r_dragon', 'エンダードラゴン', P(['...........KKK..','..........KggK..','.........KggK.KK','......KKKKgKKKgK','.....KdddddddggK','.KK.KdDDDDDDDDK.','KddKdDDPPPDDDDK.','KDDdDDDQPDDDDDDK','KDDDDDDDDDDDDDDK','KDDDDDDDDDDDdDDK','KWMWMWMWKDDDDDDK','MMMMMMMMMKDDdDDK','KKWMWMWMKDDDDDDK','KDDDDDDDDDDDDDDK','.KKKKKKKKKDDDDDK','.........KDDdDDK'], { K: '#8a5ad0', D: '#2a2434', d: '#4a3e62', g: '#c4bcd2', P: '#d050ff', Q: '#ffe0ff', W: '#f4f0fa', M: '#8a28c8' })],
+    ['r_wither', 'ウィザー', F('....KKKK ....KSSS ....KSSS ....KWWS KKKKKWSS KSSSKSSS KSSSKSWW KWSWKSSS KSSSKKKK KSWWK.KS KKKKKKKS .KsSSSSS .KKKKKKS ...KsSSS ...KKKKS .....KSS', { K: '#8490a4', S: '#2c2c34', s: '#484854', W: '#eaf4ff' })],
+    ['r_warden', 'ウォーデン', F('KK...... KCK..... KCtK.... KtCtKKKK .KttTTTT ..KTTTTT ..KTTtTT ..KTTTTT ..KTMMMM ..KTMEEE ..KTMMMM .KKTTTTT KTTKTTTT KTtKMMCC KTTKTTCC KTTKMMCC', { K: '#3a8c98', T: '#17444e', t: '#27808e', C: '#4cf4ea', M: '#d4c4a4', E: '#14262a' })],
+  ]]];
+  for (const [ttl, ls] of groups) {
+  $('stamps').append(mk('div', 'stSep', ttl));
+  for (const [id, n, src] of ls) {
     const code = 'mc:' + id; MCST[code] = { n, src };
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.title = n; b.setAttribute('aria-label', 'スタンプ ' + n);
     const im = document.createElement('img'); im.className = 'pix'; im.alt = ''; im.src = src; b.append(im);
     b.onclick = async () => { $('stamps').classList.add('hide'); await sendText(code, 'stamp'); };
     $('stamps').append(b);
+  }
   }
 }$('whoImg').src = PEOPLE_PX; $('contImg').src = ENDER_PX; $('contImg2').src = ENDER_PX;
 $('setImg').src = TABLE_PX; $('admImg').src = CMD_PX; $('stampImg').src = FACE_PX; $('picImg').src = PAINT_PX;
@@ -4052,7 +4113,7 @@ const GUIDE = [
   ['👋', 'はじめに', ['ここは サークルの みんなの チャットだよ。', 'あいことばを 知っている人だけが 入れるよ。', 'やさしい ことばで 話そうね。', '本名・住所・学校・電話番号は 書かないでね。']],
   ['💬', 'メッセージを 送る', ['下の らんに 書いて「送る」。パソコンは Enter でも 送れるよ。', 'パソコンは Shift + Enter で 改行。スマホは キーボードの 改行で 改行、送るボタンで 送るよ。', '1つの メッセージは 200文字、10行まで。', '@名前 と 書くと、その人に 知らせられるよ。']],
   ['👆', 'メッセージの メニュー', ['メッセージを おすと メニューが 出るよ。', 'リアクション（👍 ❤️ 😂 など）を つけられるよ。', '「↩ 返信する」で、その メッセージへの 返事が 書けるよ。', '自分の メッセージは「✏ 直す」「消す」が できるよ。']],
-  ['😀', 'スタンプ・画像・座標', ['😀 で スタンプを 送れるよ。', '📷 で 画像を 送れるよ。顔や 名前、家や 学校が わかる 写真は 送らないでね。', '＋ で マイクラの 座標や、みんなに 聞く 投票を 送れるよ。']],
+  ['😀', 'スタンプ・画像・座標', ['😀 で スタンプを 送れるよ。', '「ドラゴンブレス」の つぎに「エンダードラゴン」を 送ると、絵が つながるよ！', '📷 で 画像を 送れるよ。顔や 名前、家や 学校が わかる 写真は 送らないでね。', '＋ で マイクラの 座標や、みんなに 聞く 投票を 送れるよ。']],
   ['⏰', '時間を きめて 送る', ['「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', '24時間 先まで、1人 5こまで。', 'まだ 送られていない ものは とりけせるよ。']],
   ['👥', 'いる人・DM', ['右（スマホは 👥）に、いま いる人が 出るよ。', '名前を 長おしすると、DM や ゲームに さそえるよ。', 'DM は 2人だけの 話す 場所だよ。ずっと のこるから、いつでも 書けるよ。', '「◀ チャットに もどる」を おしても、DM は 消えないよ。']],
   ['🎮', 'ミニゲーム', ['右の「🧰 コンテンツ」（スマホは 🧰）の 🎮 で ミニゲームが できるよ。', 'コンピューターと たいせん したり、いる人を さそって あそべるよ。', '勝つと チャットに 出るよ。']],
