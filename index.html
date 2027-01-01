@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.48.1 */
+/* マイクラサークル チャット v1.49.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -48,6 +48,11 @@ input[type=checkbox]{-webkit-appearance:none;appearance:none;box-sizing:border-b
 input[type=checkbox]:checked{border-color:#fff;background:#3c8527 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M1 4h1v1h1v1h1v-1h1v-1h1v-1h1v-1h1v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center/24px 24px no-repeat}
 input[type=checkbox]:disabled{opacity:.45;cursor:default}
 input[type=checkbox]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* せっていの まとまり (じぶん・音・通知・予定・けしき) */
+#setModal .sec{margin:0 0 14px;padding:10px 12px 12px;border:2px solid #555;background:rgba(0,0,0,.35)}
+#setModal .sec h3{margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid #555;font-size:18px;font-weight:normal;color:var(--gold)}
+#setModal .sec>h3+label{margin-top:4px}
+#setModal .sec>:last-child{margin-bottom:0}
 #setModal label.ck{display:flex;align-items:center;min-height:44px;margin:4px 0;cursor:pointer}
 textarea.in{resize:none;display:block;font-family:inherit;line-height:1.35;overflow-y:auto}
 #msgIn{height:46px;max-height:9.6em}
@@ -938,35 +943,34 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
 <div class="modal hide" id="setModal" role="dialog" aria-modal="true" aria-labelledby="setH">
   <div class="card">
     <h2 id="setH">せってい</h2>
-    <label for="name2">名前</label>
+    <section class="sec"><h3>👤 じぶん</h3>
+    <label for="name2">名前（ニックネーム）</label>
     <input class="in" id="name2" maxlength="40">
     <p class="note nmn" id="name2N">どんな 文字でも OK（12文字まで）</p>
     <div id="mcRow"><label>マイクラの プレイヤー名</label>
     <p class="note nmn"><b id="mcNow"></b> <button type="button" class="btn" id="mcChg">変える</button></p></div>
     <label>アバター</label>
     <div class="heads" id="heads2"></div>
-    <label class="ck"><input type="checkbox" id="sndChk"> 新しい メッセージで 音を 鳴らす</label>
-    <label class="ck"><input type="checkbox" id="bgmChk"> 🎵 チャットで 音楽を 流す</label>
-    <label for="fxSel">けしきの 画質（影MOD）</label>
-    <select class="in" id="fxSel">
-      <option value="auto">じどう（おすすめ）</option>
-      <option value="3">きれい</option>
-      <option value="2">ふつう</option>
-      <option value="1">かるい（うごかない）</option>
-      <option value="0">なし（影MOD なし）</option>
-    </select>
-    <p class="note" id="fxNote"></p>
-    <label for="ntSel">🔔 通知を 出す 人</label>
+    </section>
+    <section class="sec"><h3>🎵 音</h3>
+    <label class="ck"><input type="checkbox" id="bgmChk"> 音楽</label>
+    <label class="ck"><input type="checkbox" id="sndChk"> メッセージ・通知の 音</label>
+    <p class="note">ミニゲームの 音も いっしょに 変わるよ。<button type="button" class="btn" id="baaTry">🔔 きいてみる</button></p>
+    </section>
+    <section class="sec"><h3>🔔 通知</h3>
+    <label for="ntSel">通知を 出す 人</label>
     <select class="in" id="ntSel">
       <option value="all">みんな</option>
       <option value="pick">えらんだ 人だけ</option>
       <option value="off">出さない</option>
     </select>
     <div class="ntpick hide" id="ntPick"></div>
-    <label class="ck"><input type="checkbox" id="ntDmChk"> ✉ DM の 通知を 出す</label>
-    <p class="note">チャットを ひらいている 間だけ、横から 出てくるよ。<button type="button" class="btn" id="baaTry">🔔 きいてみる</button></p>
-    <div class="hide" id="pushBox"><label class="ck"><input type="checkbox" id="pushChk"> 📲 とじていても 通知を 出す</label><p class="note" id="pushNote"></p></div>
-    <label for="plAlSel">📅 サークルの 予定の 前に おしらせ</label>
+    <label class="ck"><input type="checkbox" id="ntDmChk"> DM の 通知を 出す</label>
+    <p class="note">チャットを ひらいている 間だけ、横から 出てくるよ。</p>
+    <div class="hide" id="pushBox"><label class="ck"><input type="checkbox" id="pushChk"> とじていても 通知を 出す</label><p class="note" id="pushNote"></p></div>
+    </section>
+    <section class="sec"><h3>📅 サークルの 予定</h3>
+    <label for="plAlSel">予定の 前に おしらせ</label>
     <select class="in" id="plAlSel">
       <option value="0">しない</option>
       <option value="1">1分前</option>
@@ -980,7 +984,19 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
       <option value="60">1時間前</option>
       <option value="120">2時間前</option>
     </select>
-    <p class="note">予定の 時こくが 来る 前に、ピロンと 出てくるよ（チャットを ひらいている 間だけ）。<button type="button" class="btn" id="plAlTry">📅 ためす</button></p>
+    <p class="note">予定の 時こくが 来る 前に、ピロンと 出てくるよ（チャットを ひらいている 間だけ）。<button type="button" class="btn" id="plAlTry">🔔 きいてみる</button></p>
+    </section>
+    <section class="sec"><h3>🌄 けしき</h3>
+    <label for="fxSel">画質（影MOD）</label>
+    <select class="in" id="fxSel">
+      <option value="auto">じどう（おすすめ）</option>
+      <option value="3">きれい</option>
+      <option value="2">ふつう</option>
+      <option value="1">かるい（うごかない）</option>
+      <option value="0">なし（影MOD なし）</option>
+    </select>
+    <p class="note" id="fxNote"></p>
+    </section>
     <div class="err" id="setErr"></div>
     <div class="row">
       <button class="btn green" id="saveSet" type="button">OK</button>
@@ -1493,7 +1509,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.48.1';
+const VERSION = '1.49.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -4426,9 +4442,9 @@ const GUIDE = [
   ['🏷', 'マイクラの プレイヤー名', ['マイクラの 中で、頭の 上に 出る 名前の ことだよ。', 'チャットでは、ニックネームの となりに「@○○」と 出るよ。だれか すぐ わかるよ。', '決めると、DM が できるよ。', '自分の プレイヤー名を、まちがえないように 入れてね。ほかの 人の 名前は 入れないでね。', 'まちがえたら、せっていの「変える」で いつでも 直せるよ。', 'スマホと パソコンの 両方で 入る人は、それぞれで 同じ 名前を 入れてね。', '⚠ 本名は 書かないでね。']],
   ['👥', 'いる人', ['右（スマホは 人の 絵の ボタン）に、いま いる人が 出るよ。', '名前を 長おし（パソコンは 右クリックでも いいよ）すると、メニューが 出るよ。', '「✉ DM を する」で 2人だけで 話せるよ。「🎮 ゲームに さそう」で ゲームに さそえるよ。']],
   ['✉', 'DM の やりかた', ['DM は 2人だけで 話せる 場所だよ。うしろの 絵が「ひみつきち」なら DM だよ。プレイヤー名が ある 人どうしで できるよ。', '① いる人の 下の「✉ DM を する」を おす。', '② 人を えらぶ。プレイヤー名を よく 見てね。いま いない人にも 送れるよ。', '③ いつもと 同じように 書いて「送る」。「送る」を 長おし（パソコンは 右クリック）すると、時間を きめて 送れるよ。', 'はじめての 相手は、「うける」を おすと 読めるよ。それまでも つづけて 書けるよ。', 'DM が きて、いやなら「ことわる」で いいよ。', 'つぎからは「✉ DM」に ある 名前を おすと、すぐ ひらくよ。', '「◀ チャットに もどる」を おしても DM は 消えないよ。メッセージは 30日たつと 消えるよ。']],
-  ['⚙', 'せってい', ['作業台の ボタンで ひらくよ。', 'ニックネーム・プレイヤー名・アバターを かえられるよ。', '「📁 画像」で、じぶんの 画像を アイコンに できるよ。', '新しい メッセージの 音と、🎵 チャットの 音楽を、ならすか えらべるよ。', 'うごきが おそい ときは、「けしきの 画質」を「かるい」に してみてね。', 'かえたら、さいごに「OK」を おしてね。']],
+  ['⚙', 'せってい', ['作業台の ボタンで ひらくよ。', 'ニックネーム・プレイヤー名・アバターを かえられるよ。', '「📁 画像」で、じぶんの 画像を アイコンに できるよ。', '「👤 じぶん」「🎵 音」「🔔 通知」「📅 サークルの 予定」「🌄 けしき」に 分かれて いるよ。', 'うごきが おそい ときは、「🌄 けしき」の 画質を「かるい」に してみてね。', 'かえたら、さいごに「OK」を おしてね。']],
   ['📱', 'アプリ版', ['アプリ版（ばん）は、スマホや パソコンに 入れて つかえる チャットだよ。中身は いつもの チャットと 同じで、お金は かからないよ。', 'アプリ版なら、チャットを とじていても 通知が 来るように できるよ。', '入れ方は、おうちの人と いっしょに 見てね。まず、ここを ひらくよ → https://mc-circle.github.io/', 'iPhone・iPad：Safari で ひらいて、共有ボタン（□に↑）→「ホーム画面に追加」。', 'Android：Chrome で ひらいて、右上の「⋮」→「ホーム画面に追加」。', 'パソコン：Edge で ひらいて、右上の「…」→「アプリ」→ インストールを えらぶ。', '入れたら、新しく できた アイコンから ひらいてね。', 'はじめて ひらいた ときは、ニックネーム・あいことば・プレイヤー名を もう一度 入れてね。']],
-  ['🔔', '通知', ['新しい メッセージが 来たことを、音や 画面で 知らせて くれるよ。', 'チャットを とじていても 通知が ほしい ときは、先に「アプリ版」を 入れてね。', 'アプリ版の せっていで「📲 とじていても 通知を 出す」に チェックを 入れてね。「許可（きょか）」を 聞かれたら、許可を おしてね。', '「🔔 通知を 出す 人」で、みんな・えらんだ 人だけ・出さない を えらべるよ。', 'サークルの 予定の 前に、おしらせを 出すことも できるよ。', '「出る」で 出ても 通知は 来るよ。とめる ときは「📲 とじていても 通知を 出す」の チェックを はずしてね。', 'DM が 来たときも 通知が 出るよ。だれからかは 出るけど、DM の 中身は 出ないよ。DM の 通知だけ とめる ときは、せっていの「✉ DM の 通知を 出す」の チェックを はずしてね。']],
+  ['🔔', '通知', ['新しい メッセージが 来たことを、音や 画面で 知らせて くれるよ。', 'チャットを とじていても 通知が ほしい ときは、先に「アプリ版」を 入れてね。', 'アプリ版の せっていで「とじていても 通知を 出す」に チェックを 入れてね。「許可（きょか）」を 聞かれたら、許可を おしてね。', '「通知を 出す 人」で、みんな・えらんだ 人だけ・出さない を えらべるよ。', 'サークルの 予定の 前に、おしらせを 出すことも できるよ。', '「出る」で 出ても 通知は 来るよ。とめる ときは「とじていても 通知を 出す」の チェックを はずしてね。', 'DM が 来たときも 通知が 出るよ。だれからかは 出るけど、DM の 中身は 出ないよ。DM の 通知だけ とめる ときは、せっていの「DM の 通知を 出す」の チェックを はずしてね。']],
   ['📅', 'サークルの 予定', ['左（スマホは 上）に、サークルの 予定が 出るよ。', '「きょう！」「あと ○日」で、あと 何日か わかるよ。', '予定は 先生が 作るよ。']],
   ['🧰', 'コンテンツ', ['右（スマホは エンダーチェストの ボタン）に あるよ。', 'レッドストーン研究所・ミニゲーム・アンケート・ワールド情報が ひらけるよ。', '「ワールド情報」は、サークルの ワールドの ことが わかる アプリだよ。この ボタンから ひらくと、あいことばを もう一度 入れなくて いいよ。']],
   ['🎮', 'ミニゲーム', ['「コンテンツ」の ミニゲームで あそべるよ。', 'ブロックオセロ・4つならべ・しょうぎ・クリーパーさがしが あるよ。', 'コンピューターと たいせん したり、いる人を さそって あそべるよ。クリーパーさがしは 1人で あそぶよ。', '「❓」で あそびかたが 読めるよ。', '勝つと チャットに 出るよ。']],
@@ -5008,10 +5024,10 @@ function planStart(p) {
   const [y, m, d] = p.d.split('-').map(Number), [hh, mm] = p.s.split(':').map(Number);
   return new Date(y, m - 1, d, hh, mm).getTime();
 }
-function planAlarmShow(p, left) {
+function planAlarmShow(p, left, tryIt) { // tryIt: せっていの「きいてみる」。音が オフでも ならす
   const t = (left > 0 ? `あと ${left}分で はじまるよ！` : 'もうすぐ はじまるよ！') + `（${p.s}〜）` + (p.p ? ' 📍' + p.p : '');
   notify(me.a, '📅 サークルの 予定', t, () => {});
-  if (sound) baa();
+  if (sound || tryIt) baa();
 }
 function planAlarm() {
   if (!pass || !plAl || $('chat').classList.contains('hide')) return;
@@ -5029,7 +5045,7 @@ function planAlarm() {
 setInterval(planAlarm, 20000);
 $('plAlTry').onclick = () => {
   const p = plans.find(q => planStart(q) > Date.now()) || { d: ymd(new Date()), s: '15:00', p: '' };
-  planAlarmShow(p, Number($('plAlSel').value) || 10);
+  planAlarmShow(p, Number($('plAlSel').value) || 10, true);
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && pass) renderPlans(); });
 
