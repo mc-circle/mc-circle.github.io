@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.36.0 */
+/* マイクラサークル チャット v1.37.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -88,6 +88,16 @@ header .t small{color:var(--gold);font-size:14px;margin-left:6px}
 .ctb .emo{font-size:22px;width:24px;text-align:center;flex:none}
 #enqBtn.new::after,#contBtn.new::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;background:var(--red);border:2px solid #000}
 #enqList{max-height:60vh;overflow-y:auto}
+/* プレイヤー名を 決める 画面 = 木の かんばん ふう (板と 絵は JS の ドット絵) */
+.card.mcsign{max-width:440px;background-color:#c4a26d;background-size:96px;image-rendering:pixelated;border:3px solid #000;box-shadow:inset 0 0 0 4px #5f4424,inset 0 0 0 6px #d3b077;padding:20px;color:#2b1a0a;text-shadow:none}
+.card.mcsign h2{color:#2b1a0a;font-size:21px;line-height:1.35;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.card.mcsign .note,.card.mcsign label{color:#2b1a0a;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+.card.mcsign .err{color:#8c0000;margin-top:6px}
+.card.mcsign .btn{text-shadow:2px 2px 0 var(--sh)}
+.mcpic{position:relative;border:3px solid #3a2712;overflow:hidden}
+.mcpic canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#mcTag{position:absolute;left:50%;top:9%;transform:translateX(-50%);max-width:96%;padding:1px 7px;background:rgba(0,0,0,.5);color:#fff;font-size:15px;line-height:1.5;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:600px){.mcpic{width:200px;margin:0 auto}#mcTag{top:3%;font-size:13px}.card.mcsign{padding:14px}}
 /* アンケート = マイクラの 本の ページ ふう (CSS だけ) */
 /* うしろ = 本棚 (JS で ドット絵を しく)、まん中 = 本と羽ペンの 本 */
 /* 本棚は 本の うしろの わくだけ (画面ぜんぶ には しない) */
@@ -295,7 +305,12 @@ footer{position:relative}
 .modal h2{margin:0 0 10px;font-weight:normal;color:var(--gold)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .row .btn{flex:1}
-#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000;border:2px solid #fff;padding:8px 16px;z-index:30;max-width:90vw}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000;border:2px solid #fff;padding:8px 16px;z-index:30;width:max-content;max-width:90vw;white-space:pre-line}
+/* せってい: 見出し・入力らん・ボタン = 17px、せつめい = 14px。ボタンは ぜんぶ 同じ 大きさ */
+#setModal label,#setModal .in,#setModal .btn,#mcNow{font-size:17px}
+#setModal .note{font-size:14px;margin-top:4px}
+#setModal .btn{flex:none;width:calc(50% - 4px);height:46px;padding:6px 4px;white-space:nowrap}
+#setModal .note .btn{display:flex;margin-top:8px}
 #ntBox{position:fixed;right:8px;top:64px;z-index:40;display:flex;flex-direction:column;gap:6px;width:min(300px,calc(100vw - 16px));pointer-events:none}
 .nt{pointer-events:auto;display:flex;gap:10px;align-items:center;text-align:left;background:#1d1d1d;color:#fff;border:2px solid #fff;box-shadow:inset -3px -3px 0 #4a4a4a,0 3px 0 #000;padding:8px 10px;font:inherit;cursor:pointer;animation:ntIn .25s ease-out}
 .nt img{width:32px;height:32px;image-rendering:pixelated;flex:none}
@@ -854,13 +869,13 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
             <li>通知の登録先はスプレッドシートの「つうち」シートにたまります（最大200件）。</li>
             <li>画面を直したときは、Apps Script と GitHub の両方に同じ index.html を入れます。</li>
           </ul>
-          <h3 class="admh">マイクラの名前（v1.35〜）</h3>
+          <h3 class="admh">マイクラのプレイヤー名（v1.35〜）</h3>
           <ul class="memo">
-            <li>ニックネームのとなりに「@マイクラの名前」が出ます。ニックネームは自由に変えられますが、マイクラの名前は一度決めると<b>1週間</b>変えられません（最初の10分は直せます）。</li>
-            <li>マイクラの名前は端末ごとに覚えます。スマホとパソコンの両方を使う人は、それぞれで入れます。ブラウザのデータを消すと、もう一度決められます。</li>
-            <li>本人のマイクラの名前かどうかは、自動では確かめられません。</li>
-            <li>記録はスプレッドシートの「マイクラ名」シートにあります（前の名前も残ります）。まちがえて困っている人がいたら、その人の行を削除すると、もう一度決められます。</li>
-            <li>開発さん用・NIJIN用のあいことばで入った人は、入力しなくて使えます。</li>
+            <li>ニックネームのとなりに「@マイクラのプレイヤー名」が出ます。どちらも、せっていからいつでも変えられます（v1.37で「1週間変えられない」決まりをなくしました）。</li>
+            <li>プレイヤー名は端末ごとに覚えます。スマホとパソコンの両方を使う人は、それぞれで入れます。ブラウザのデータを消すと、もう一度決められます。</li>
+            <li>本人のプレイヤー名かどうかは、自動では確かめられません。</li>
+            <li>記録はスプレッドシートの「マイクラ名」シートにあります。名前を変えると、前の名前も「前の 名前」の列に残ります。</li>
+            <li>開発さん用のあいことばで入ると、確認のために毎回この画面が出ます。入力してもしなくても進めます（おためしなので保存されません）。NIJIN用のあいことばでは出ません。</li>
           </ul>
           <h3 class="admh">ワールド情報アプリとの連携（v1.32〜）</h3>
           <ul class="memo">
@@ -887,8 +902,8 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
     <label for="name2">名前</label>
     <input class="in" id="name2" maxlength="40">
     <p class="note nmn" id="name2N">どんな 文字でも OK（12文字まで）</p>
-    <div id="mcRow"><label>マイクラの 名前</label>
-    <p class="note nmn"><b id="mcNow"></b> <button type="button" class="btn" id="mcChg">変える</button><br><span id="mcLeft"></span></p></div>
+    <div id="mcRow"><label>マイクラの プレイヤー名</label>
+    <p class="note nmn"><b id="mcNow"></b> <button type="button" class="btn" id="mcChg">変える</button></p></div>
     <label>アバター</label>
     <div class="heads" id="heads2"></div>
     <label><input type="checkbox" id="sndChk"> 新しい メッセージで 音を 鳴らす</label>
@@ -1027,14 +1042,15 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
   </div>
 </div>
 
-<!-- マイクラの名前を 決める -->
+<!-- マイクラの プレイヤー名を 決める -->
 <div class="modal hide" id="mcModal" role="dialog" aria-modal="true" aria-labelledby="mcH">
-  <form class="card" id="mcForm">
-    <h2 id="mcH">マイクラの 名前を おしえてね</h2>
-    <p class="note">ゲームの 中で 頭の 上に 出る 名前だよ。ニックネームの となりに 出るから、だれか すぐ わかるよ。</p>
-    <label for="mcIn">マイクラの 名前</label>
-    <input class="in" id="mcIn" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <p class="note">⚠ 決めたら 1週間 変えられないよ（まちがえたら 10分 までは 直せるよ）。本当の 名前は 書かないでね。</p>
+  <form class="card mcsign" id="mcForm">
+    <h2 id="mcH">マイクラの プレイヤー名を おしえてね</h2>
+    <div class="mcpic" aria-hidden="true"><canvas id="mcPic" width="80" height="36"></canvas><span id="mcTag">Steve123</span></div>
+    <p class="note">ゲームの 中で 頭の 上に 出る 名前だよ。<br>ニックネームの となりに 出るから、だれか すぐ わかるよ。</p>
+    <label for="mcIn">マイクラの プレイヤー名</label>
+    <input class="in" id="mcIn" maxlength="20" placeholder="れい: Steve123" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="note">⚠ 本当の 名前は 書かないでね。</p>
     <div class="err" id="mcErr" role="alert"></div>
     <div class="row">
       <button class="btn green" id="mcOk" type="submit">決める</button>
@@ -1436,7 +1452,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.36.0';
+const VERSION = '1.37.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1484,7 +1500,7 @@ function mock(fn, args) {
       const noteAv = (me, boot) => { const h = H(me); if (!h || !me.a || !me.n) return; d.av = d.av || {}; const w = d.av[h]; if (w && w.a === me.a && w.n === me.n) return; d.av[h] = { a: me.a, n: me.n, t: boot ? (w ? w.t : 1) : now }; d.avv = now; };
       const nmOf = (h, n) => (h && (d.av || {})[h] || {}).n || n;
       const strip = (m, h) => { const o = { id: m.id, t: m.t, n: m.n, a: avOf(m.o, m.a), x: m.x, k: m.k }; if (m.r && Object.keys(m.r).length) o.r = m.r; if (m.re) o.re = m.re; if (m.e) o.e = 1; if (h && m.o === h) o.me = 1; if (m.o && (d.mc || {})[m.o]) o.g = d.mc[m.o].g; return o; };
-      const mcI = w => { if (!w) return { g: '', left: 0 }; const age = now - w.t; return { g: w.g, left: age < 6e5 ? 0 : Math.max(0, 7 * DAY - age), fix: age < 6e5 }; };
+      const mcI = w => ({ g: w ? w.g : '', left: 0 });
       const find = (rm, h, id) => { if (rm && !member(rm, h)) throw new Error('NODM'); return B(rm).msgs.find(m => m.id === id && m.t <= now) || null; };
       const bump = rm => { B(rm).ver = 'e' + now + Math.random().toString(16).slice(2, 6); };
       const doSend = (me, x, k, at, rm, re) => {
@@ -1568,7 +1584,7 @@ function mock(fn, args) {
       if (fn === 'setMc') {
         const h = must(args[1]), g = String(args[2] || '').trim().slice(0, 20); d.mc = d.mc || {}; const w = d.mc[h];
         if (g.length < 2) throw new Error('BADMC'); if (g.replace(/\s/g, '').includes('開発さん')) throw new Error('BADNAME');
-        if (!w || w.g !== g) { const i = mcI(w); if (i.left > 0) throw new Error('MCLOCK'); d.mc[h] = { g, t: i.fix ? w.t : now }; d.ver = 'g' + now; sv(d); }
+        if (!w || w.g !== g) { d.mc[h] = { g, t: now }; d.ver = 'g' + now; sv(d); }
         return ok(mcI(d.mc[h]));
       }
       if (fn === 'setIcon') {
@@ -2414,8 +2430,7 @@ function errText(e) {
   if (m.includes('BADNUM')) return '数字が おかしいよ';
   if (m.includes('NOTMINE')) return '自分の メッセージ だけ できるよ';
   if (m.includes('GONE')) return 'その メッセージは もう ないよ';
-  if (m.includes('BADMC')) return 'マイクラの 名前を 入れてね（2文字 以上）';
-  if (m.includes('MCLOCK')) return 'まだ 変えられないよ。決めてから 1週間 まってね';
+  if (m.includes('BADMC')) return 'マイクラの プレイヤー名を 入れてね（2文字 以上）';
   if (m.includes('BADNAME')) return '「開発さん」は とくべつな 名前だよ。ほかの 名前に してね';
   if (m.includes('NOSG')) return 'その しょうぎは もう ないよ';
   if (m.includes('MANYSG')) return 'さそいは 3人 までだよ。返事を まってね';
@@ -2470,34 +2485,62 @@ function enter(title, announce) {
   BGM.start();
   mcCheck();
 }
-// ---------- マイクラの名前 (v1.35.0) ----------
-let mc = null; // { g, left, fix }
+// ---------- マイクラの プレイヤー名 (v1.35.0、v1.37.0 で いつでも 直せるように) ----------
+let mc = null; // { g }
+const mcClean = v => v.trim().replace(/^[@＠\s]+/, '');
+// 頭の 上の 名ふだに、打った 名前を そのまま 出す
+function mcTag() { $('mcTag').textContent = mcClean($('mcIn').value) || 'Steve123'; }
+// 絵: 空と 草の 前に、かたから 上の キャラ。うしろは 木の 板
+function mcDraw() {
+  if (mcDraw.ok) return; mcDraw.ok = true;
+  const x = $('mcPic').getContext('2d'), R = (c, a, b, w, h) => { x.fillStyle = c; x.fillRect(a, b, w, h); };
+  const pick = (c, a, b) => c[(a * 7 + b * 13 + a * b * 5) % c.length];
+  R('#79b8f2', 0, 0, 80, 36); R('#93c8f7', 0, 12, 80, 8); R('#aed8fa', 0, 20, 80, 8);
+  for (const [a, b, w] of [[4, 5, 14], [8, 3, 8], [62, 9, 13], [66, 7, 7]]) R('#f4faff', a, b, w, 2);
+  for (let a = 0; a < 80; a += 2) for (let b = 26; b < 36; b += 2) R(pick(['#5d9e3c', '#67ab44', '#548f36', '#70b54c'], a / 2, b / 2), a, b, 2, 2);
+  const A = AV.boy;
+  A.g.forEach((r, j) => [...r].forEach((ch, i) => R(A.p[ch] || A.p.S, 32 + i * 2, 12 + j * 2, 2, 2)));
+  for (let a = 24; a < 56; a += 2) for (let b = 28; b < 36; b += 2) R(pick(a < 32 || a >= 48 ? ['#1f8f8f', '#1b8383'] : ['#28a5a5', '#2baeae', '#259b9b'], a / 2, b / 2), a, b, 2, 2);
+  R(A.p.s, 36, 28, 8, 2); R(A.p.s, 38, 30, 4, 2);
+  const c = document.createElement('canvas'); c.width = c.height = 16;
+  const y = c.getContext('2d'), P = ['#c4a26d', '#c7a671', '#c19f6a', '#c9a974', '#bf9c67'];
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) {
+    const s = (j >> 2) % 2 ? 11 : 3; // 板の つぎ目
+    y.fillStyle = j % 4 === 3 ? '#b08c58' : i === s ? '#b3905c' : P[((i >> 2) * 3 + j * 7 + (i * j) % 3) % P.length]; y.fillRect(i, j, 1, 1);
+  }
+  $('mcForm').style.backgroundImage = `url(${c.toDataURL()})`;
+}
 function mcShow() {
   $('mcRow').classList.toggle('hide', !!role || !mc);
   if (!mc) return;
   $('mcNow').textContent = mc.g ? '@' + mc.g : 'まだ 決めていないよ';
-  $('mcChg').classList.toggle('hide', mc.left > 0);
-  $('mcLeft').textContent = mc.left > 0 ? `あと ${Math.ceil(mc.left / 864e5)}日で 変えられるよ` : mc.fix ? '決めてから 10分 までは 直せるよ' : '';
+
 }
 function mcOpen() {
-  $('mcIn').value = mc && mc.g || ''; $('mcErr').textContent = '';
-  $('mcNo').classList.toggle('hide', !(mc && mc.g)); // はじめての ときは かならず 決める
+  $('mcIn').value = mc && mc.g || ''; $('mcErr').textContent = ''; mcDraw(); mcTag();
+  const dev = role === 'kaji'; // 開発さんは おためし: 入れても 入れなくても 進める (ほぞんしない)
+  $('mcNo').classList.toggle('hide', !dev && !(mc && mc.g)); // ふつうの 人は、はじめての とき かならず 決める
+  $('mcNo').textContent = dev ? '入れないで 進む' : 'やめる';
   $('mcModal').classList.remove('hide'); $('mcIn').focus();
 }
 async function mcCheck() {
   mc = null; mcShow();
-  if (role) return; // 開発さん・NIJINの 人は いらない
+  if (role === 'kaji') { mcOpen(); return; } // 開発さんは 毎回 出す (おためし)
+  if (role) return; // NIJINの 人は いらない
   const p = pass;
   try { const r = await api('getMc', p, W()); if (p !== pass) return; mc = r; mcShow(); if (!mc.g) mcOpen(); } catch (e) {}
 }
 $('mcChg').onclick = mcOpen;
+$('mcIn').oninput = mcTag;
 $('mcNo').onclick = () => $('mcModal').classList.add('hide');
 $('mcForm').onsubmit = async ev => {
   ev.preventDefault();
-  const g = $('mcIn').value.trim().replace(/^[@＠\s]+/, '');
+  const g = mcClean($('mcIn').value);
+  if (role === 'kaji' && !g) { $('mcModal').classList.add('hide'); return; }
   if (g.length < 2) { $('mcErr').textContent = errText('BADMC'); return; }
+  if (role === 'kaji') { $('mcModal').classList.add('hide'); toast(`「@${g}」に 決まったよ！\n（おためし・保存なし）`); return; }
   $('mcOk').disabled = true; $('mcErr').textContent = '';
-  try { mc = await api('setMc', pass, W(), g); mcShow(); $('mcModal').classList.add('hide'); toast(`「@${mc.g}」に 決まったよ`); startPoll(); }
+  try { mc = await api('setMc', pass, W(), g); mcShow(); $('mcModal').classList.add('hide'); toast(`「@${mc.g}」に 決まったよ！\nまちがえたら、せっていで 直せるよ。`); startPoll(); }
   catch (e) { $('mcErr').textContent = errText(e); }
   finally { $('mcOk').disabled = false; }
 };
