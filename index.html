@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.37.0 */
+/* マイクラサークル チャット v1.37.1 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -407,7 +407,11 @@ footer{position:relative}
 #planForm{border:2px solid #ffff55;padding:10px;margin-top:8px;background:rgba(0,0,0,.4)}
 #planForm .chk{display:flex;align-items:center;gap:8px}
 #planForm textarea{min-height:80px}
-.ntpick{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:150px;overflow:auto;border:2px solid #555;padding:6px;margin:4px 0}
+.ntpick{max-height:260px;overflow:auto;border:2px solid #555;padding:0 8px 4px;margin:4px 0}
+.ntpick label,.ntpick .nth{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 8px;margin:0;min-height:38px;border-bottom:1px solid #333;line-height:1.25;overflow-wrap:anywhere}
+.ntpick label:last-child{border-bottom:0}.ntpick .no{color:#888}
+.ntpick .nth{position:sticky;top:0;background:#1a1a1a;color:var(--gold);min-height:32px;border-bottom:2px solid #555;font-size:14px}
+#setModal .ntpick label,#setModal .ntpick .hint{font-size:14px}
 @media (prefers-reduced-motion:reduce){.nt{animation:none}.nt.out{transition:none}}
 
 @media (max-width:700px){
@@ -864,7 +868,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
             <li>アプリ版では、せっていの「📲 とじていても 通知」をオンにすると、チャットを閉じていても通知が届きます。</li>
             <li>iPhone・iPad は Safari の「ホーム画面に追加」から開いたときだけ通知が使えます。Android は Chrome、パソコンは Edge がおすすめです（Chrome はブラウザを閉じると通知が遅れます）。</li>
             <li>自分の名前で送ったメッセージは、自分には通知されません。通知は15秒に1回までです。</li>
-            <li>「通知を 出す 人」（みんな／えらんだ人だけ／出さない）の設定は、閉じているときの通知にも使われます。</li>
+            <li>「通知を 出す 人」（みんな／えらんだ人だけ／出さない）の設定は、閉じているときの通知にも使われます。「えらんだ人だけ」のリストには、プレイヤー名とニックネームが並びます。プレイヤー名を決めた人は1人1行にまとまり、ニックネームを変えても設定は変わりません。まだ決めていない人は「まだ」と出て、ニックネームで選びます。</li>
             <li>チャットの「出る」で出ても、通知はオンのままです。止めるときは「🔕 オフにする」を押します。</li>
             <li>通知の登録先はスプレッドシートの「つうち」シートにたまります（最大200件）。</li>
             <li>画面を直したときは、Apps Script と GitHub の両方に同じ index.html を入れます。</li>
@@ -875,7 +879,7 @@ h2 .pix{display:inline-block;width:28px;height:28px;vertical-align:-5px}
             <li>プレイヤー名は端末ごとに覚えます。スマホとパソコンの両方を使う人は、それぞれで入れます。ブラウザのデータを消すと、もう一度決められます。</li>
             <li>本人のプレイヤー名かどうかは、自動では確かめられません。</li>
             <li>記録はスプレッドシートの「マイクラ名」シートにあります。名前を変えると、前の名前も「前の 名前」の列に残ります。</li>
-            <li>開発さん用のあいことばで入ると、確認のために毎回この画面が出ます。入力してもしなくても進めます（おためしなので保存されません）。NIJIN用のあいことばでは出ません。</li>
+            <li>開発さん用・NIJIN用のあいことばで入ると、見てもらうために毎回この画面が出ます。入力してもしなくても進めます（おためしなので保存されません）。</li>
           </ul>
           <h3 class="admh">ワールド情報アプリとの連携（v1.32〜）</h3>
           <ul class="memo">
@@ -1452,7 +1456,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.37.0';
+const VERSION = '1.37.1';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1603,7 +1607,7 @@ function mock(fn, args) {
           if (x.s === 'wait' && x.bn === me.n && x.ah !== h && now - x.t < DAY) dm.invites.push({ r: x.r, n: x.an, a: x.aa });
           if (x.ah === h || (x.bh === h && x.s === 'ok')) {
             const lt = Math.max(0, ...B(x.r).msgs.filter(m => m.t <= now).map(m => m.t));
-            dm.rooms.push({ r: x.r, n: x.ah === h ? nmOf(x.bh, x.bn) : nmOf(x.ah, x.an), a: x.ah === h ? avOf(x.bh, x.ba) : avOf(x.ah, x.aa), s: x.s === 'wait' && now - x.t >= DAY ? 'no' : x.s, lt });
+            dm.rooms.push({ r: x.r, n: x.ah === h ? nmOf(x.bh, x.bn) : nmOf(x.ah, x.an), a: x.ah === h ? avOf(x.bh, x.ba) : avOf(x.ah, x.aa), g: (x.s === 'ok' && ((d.mc || {})[x.ah === h ? x.bh : x.ah] || {}).g) || '', s: x.s === 'wait' && now - x.t >= DAY ? 'no' : x.s, lt });
           }
         }
         const res = { online: Object.keys(d.on).map(n => ({ n, a: d.on[n].a, g: ((d.mc || {})[d.on[n].h] || {}).g || '' })), dm, mv: d.ver };
@@ -2518,15 +2522,14 @@ function mcShow() {
 }
 function mcOpen() {
   $('mcIn').value = mc && mc.g || ''; $('mcErr').textContent = ''; mcDraw(); mcTag();
-  const dev = role === 'kaji'; // 開発さんは おためし: 入れても 入れなくても 進める (ほぞんしない)
+  const dev = !!role; // 開発さん・NIJINの 人は おためし: 入れても 入れなくても 進める (ほぞんしない)
   $('mcNo').classList.toggle('hide', !dev && !(mc && mc.g)); // ふつうの 人は、はじめての とき かならず 決める
   $('mcNo').textContent = dev ? '入れないで 進む' : 'やめる';
   $('mcModal').classList.remove('hide'); $('mcIn').focus();
 }
 async function mcCheck() {
   mc = null; mcShow();
-  if (role === 'kaji') { mcOpen(); return; } // 開発さんは 毎回 出す (おためし)
-  if (role) return; // NIJINの 人は いらない
+  if (role) { mcOpen(); return; } // 開発さん・NIJINの 人は 毎回 出す (おためし)
   const p = pass;
   try { const r = await api('getMc', p, W()); if (p !== pass) return; mc = r; mcShow(); if (!mc.g) mcOpen(); } catch (e) {}
 }
@@ -2536,9 +2539,9 @@ $('mcNo').onclick = () => $('mcModal').classList.add('hide');
 $('mcForm').onsubmit = async ev => {
   ev.preventDefault();
   const g = mcClean($('mcIn').value);
-  if (role === 'kaji' && !g) { $('mcModal').classList.add('hide'); return; }
+  if (role && !g) { $('mcModal').classList.add('hide'); return; }
   if (g.length < 2) { $('mcErr').textContent = errText('BADMC'); return; }
-  if (role === 'kaji') { $('mcModal').classList.add('hide'); toast(`「@${g}」に 決まったよ！\n（おためし・保存なし）`); return; }
+  if (role) { $('mcModal').classList.add('hide'); toast(`「@${g}」に 決まったよ！\n（おためし・保存なし）`); return; }
   $('mcOk').disabled = true; $('mcErr').textContent = '';
   try { mc = await api('setMc', pass, W(), g); mcShow(); $('mcModal').classList.add('hide'); toast(`「@${mc.g}」に 決まったよ！\nまちがえたら、せっていで 直せるよ。`); startPoll(); }
   catch (e) { $('mcErr').textContent = errText(e); }
@@ -2724,7 +2727,7 @@ async function pollOnce() {
         if (room && msgs.length) { const lt = msgs[msgs.length - 1].t; if (lt > (seen[room] || 0)) { seen[room] = lt; store.set('seen', seen); renderDM(); } }
         if (fresh.length) {
           const ment = fresh.filter(mentions);
-          const nt = ntMode === 'off' ? [] : fresh.filter(m => m.k !== 'join' && (ntWant(m.n) || mentions(m)));
+          const nt = ntMode === 'off' ? [] : fresh.filter(m => m.k !== 'join' && (ntWant(m.n, m.g) || mentions(m)));
           if (nt.length) {
             nt.slice(-3).forEach(m => notify(m.a, m.n, (mentions(m) ? '📣 ' : '') + snip(m), () => { log.scrollTop = log.scrollHeight; }));
             if (sound) baa();
@@ -3068,7 +3071,7 @@ function handleDM(d) {
   for (const x of d.rooms) {
     if (prevS[x.r] === 'wait' && x.s === 'ok') toast(`✉ ${x.n} が DM を うけてくれたよ！`);
     if (prevS[x.r] === 'wait' && x.s === 'no') toast(`${x.n} は いまは DM できないみたい`);
-    if (!dmFirst && x.s === 'ok' && x.r !== room && x.lt > (lastLt[x.r] || 0) && x.lt > (seen[x.r] || 0)) { if (ntMode !== 'off' && ntWant(x.n)) { sheep = true; notify(x.a, x.n, '✉ DM が きたよ', () => openRoom(x.r)); } else { news = true; toast(`✉ ${x.n} から メッセージが きたよ`); } }
+    if (!dmFirst && x.s === 'ok' && x.r !== room && x.lt > (lastLt[x.r] || 0) && x.lt > (seen[x.r] || 0)) { if (ntMode !== 'off' && ntWant(x.n, x.g)) { sheep = true; notify(x.a, x.n, '✉ DM が きたよ', () => openRoom(x.r)); } else { news = true; toast(`✉ ${x.n} から メッセージが きたよ`); } }
     prevS[x.r] = x.s; lastLt[x.r] = x.lt;
   }
   if (sound) { if (sheep) baa(); else if (news) beep(); }
@@ -3492,7 +3495,9 @@ document.addEventListener('pointerdown', () => { try { ac = ac || new (window.Au
 
 /* ---------- 通知（横から 出る + ピロン） ---------- */
 let ntMode = store.get('ntMode', 'all'), ntWho = store.get('ntWho', []);
-const ntWant = n => ntMode === 'all' || (ntMode === 'pick' && ntWho.includes(n));
+// えらんだ 人は「@プレイヤー名」(小文字) で おぼえる。ニックネームを かえても ずれない。プレイヤー名が ない 人だけ ニックネーム
+const ntKey = g => '@' + g.toLowerCase();
+const ntWant = (n, g) => ntMode === 'all' || (ntMode === 'pick' && (ntWho.includes(n) || (!!g && ntWho.includes(ntKey(g)))));
 function notify(a, n, text, onClick) {
   let box = $('ntBox');
   if (!box) { box = document.createElement('div'); box.id = 'ntBox'; box.setAttribute('aria-live', 'polite'); document.body.append(box); }
@@ -3523,24 +3528,40 @@ function baa(ctx) {
     });
   } catch (e) {}
 }
-function ntNames() {
-  const s = new Set(ntWho);
-  online.forEach(o => s.add(o.n));
-  msgs.forEach(m => { if (m.k !== 'join') s.add(m.n); });
-  ((dm && dm.rooms) || []).forEach(x => s.add(x.n));
-  s.delete(me.n);
-  return [...s].filter(Boolean).sort((a, b) => a.localeCompare(b, 'ja'));
+// リスト: プレイヤー名が 同じ なら 1人に まとめて、今の ニックネームを 出す
+function ntPeople() {
+  const P = new Map(), nick = new Map(), plain = new Set(), lab = store.get('ntLab', {});
+  const add = (n, g) => {
+    if (!n) return;
+    if (!g) { plain.add(n); return; }
+    P.set(ntKey(g), { n, g }); nick.set(n, ntKey(g)); // あとから 来た ほうが 新しい ニックネーム
+  };
+  msgs.forEach(m => { if (m.g || m.k !== 'join') add(m.n, m.g); });
+  ((dm && dm.rooms) || []).forEach(x => add(x.n, x.g));
+  online.forEach(o => add(o.n, o.g));
+  for (const w of ntWho) { // えらんである 人は、さいきん 来ていなくても のこす
+    if (w[0] !== '@') plain.add(w); else if (!P.has(w)) P.set(w, { n: lab[w] || '', g: w.slice(1) });
+  }
+  const mine = mc && mc.g ? ntKey(mc.g) : '';
+  const by = (a, b) => (a.n || a.g || '').localeCompare(b.n || b.g || '', 'ja');
+  return {
+    named: [...P].filter(([k, p]) => k !== mine && !(p.n === me.n && !mine)).map(([k, p]) => ({ k, ...p, on: ntWho.includes(k) || [...nick].some(([n, x]) => x === k && ntWho.includes(n)) })).sort(by),
+    plain: [...plain].filter(n => n !== me.n && !nick.has(n)).map(n => ({ k: n, n, g: '', on: ntWho.includes(n) })).sort(by),
+  };
 }
 function ntPickFill() {
   const box = $('ntPick'); box.textContent = '';
   box.classList.toggle('hide', $('ntSel').value !== 'pick');
-  const ns = ntNames();
-  if (!ns.length) { box.append(mk('p', 'hint', 'まだ だれも いないよ')); return; }
-  for (const n of ns) {
-    const l = document.createElement('label'), c = document.createElement('input');
-    c.type = 'checkbox'; c.value = n; c.checked = ntWho.includes(n);
-    l.append(c, ' ' + n); box.append(l);
-  }
+  const { named, plain } = ntPeople();
+  if (!named.length && !plain.length) { box.append(mk('p', 'hint', 'まだ だれも いないよ')); return; }
+  const row = p => {
+    const l = mk('label', ''), c = document.createElement('input');
+    c.type = 'checkbox'; c.value = p.k; c.checked = p.on; c.dataset.n = p.n;
+    l.append(c, mk('span', p.g ? '' : 'no', p.g ? '@' + p.g : 'まだ'), mk('span', p.n ? '' : 'no', p.n || '―'));
+    box.append(l);
+  };
+  const hd = mk('div', 'nth'); hd.append(mk('span'), mk('span', '', 'プレイヤー名'), mk('span', '', 'ニックネーム')); box.append(hd);
+  named.forEach(row); plain.forEach(row); // プレイヤー名が まだの 人は 下
 }
 $('ntSel').onchange = () => $('ntPick').classList.toggle('hide', $('ntSel').value !== 'pick');
 $('baaTry').onclick = () => baa();
@@ -3598,7 +3619,10 @@ $('saveSet').onclick = async () => {
   sound = $('sndChk').checked; store.set('sound', sound);
   BGM.set($('bgmChk').checked);
   ntMode = $('ntSel').value; store.set('ntMode', ntMode);
-  if (ntMode === 'pick') { ntWho = [...$('ntPick').querySelectorAll('input:checked')].map(c => c.value); store.set('ntWho', ntWho); }
+  if (ntMode === 'pick') {
+    const cs = [...$('ntPick').querySelectorAll('input:checked')]; ntWho = cs.map(c => c.value); store.set('ntWho', ntWho);
+    store.set('ntLab', Object.fromEntries(cs.map(c => [c.value, c.dataset.n])));
+  }
   const fq = $('fxSel').value; if (fq !== String(store.get('fxq', 'auto'))) { store.set('fxq', fq); if (fq === 'auto') store.del('fxauto'); paintChatBg(true); }
   $('setModal').classList.add('hide');
   render(); startPoll(); pushSync();
