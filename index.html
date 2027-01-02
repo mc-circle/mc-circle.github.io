@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-/* マイクラサークル チャット v1.50.1 */
+/* マイクラサークル チャット v1.51.0 */
 :root{--ink:#fff;--sh:#3f3f3f;--gold:#ffff55;--green:#55ff55;--aqua:#55ffff;--red:#ff5555;--panel:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -275,6 +275,7 @@ aside h2.dmh{margin-top:16px;border-top:2px solid #333;padding-top:10px}
 .ed{color:#999;font-size:12px;margin-left:6px;text-shadow:none}
 .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .rx button{font:inherit;font-size:14px;min-height:28px;padding:0 7px;background:#2a2a2a;border:2px solid #000;box-shadow:inset 0 0 0 1px #555;color:#ddd;cursor:pointer;text-shadow:none}
+.rx button .pxr{width:22px;height:22px;margin:-2px 0;vertical-align:middle;image-rendering:pixelated}.rall{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;max-height:50vh;overflow-y:auto;overscroll-behavior:contain;margin:8px 0}.rall button{font-size:26px;min-height:48px;padding:0;text-shadow:none}.rall button .pix{width:32px;height:32px}.rall .stSep{grid-column:1/-1;font-size:13px;color:#ccc;margin:2px 0 -2px}.rall button[aria-pressed=true]{outline:3px solid #8ab4ff;outline-offset:-3px}
 .rx button.my{background:#2d4f8a;box-shadow:inset 0 0 0 1px #8ab4ff;color:#fff}
 .mb{position:absolute;right:4px;top:2px;min-height:28px;padding:0 8px;font-size:14px;opacity:0}
 .m:hover .mb,.mb:focus-visible{opacity:1}
@@ -292,7 +293,7 @@ footer{position:relative}
 #atBar .btn{min-height:36px;padding:0 10px;font-size:15px}
 .mm h2{font-size:18px}
 .mq{background:#000;border:2px solid #555;padding:6px 10px;max-height:4.6em;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
-.rmenu{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.rmenu{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
 .rmenu .btn{font-size:24px;padding:4px 0;min-height:48px}
 .rmenu .btn[aria-pressed=true]{background:#2d4f8a;box-shadow:inset 0 0 0 2px #8ab4ff}
 .col{display:grid;gap:8px}
@@ -1513,7 +1514,7 @@ function sgEngine() {
 <script>
 const MG_IMG={ob:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVDhPrZIxDsJQDEODkFhg4AAVaw+BuAX3v0qRv/SCv9VOMERN8mPHMVTVaVNcztftfltGrq9q5c/13bVifbxGj7r+RqCmQgMQKleIwMnVawIHMsgAmwGn0hG5ZXqMYKtH7QH9ZgKVDYQYMNIwyQEadG9cTZsoMI6j5ugczX1ra6YX+OOSc6ZPcCUCuLkQ+Kl9ghulIa+nwYMFk4mAIKK/919p5TxiIFsIfhWXr7qV5a0u2YnyrfMEuHyI05uJ7FeCD6vDMUk+/LYrAAAAAElFTkSuQmCC',qz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACUSURBVDhPrZGxCoAwDET7/7/m4qqgQ4cOHfwFpYHU9Hqpgg4PJMldczEcOZ1C2htyXDvqbE5n3GchfDd4EImw9I24sC2TEHC4EaHQPNYZjCKw2usIXo8aCJAVhTpXI6DAy4xwA7Kut9ltYFwbEW7jGpAmxf0LOGgEKLL4Gxgh+9Y5eoPuDoNbVAPNooWC1hh27heDC+oAp87EvBohAAAAAElFTkSuQmCC',gr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEoSURBVDhPpVJNK4RRGL1/x8JSNIV8RGYnTT5SGFPIVWQ2VpL0lpUos1EiC0KNj82sJhY2ftTRuXVuz73zWs3i9Hyf5zzvfZ1/mQRx3lnBSXsep+8LWB4dwPbjGOr3I1i7HcLV9yYuuus4/JjDxt1w6N99nghwfROwmbj59Wg8VLDzNB7i/fZMsM3PKo67NVx+1dH62Qq5xdZgsITz3oNQ4uBtNvoEFdDuvU4Fe1SrREs4Ode+is7ZaijSV96ScZF6I4GKTKpAawctmXwuI6ICoSiKnqbc1zIiEqjBKrFqyvIJgZLWSnI+bOFUzG+1sUWuNBLYonwRK192Ss8JhP1YfDo7JBKpTJ6xjOQ/SFVyAtFcmk6ItFUnaFj15BntkP6HfIHieEK/BH/IwCnlD0VEYQAAAABJRU5ErkJggg==',rs:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACgSURBVDhPrZCxEYAwDANTUlBSULIjqzACa7AOa8CZuw+K41AAhQ5DokdW2qbuQLvM63grOrfZlH4HYJr7VEAUZs8QwIVlSJcMYuJdwRnAAEDNalIIniIBZv7aEmtWAKI9QUhhygDK8Xu35NfIAC3Qmx4TaAf2QZPoSmoOO2itYZd8/BAQQRSmCQBXCXyhXnonAxgokEOfBqP2VQDe6jPgBAvWzGgeM2KrAAAAAElFTkSuQmCC',lp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVDhPrVMxCsJAEMwjbEQReyuFgKWktEpl7xPsLQ2IIviA/DUyS2acu1wjWCy32Zudmd0k1fr4GCLaftien8pxLvfvYdV0yv15Xt8iqr8RRDMa214gBHOci/oeJPF8uEZUuFDDqExFdweMuxBBojQSkJRNJNmcXqqJAEWE1IxQ4KZLMKhNdkCAz8yTs3utuANXZNA2SSY7yK16ro1bHURRKxHIZvYd8I4EyQ5ydqrmJD4icBMCgnDpS6Oyv+LEAd+Cz+wkVKQAsbPdJeL7LxhJaWY6YsgBk1IQCCW6orIc5E2/EnwAlrrlAFhIHkQAAAAASUVORK5CYII=',ss:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVDhPrVIxDgMhDOPR7DyBFzCxMPLDqxLJyPgsdWgHCyVxbSfXstZ6AnPOfAN77wvojzGSF+i9J8rPAmjEkAkQZUAoUGtNFHVToktiV1BH1CoCk1cCFnLAmnhba4krgbqoOK93EiAyH5GP6XohehLokfCym0tgj+jIzuBKoD9wK+nsawJ21UOifv0TWR0kdeZUR4AdWIQducb83ADfE4oYoEYPvAA4fxH4AOaM3CLoLCwiAAAAAElFTkSuQmCC',cb:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZLLDcQgEEOnRjqggGwbm0rogPqyMtJDjrPHHKwwP+MxqTHGJcw5r/N7LrTWViyo5vne+46Feo1Agb6f41hNPuh5SBQLpQBWmjz2PGSoEQomGpBNDCF5QH4TpA8umVx6IhSHlOgk7ExNZ0zeBCjJYb8ZopuC3PGfJz7gioTK9+aGVMQQxA8TfZhivjk5DF8eUKTB9/TdGc61tonugXuimufp3wTpASukJ5xdpXD7D1w+zT6USl8h+AHtUoBoD/a5hwAAAABJRU5ErkJggg==',rt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACiSURBVFhHY2AYBaNgFIyCUUAi+MvA8B8fRldPdYBuITpGV091ALPof3k5BPv5gfEIdMCGDRB8/ToYjzwHwPB6KB45DoCBqaVu/0E41FUPjNHlaQ4G3AHz6wP+g7CTqRIYo8vTHMAcMOAhMGAOGPA0MOAOyA03+w/CtgayYIwuT3Mw4A6AJUJrPWkwRpenORhwB8CiwFxLHIzR5WkOBtwB1AIASq71Wyzjmr4AAAAASUVORK5CYII=',tnt:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACTSURBVDhPY7itL/UfhDeKqv+fqCsIZhPDB7FBmAGXAkL84WTAuXPn/oPw3Zs3wRidj0sMBhhgAuZmYWAsLWUD58M0IovB1MAN2Ldp838QhimEaYIphrFhLgCxkV2C4gVkSRgb2SBkS+AGwBjoktg0IXsHwwvkYgZQ9MCiCIRJ5VOeDnApIMSHGwBzEkwBsXyqGQAAT8VcHcQysdoAAAAASUVORK5CYII=',ms:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACwSURBVDhPpVKxDcAgDOMYVuZ2ZW6lrvz/CJWRHLlWmDpYhChxYkPpvU/gPI5Za51jjIXrfiLWHGpxttYWym8CNAK4kAAFBAcoWL8IGGQEnOYEwJbAG7ihA7VAYUA4oeYYa31x01w/itQnjZeEnV5v0s0U8Yw77TpViUKCsrkHWc49i39AdiTpR/ahuCl7Ph9JCVSO42NitnLW4AgC1+Rkrt3v8QrZJBT6RG4YHvwleAFRc6f9ucmzwgAAAABJRU5ErkJggg=='};
 {
-const VERSION = '1.50.1';
+const VERSION = '1.51.0';
 const $ = id => document.getElementById(id);
 
 /* ---------- サーバーと 話す ---------- */
@@ -1703,7 +1704,7 @@ function mock(fn, args) {
         const [, me, id, emo, rm] = args, h = H(me);
         if (rm && !h) throw new Error('NOKEY');
         const m = find(rm || '', h, id); if (!m || m.k === 'join') throw new Error('GONE');
-        m.r = m.r || {}; const w = m.r[emo] || [], i = w.indexOf(me.n);
+        m.r = m.r || {}; if (!m.r[emo] && Object.keys(m.r).filter(k => !/^\d$/.test(k)).length >= 20) throw new Error('MANYRX'); const w = m.r[emo] || [], i = w.indexOf(me.n);
         if (i >= 0) w.splice(i, 1); else w.push(me.n);
         if (w.length) m.r[emo] = w; else delete m.r[emo];
         bump(rm || ''); sv(d); return ok(strip(m, h));
@@ -2547,6 +2548,7 @@ function errText(e) {
   if (m.includes('BADLEN')) return '4〜30文字に してね';
   if (m.includes('SAMESECRET')) return 'あいことばと かんり番号は ちがうものに してね';
   if (m.includes('BIGIMG')) return '画像が 大きすぎるよ';
+  if (m.includes('MANYRX')) return 'この メッセージの リアクションは もう いっぱいだよ（20しゅるい まで）';
   if (m.includes('BIGVID')) return '動画が 大きすぎるよ（5MB まで。みじかく してね）';
   if (m.includes('BADVID') || m.includes('NOVID')) return '動画を 送れなかったよ。もう一度 ためしてね';
   if (m.includes('BADIMG')) return 'この 画像は 送れないよ';
@@ -3024,7 +3026,7 @@ $('stamps').addEventListener('mousedown', e => { if (e.target.closest('button'))
 $('msgIn').addEventListener('focus', () => { if (touchy) $('stamps').classList.add('hide'); });
 const STAMPS = ['👍', '👌', '🙆', '🙅', '👏', '🙏', '👋', '💪', '😊', '😆', '😂', '🤣', '😮', '🤔', '😢', '😭', '😡', '😱', '😎', '🥺', '❤️', '✨', '🎉', '🔥', '💯', '⭐', '❓', '💤'];
 for (const s of STAMPS) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = s; b.setAttribute('aria-label', 'スタンプ ' + s);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = s; b.setAttribute('aria-label', 'スタンプ ' + s); b.dataset.c = s;
   b.onclick = () => putStamp(s);
   $('stamps').append(b);
 }
@@ -3467,12 +3469,14 @@ function fillText(el, x) {
 
 function reactRow(m) {
   const rx = mk('div', 'rx');
-  for (const e of REACTS) {
-    const who = m.r && m.r[e];
+  const r = m.r || {};
+  // よく 使う 6つが 先。あとは つけた じゅん (数字の キーは アンケートの 票なので 出さない)
+  for (const e of [...REACTS, ...Object.keys(r).filter(k => !REACTS.includes(k) && (STAMPS.includes(k) || MCST[k]))]) {
+    const who = r[e], nm = MCST[e] ? MCST[e].n : e;
     if (!who || !who.length) continue;
     const b = mk('button', who.includes(me.n) ? 'my' : ''); b.type = 'button';
-    b.append(mk('span', 'emo', e), ' ' + who.length);
-    b.title = who.join('、'); b.setAttribute('aria-label', `${e} ${who.length}人（${who.join('、')}）`);
+    b.append(MCST[e] ? stImg(e, 'pxr') : mk('span', 'emo', e), ' ' + who.length);
+    b.title = who.join('、'); b.setAttribute('aria-label', `${nm} ${who.length}人（${who.join('、')}）`);
     b.onclick = ev => { ev.stopPropagation(); doReact(m, e); };
     rx.append(b);
   }
@@ -3505,6 +3509,17 @@ function msgMenu(m) {
     b.onclick = () => { close(); doReact(m, e); };
     grid.append(b);
   }
+  // ＋: クリーパーの 中と 同じ スタンプの 一らんから えらぶ (v1.51.0)
+  const more = mk('button', 'btn emo', '➕'); more.type = 'button'; more.title = 'ほかの スタンプ'; more.setAttribute('aria-label', 'ほかの スタンプで リアクション'); grid.append(more);
+  more.onclick = () => {
+    const all = mk('div', 'rall');
+    for (const s of $('stamps').children) {
+      const x = s.cloneNode(true), e = x.dataset.c; all.append(x); if (!e) continue;
+      x.setAttribute('aria-label', 'リアクション ' + (MCST[e] ? MCST[e].n : e)); x.setAttribute('aria-pressed', !!(m.r && m.r[e] && m.r[e].includes(me.n)));
+      x.onclick = () => { close(); doReact(m, e); };
+    }
+    col.textContent = ''; add('やめる', '', () => {}); grid.replaceWith(all); all.querySelector('button').focus({ preventScroll: true });
+  };
   const col = mk('div', 'col');
   const add = (t, cls, fn) => { const b = mk('button', 'btn ' + cls, t); b.type = 'button'; b.onclick = () => { close(); fn(); }; col.append(b); };
   add('↩ 返信する', 'green', () => setReply(m));
@@ -4428,7 +4443,7 @@ $('doorImg').src = DOOR_PX; document.querySelectorAll('.calImg').forEach(i => i.
   $('stamps').append(mk('div', 'stSep', ttl));
   for (const [id, n, src] of ls) {
     const code = 'mc:' + id; MCST[code] = { n, src };
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.title = n; b.setAttribute('aria-label', 'スタンプ ' + n);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.title = n; b.setAttribute('aria-label', 'スタンプ ' + n); b.dataset.c = code;
     const im = document.createElement('img'); im.className = 'pix'; im.alt = ''; im.src = src; b.append(im);
     STN[n.replace(/\s/g, '')] = code;
     b.onclick = () => putStamp(code);
@@ -4443,7 +4458,7 @@ $('setImg').src = TABLE_PX; $('admImg').src = CMD_PX; $('stampImg').src = FACE_P
 const GUIDE = [
   ['👋', 'はじめに', ['ここは サークルの みんなの チャットだよ。', 'あいことばを 知っている人だけが 入れるよ。', 'やさしい ことばで 話そうね。', '本名・住所・学校・電話番号は 書かないでね。', 'こまった ことや いやな ことが あったら、先生や おうちの人に 話してね。']],
   ['💬', 'メッセージを 送る', ['下の らんに 書いて「送る」。パソコンは Enter でも 送れるよ。', 'パソコンは Shift + Enter で 改行。スマホは キーボードの 改行で 改行、送るボタンで 送るよ。', '1つの メッセージは 200文字、10行まで。', '@ニックネーム と 書くと、その人に 知らせられるよ。@ を 書くと、いま いる人の 名前が 出るから、えらんでね。']],
-  ['👆', 'メッセージの メニュー', ['メッセージを 長おしすると メニューが 出るよ。パソコンは 右クリックか「⋯」でも 出るよ。', 'リアクション（👍 ❤️ 😂 など）を つけられるよ。', '「↩ 返信する」で、その メッセージへの 返事が 書けるよ。', '「📋 コピー」で、文字を コピーできるよ。', '自分の メッセージは「✏ 直す」「🗑 消す」が できるよ。']],
+  ['👆', 'メッセージの メニュー', ['メッセージを 長おしすると メニューが 出るよ。パソコンは 右クリックか「⋯」でも 出るよ。', 'リアクション（👍 ❤️ 😂 など）を つけられるよ。「➕」を おすと、クリーパーの 中の スタンプも ぜんぶ 使えるよ。', '「↩ 返信する」で、その メッセージへの 返事が 書けるよ。', '「📋 コピー」で、文字を コピーできるよ。', '自分の メッセージは「✏ 直す」「🗑 消す」が できるよ。']],
   ['😀', 'スタンプ', ['クリーパーの ボタンで、スタンプの 一らんが 出るよ。', 'スタンプを おすと、書く らんに 入るよ。まだ 送られないから、「送る」を おしてね。', 'いくつも ならべて、1回で 送れるよ。', '文字と まぜても いいよ。文字の とちゅうにも 入れられるよ。', 'まちがえたら、文字と 同じように 消せるよ。', '★ レア スタンプも あるよ。さがしてみてね！', '「ドラゴンブレス」の つぎに「エンダードラゴン」を ならべると、絵が つながるよ！']],
   ['🖼', '画像・動画', ['絵の ボタンで、画像や 動画を 送れるよ。', '動画は 5MB までの みじかい ものだけ。「🎬 動画を 見る」を おすと 見られるよ。', '顔や 名前、家や 学校が わかる ものは 送らないでね。', '人が かいた 絵や 人の 写真を、かってに 送らないでね。']],
   ['📍', '座標・投票', ['「＋」の ボタンから 送るよ。', '「📍 座標を 送る」で、マイクラの 場所を 教えられるよ。ネザーだと どこに なるかも 出るよ。', '「📊 投票を 作る」で、みんなに 聞けるよ。', '作った 投票は「コンテンツ」の アンケートにも 出るよ。']],
